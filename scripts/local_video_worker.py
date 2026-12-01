@@ -98,7 +98,7 @@ def video(shots,audio,out):
         if probe(normalized)<1:raise RuntimeError("Generated shot too short")
         inputs.extend(["-i",str(normalized)])
     playlist=out.parent/"concat.txt"
-    playlist.write_text("".join("file '"+str(out.parent/("normalized_%02d.mp4"%i)).replace("'","'\\''")+"'\n" for i in range(len(shots))),encoding="utf-8")
+    playlist.write_text("".join("file '"+(out.parent/("normalized_%02d.mp4"%i)).as_posix().replace("'","'\\''")+"'\n" for i in range(len(shots))),encoding="utf-8")
     raw=out.parent/"silent.mp4"
     command(["ffmpeg","-y","-f","concat","-safe","0","-i",str(playlist),"-c","copy",str(raw)])
     args=["ffmpeg","-y","-i",str(raw)]
@@ -150,6 +150,11 @@ def main():
             narration=str(notes.get("narration","")).strip()
             audio=folder/"voice.wav" if narration else None
             if narration and not audio.exists():voicebox(narration,audio)
+            if not narration:
+                ambience=os.getenv("STUDIO_AMBIENCE_FILE","").strip()
+                if not ambience or not pathlib.Path(ambience).is_file():
+                    raise RuntimeError("Outdoor ASMR requires an original/licensed STUDIO_AMBIENCE_FILE audio track or production_notes.narration for Voicebox. Silent fake-ASMR video refused.")
+                audio=pathlib.Path(ambience)
             mp4=folder/"final.mp4"
             video(produced,audio,mp4)
             vid=upload(brief,mp4)
