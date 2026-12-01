@@ -23,7 +23,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="node" id="creative"><strong>02 · CHATGPT CREATIVE AGENT</strong><small>Phân tích nguồn → Ý tưởng → Kịch bản → Storyboard</small><span class="state">Đang kiểm tra cấu hình AI API</span></div>
 <div class="connector"></div>
 <div class="split">
-<div class="node" id="visual"><strong>03 · VISUAL</strong><small>Tạo cảnh nhất quán</small><span class="state">Chưa có worker</span></div>
+<div class="node" id="visual"><strong>03 · VISUAL</strong><small>Tạo cảnh nhất quán</small><span class="state">Chưa có job / cần GPU local</span></div>
 <div class="node" id="audio"><strong>03 · AUDIO</strong><small>Voice / ASMR</small><span class="state">Chưa có worker</span></div>
 <div class="node" id="render"><strong>03 · RENDER</strong><small>FFmpeg MP4</small><span class="state">Chưa có worker</span></div>
 </div>
@@ -41,7 +41,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="stats" id="metrics"></div>
 <div class="panel"><div class="tools"><h2 style="font-size:17px">Job activity</h2><span class="tag" id="sync">Chưa cập nhật</span></div><div id="events"></div></div>
 </div>
-<div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không yêu cầu bạn duyệt kịch bản; duyệt duy nhất ở MP4 cuối cùng trên Dashboard.</p></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
+<div class="panel"><div class="tools"><strong>Nội dung ngách theo giờ</strong><a href="./research-feed.html">Xem các nguồn RSS →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Worker video chạy trên máy Windows khi được cấu hình.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không yêu cầu bạn duyệt kịch bản; duyệt duy nhất ở MP4 cuối cùng trên Dashboard.</p></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
