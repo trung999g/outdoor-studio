@@ -15,7 +15,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 @media(prefers-reduced-motion:reduce){.connector.active:before{animation:none}}
 </style></head><body><main>
 <div class="top"><a href="./">← Outdoor Studio</a><span class="tag">WORKFLOW SYSTEM</span></div>
-<h1>Autonomous Video Pipeline</h1><p>Giám sát sơ đồ vận hành 24/7 · Quét ngách theo lịch mỗi giờ · Chỉ duyệt video thành phẩm.</p>
+<h1>Autonomous Video Pipeline</h1><p>Giám sát quy trình theo giờ · Chỉ xác nhận các bước thực sự chạy · Duyệt duy nhất MP4 cuối cùng.</p>
 <div class="tools"><span id="schedule" class="tag">Lịch: mỗi giờ, phút 17 UTC</span><button id="refresh">↻ Làm mới</button></div>
 <div class="panel"><div class="diagram">
 <div class="node" id="research"><strong>01 · DISCOVER</strong><small>Niche Signal Collector · Mỗi 1 giờ</small><span class="state">Đã cấu hình lịch GitHub Actions · Chưa xác minh lượt chạy</span></div>
@@ -41,7 +41,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="stats" id="metrics"></div>
 <div class="panel"><div class="tools"><h2 style="font-size:17px">Job activity</h2><span class="tag" id="sync">Chưa cập nhật</span></div><div id="events"></div></div>
 </div>
-<div class="panel"><div class="tools"><strong>Nội dung ngách theo giờ</strong><a href="./research-feed.html">Xem các nguồn RSS →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Worker video chạy trên máy Windows khi được cấu hình.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không yêu cầu bạn duyệt kịch bản; duyệt duy nhất ở MP4 cuối cùng trên Dashboard.</p></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
+<div class="panel"><div class="tools"><strong>Nội dung ngách theo giờ</strong><a href="./research-feed.html">Xem các nguồn RSS →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Worker video chạy trên máy Windows khi được cấu hình.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không yêu cầu bạn duyệt kịch bản; duyệt duy nhất ở MP4 cuối cùng trên Dashboard.</p></div><div class="panel"><div class="tools"><strong>Nhật ký Full Flow mỗi giờ</strong><span class="tag" id="flowStamp">Chưa có lượt chạy</span></div><p class="sub">Kết quả thật từ GitHub Actions, Supabase và worker cục bộ. Không tự đánh dấu các bước chưa chạy.</p><div id="flowTrace"></div></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
@@ -70,7 +70,42 @@ async function refresh(){if(!user)return;
 }
 
 async function checkAI(){if(!user)return;try{const {data:{session}}=await sb.auth.getSession();if(!session)return;const r=await fetch('https://seuechmkcchugdatufus.supabase.co/functions/v1/creative-agent',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe','Content-Type':'application/json'},body:JSON.stringify({action:'status'})});const data=await r.json();if(!r.ok)throw Error('request unsuccessful');aiStatus=data;const node=$('creative');if(!node.classList.contains('active'))node.querySelector('.state').textContent=data.key_configured?'Đã khai báo OPENAI_API_KEY · '+data.model_configured+' · Chưa bật lịch AI':'Không thấy OPENAI_API_KEY trong Edge Function';}catch{if(!$('creative').classList.contains('active'))$('creative').querySelector('.state').textContent='Không kiểm tra được kết nối API'}}
-async function researchSnapshot(){try{const r=await fetch('./data/hourly_research.json',{cache:'no-store'});if(!r.ok)throw Error('no snapshot');const s=await r.json();setNode('research', 'Lần thu thập gần nhất: '+new Date(s.collected_at).toLocaleString('vi-VN'));$('hourly').textContent=(s.niche||'')+' · '+(s.items||[]).length+' tín hiệu từ RSS · '+new Date(s.collected_at).toLocaleString('vi-VN')+'. Chưa xác minh nội dung video hay viết kịch bản.';}catch{$('hourly').textContent='Lịch thu thập đã cấu hình. Chưa có snapshot thành công hoặc workflow chưa chạy.';}}
+async function researchSnapshot(){
+ let research=null,creative=null;
+ try{
+   const r=await fetch('./data/hourly_research.json',{cache:'no-store'});if(!r.ok)throw Error('no snapshot');
+   research=await r.json();
+   const count=(research.items||[]).length;
+   const when=new Date(research.collected_at).toLocaleString('vi-VN');
+   setNode('research','Hoàn thành · '+count+' nguồn · '+when);
+   $('hourly').textContent=(research.niche||'')+' · '+count+' tín hiệu RSS · '+when+' · chỉ có metadata, chưa xem trực tiếp video.';
+   $('flowStamp').textContent=when;
+ }catch{
+   setNode('research','Chưa có snapshot thực tế');
+   $('hourly').textContent='Chưa có bản ghi thu thập thành công. Kiểm tra GitHub Actions.';
+ }
+ try{const r=await fetch('./data/pipeline_status.json',{cache:'no-store'});if(r.ok)creative=await r.json()}catch{}
+ const trace=$('flowTrace');trace.replaceChildren();
+ function add(stage,status,detail,url){
+   const wrap=document.createElement('div');wrap.className='log';
+   const body=document.createElement('span');body.textContent=stage+' · '+status+' — '+detail;
+   wrap.append(body);
+   if(url){const link=document.createElement('a');link.href=url;link.textContent='Xem';wrap.append(link)}
+   trace.append(wrap);
+ }
+ add('01 · DISCOVER',research?'COMPLETED':'NOT VERIFIED',research?(research.items||[]).length+' tín hiệu RSS từ nguồn công khai':'chưa có lượt chạy thành công','./research-feed.html');
+ const creativeState=creative?.status||'not_started';
+ add('02 · CREATIVE',creativeState.toUpperCase(),creative?.reason||'Chưa có lượt tạo kịch bản tự động được xác minh','./creative-library.html');
+ add('03 · VISUAL','WAITING','ComfyUI cần máy Windows NVIDIA trực tuyến');
+ add('03 · AUDIO','WAITING','Voicebox cần có cấu hình và mẫu âm thanh hợp lệ');
+ add('03 · RENDER','WAITING','FFmpeg chỉ ghép video khi đã có các shot thực tế');
+ add('04 · QA','WAITING','Chưa có video để kiểm tra chất lượng');
+ add('05 · FINAL APPROVAL','WAITING','Chỉ có MP4 thật mới được đưa vào hàng chờ duyệt','./');
+ if(creativeState==='blocked'||creativeState==='failed'){
+   const n=$('creative');if(!n.classList.contains('active'))setNode('creative',creative?.reason||'Creative không thể chạy',false,creativeState==='failed');
+ }
+}
+
 $('refresh').onclick=async()=>{await Promise.all([refresh(),researchSnapshot()]);await checkAI()};
 $('login').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert(error.message)};
 const {data}=await sb.auth.getUser();user=data?.user;$('signin').classList.toggle('hide',!!user);$('private').classList.toggle('hide',!user);
