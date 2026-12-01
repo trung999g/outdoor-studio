@@ -1,0 +1,17 @@
+# Outdoor Studio - free static hosting. No database or paid worker is provisioned.
+services:
+  - type: web
+    name: outdoor-studio
+    runtime: static
+    plan: free
+    branch: main
+    buildCommand: echo "Outdoor Studio static site ready"
+    staticPublishPath: .
+    autoDeployTrigger: commit
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
