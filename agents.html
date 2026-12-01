@@ -88,6 +88,22 @@ async function reload(){
  const jobArea=$('jobs');jobArea.replaceChildren();if(!jobs.length){jobArea.append(el('p','muted','Chưa có production job. Không có agent nào được báo cáo là đang chạy.'))}
  else jobs.forEach(j=>{const d=el('div','job');const date=j.updated_at?new Date(j.updated_at).toLocaleString('vi-VN'):'—';d.textContent=(j.stage||'stage')+' · '+j.status+' · '+(j.provider||'no-provider')+' · '+date+' · số lần thử '+(j.attempts??0)+(j.error_message?' · lỗi: '+j.error_message:'');jobArea.append(d)});
 }
+$('runDraft').onclick=async()=>{
+ const btn=$('runDraft');btn.disabled=true;$('runResult').textContent='Đang xử lý...';
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)throw Error('Cần đăng nhập Google');
+  const res=await fetch('https://seuechmkcchugdatufus.supabase.co/functions/v1/agent-workflow',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe'},
+   body:JSON.stringify({action:'draft'})
+  });
+  const data=await res.json();if(!res.ok)throw Error(data.error||'Workflow failed');
+  $('runResult').textContent='Đã tạo: '+data.video.title+' — chờ duyệt trên Dashboard.';
+  notify('Đã tạo kịch bản mẫu. Đây chưa phải nội dung đã xác minh.');await reload();
+ }catch(e){$('runResult').textContent=e.message;notify(e.message,true)}
+ finally{btn.disabled=false}
+};
 $('loginBtn').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)notify(error.message,true)};
 $('reload').onclick=async()=>{try{await reload();notify('Đã cập nhật trạng thái từ Supabase.')}catch(e){notify(e.message,true)}};
 const {data}=await sb.auth.getUser();user=data?.user||null;
