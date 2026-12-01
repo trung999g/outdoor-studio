@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outdoor Studio | Ready to Publish</title><style>
+*{box-sizing:border-box}body{background:#0b1220;color:#e9f3ff;font:15px system-ui,sans-serif;margin:0}main{max-width:850px;margin:32px auto;padding:16px}h1{font-size:28px}a{color:#74d6ff}p{color:#b1bfd2;line-height:1.5}.panel{background:#152238;border:1px solid #2c415e;border-radius:14px;padding:22px;margin:20px 0}label{display:block;margin-top:15px;font-weight:600}select,input{width:100%;padding:12px;color:white;background:#0e1929;border:1px solid #435677;border-radius:8px;margin:8px 0}input[type=checkbox]{width:auto;margin-right:8px}button{background:#38bdf8;color:#071a2e;padding:12px 16px;border:none;border-radius:8px;font-weight:700;cursor:pointer}button:disabled{opacity:.5}.hint{background:#2d3440;padding:14px;border-radius:10px;color:#ffdbab}.muted{font-size:12px}.hide{display:none}.message{padding:12px;background:#293f56;border-radius:10px;margin:10px 0}</style></head><body><main>
+<a href="./social.html">← Social Config</a><h1>Kiểm tra & phê duyệt xuất bản</h1><p>Chỉ video gốc, có quyền sử dụng và đã được bạn kiểm tra mới được đưa vào hàng đợi xử lý tự động. Đăng công khai cần OAuth social và cấu hình worker riêng.</p>
+<p class="hint">Supabase Free giới hạn mỗi tệp tối đa 50 MB. Video lớn hơn cần lưu trữ phù hợp khác. Hiện tại hỗ trợ upload MP4 tối đa 50 MB vào vùng lưu trữ riêng tư.</p>
+<div id="notice" class="message hide"></div><div id="signedout" class="panel"><button id="signin">Đăng nhập Google</button></div>
+<section id="panel" class="panel hide"><h2>1. Chọn video thành phẩm</h2><form id="upload">
+<label for="video">Video project</label><select id="video" required></select>
+<label for="file">Tệp video MP4</label><input id="file" type="file" accept="video/mp4" required>
+<label><input id="rights" type="checkbox" required> Tôi xác nhận video là nội dung gốc hoặc đã được cấp quyền sử dụng.</label>
+<label><input id="quality" type="checkbox" required> Tôi đã kiểm tra chất lượng, nội dung và quyền xuất bản.</label>
+<button type="submit" id="save">Lưu video & phê duyệt bước xuất bản</button>
+</form>
+<p class="muted">Sau khi tải lên: video chuyển trạng thái ready và ghi nhận phê duyệt giai đoạn publish. Để worker upload, cần thêm lịch đăng tại Social Config và bật xử lý YouTube đã duyệt.</p>
+</section>
+</main><script type="module">
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
+const db=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}}),$=id=>document.getElementById(id);
+function notify(text){$('notice').textContent=text;$('notice').classList.remove('hide')}
+async function ensure(req){const{data,error}=await req;if(error)throw error;return data}
+$('signin').onclick=async()=>{const{error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)notify(error.message)};
+let user;
+async function init(){const {data}=await db.auth.getUser();user=data.user;$('signedout').classList.toggle('hide',!!user);$('panel').classList.toggle('hide',!user);if(!user)return;try{const rows=await ensure(db.from('video_projects').select('id,title').eq('owner_id',user.id).order('created_at',{ascending:false}));$('video').replaceChildren();for(const r of rows){const o=document.createElement('option');o.value=r.id;o.textContent=r.title;$('video').append(o)}}catch(e){notify(e.message)}}
+$('upload').onsubmit=async e=>{e.preventDefault();const f=$('file').files?.[0],id=$('video').value;if(!id||!f)return notify('Cần chọn dự án và MP4');if(f.type!=='video/mp4'||f.size>50*1024*1024||f.size===0)return notify('Chỉ nhận MP4 hợp lệ tối đa 50MB');const b=$('save');b.disabled=true;try{
+const objectPath=user.id+'/'+id+'/'+crypto.randomUUID()+'.mp4';
+await ensure(db.storage.from('video-renders').upload(objectPath,f,{contentType:'video/mp4',upsert:false}));
+await ensure(db.from('video_assets').insert({owner_id:user.id,video_id:id,asset_type:'render',storage_path:'video-renders/'+objectPath,metadata:{filename:f.name,bytes:f.size,mime:'video/mp4'}}));
+await ensure(db.from('video_projects').update({status:'ready'}).eq('id',id).eq('owner_id',user.id));
+await ensure(db.from('approvals').insert({owner_id:user.id,video_id:id,stage:'publish',decision:'approved',notes:'Owner rights and QA confirmation via Outdoor Studio',decided_at:new Date().toISOString()}));
+notify('Đã lưu video MP4 và phê duyệt xuất bản. Hãy tạo lịch ở Social Config; chưa có bài đăng công khai.');
+}catch(err){notify('Không thể hoàn tất: '+err.message)}finally{b.disabled=false}};
+await init();
+</script></body></html>
