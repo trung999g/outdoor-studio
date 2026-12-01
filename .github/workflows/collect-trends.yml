@@ -1,8 +1,6 @@
-name: Daily niche signals
+name: Legacy manual broad trend research (one niche mode)
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 1 * * *'
 permissions:
   contents: write
 concurrency:
