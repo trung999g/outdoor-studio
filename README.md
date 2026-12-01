@@ -1,5 +1,19 @@
 # Outdoor Studio
 
+## Live website
+
+**https://outdoor-studio.onrender.com**
+
+The existing Render Static Site deploys automatically from this repository's
+`main` branch. Supabase project `outdoor-studio` provides authentication and
+database storage on its Free organization plan. These account connections and
+the running site were checked on 2026-12-01 (UTC).
+
+`render.yaml` uses `runtime: static` without a `plan` field, as required by
+Render's Blueprint specification. No paid web service, worker, disk, or database
+is created by this configuration. Free hosting remains subject to provider
+usage allowances.
+
 Cloud-based video production workspace. This is an initial MVP, **not** a working video generator or automatic publisher yet.
 
 ## Current features

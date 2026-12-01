@@ -3,7 +3,7 @@ services:
   - type: web
     name: outdoor-studio
     runtime: static
-    plan: free
+    # Static sites use free static hosting and do not accept a compute plan.
     branch: main
     buildCommand: echo "Outdoor Studio static site ready"
     staticPublishPath: .
