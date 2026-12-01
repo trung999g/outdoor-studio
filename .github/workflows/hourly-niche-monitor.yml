@@ -1,6 +1,10 @@
 name: Hourly Niche + Creative Pipeline
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hourly-niche-monitor.yml'
   schedule:
     - cron: '17 * * * *'
 permissions:
