@@ -1,112 +1,76 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><title>Outdoor Studio | Agent Network</title>
-<style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#e6eef9;background:#0b1220}
-*{box-sizing:border-box}body{margin:0}a{color:#8cdeff}button{font:inherit;cursor:pointer}
-main{max-width:1220px;padding:28px 20px 60px;margin:auto}.top,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.top a{font-size:14px;text-decoration:none}h1{font-size:29px;letter-spacing:-.6px;margin:25px 0 6px}h2{font-size:18px;margin:0 0 12px}.sub{color:#94a8c2;font-size:14px;line-height:1.6;max-width:810px}
-.panel{background:#121e30;border:1px solid #2b405b;border-radius:18px;padding:23px;margin-top:20px}
-.button{background:#1c3450;color:#eaf4ff;border:1px solid #42627e;padding:10px 15px;border-radius:9px;font-weight:650}.button.primary{background:#40bded;border:0;color:#041b2d}
-.tag{display:inline-block;background:#24374f;color:#c1d7ef;border-radius:100px;font-size:12px;padding:6px 11px}
-.legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:12px;color:#a9bed8}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#59708d}.legend i.active{background:#44d0b0}.legend i.failed{background:#ff888b}
-.board{position:relative;overflow:hidden;border:1px solid #31445e;border-radius:18px;background:radial-gradient(ellipse at 50% 15%,#192b46 0%,#0d192c 60%,#0a1525 100%);padding:30px 24px}
-.board:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#29405c26 1px,transparent 1px),linear-gradient(90deg,#29405c26 1px,transparent 1px);background-size:30px 30px;pointer-events:none}
-.network{position:relative;z-index:1;display:grid;justify-items:center;gap:0}
-.node{position:relative;min-width:210px;max-width:290px;width:100%;border:1px solid #435b77;background:#15263e;border-radius:15px;padding:14px 16px;text-align:center;box-shadow:0 10px 30px #0002;transition:border-color .2s,box-shadow .2s}
-.node strong{display:block;font-size:14px}.node small{display:block;font-size:11px;color:#a8b9ce;margin-top:5px;line-height:1.45}
-.node .state{display:inline-block;font-size:10px;margin-top:9px;border-radius:100px;background:#273c55;padding:4px 8px;color:#bfcee2}
-.node.lead{border-color:#53a9ed;background:linear-gradient(145deg,#214e79,#14283f)}
-.node.lead .avatar{font-weight:800;background:#64caff;color:#052038;width:33px;height:33px;display:grid;place-items:center;border-radius:10px;margin:0 auto 9px}
-.node.live{border-color:#44d0b0;box-shadow:0 0 0 1px #2c8e74,0 0 25px #24b58a28}
-.node.live .state{color:#c2f9e9;background:#176351}
-.node.failed{border-color:#e67982}.node.failed .state{background:#6b303b;color:#ffd8d9}
-.arrow{height:36px;width:2px;background:linear-gradient(#4c789e,#649fd1);position:relative}
-.arrow:after{content:"";position:absolute;bottom:0;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #6da6d4}
-.arrow.live:before{content:"";position:absolute;height:10px;width:8px;border-radius:9px;background:#54f3d1;left:-3px;top:0;box-shadow:0 0 13px #54f3d1;animation:flow 1.5s linear infinite}
-@keyframes flow{to{transform:translateY(26px)}}
-.cluster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px;width:100%}
-.cluster .node{min-width:0;max-width:none}
-.branch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:34px;gap:12px}
-.branch div{border-top:2px solid #496a8a;border-left:2px solid #496a8a;border-right:2px solid #496a8a;border-radius:8px 8px 0 0;margin-top:10px}
-.branch div:first-child{border-right:none;border-radius:8px 0 0 0;margin-left:50%}
-.branch div:last-child{border-left:none;border-radius:0 8px 0 0;margin-right:50%}
-.branch div:nth-child(2){border:0;border-left:2px solid #496a8a;justify-self:center;width:2px}
-.stage{text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#89a4c2;margin:9px 0 13px}
-.panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.metric{border:1px solid #2f4762;border-radius:12px;padding:16px;background:#0c192b}.metric b{font-size:25px;display:block;margin-top:7px}.metric span{font-size:12px;color:#a6b8ce}
-.timeline{max-height:340px;overflow:auto}.event{padding:12px 3px;border-bottom:1px solid #283d58;font-size:13px;display:flex;justify-content:space-between;gap:18px}.event span{color:#9bb1ca}.empty{font-size:13px;color:#94a9c3;padding:12px 0}
-.info{border-radius:12px;padding:13px 16px;background:#243347;color:#cfdef0;font-size:13px;line-height:1.6;margin-top:16px}
-#message{margin:18px 0;padding:12px;background:#273e58;border-radius:8px;font-size:13px}#message.error{background:#54313e}#message:empty{display:none}
-.login{margin-top:18px} @media(max-width:760px){.board{padding:22px 10px}.cluster{grid-template-columns:1fr;gap:10px}.branch{display:none}.cluster .node{max-width:290px;margin:auto}.cluster .node:not(:last-child):after{content:"↓";display:block;position:absolute;left:50%;bottom:-14px;color:#8ed0ff}.panel-grid{grid-template-columns:1fr}.event{display:block}.event span{display:block;margin-top:5px}}
-@media(prefers-reduced-motion:reduce){.arrow.live:before{animation:none}.node{transition:none}}
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outdoor Studio · System Workflow</title><style>
+:root{font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#eff5ff}*{box-sizing:border-box}body{margin:0}main{max-width:1020px;margin:auto;padding:30px 20px}a{color:#80d7fb}h1{font-size:28px;margin:20px 0 6px}p{color:#9fb1c9;line-height:1.55}.top,.tools{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.tag{font-size:12px;background:#21394f;color:#bae1f5;padding:6px 12px;border-radius:30px}.panel{background:#121e30;border:1px solid #30445e;border-radius:16px;padding:20px;margin:18px 0}
+.diagram{display:grid;justify-items:center;gap:0;padding:26px 14px;border:1px solid #30445e;border-radius:16px;background:#0c192a}
+.node{border:1px solid #3b5572;border-radius:11px;padding:15px 20px;width:100%;max-width:540px;text-align:center;background:#172840;position:relative;transition:box-shadow .3s,border-color .3s}.node strong{display:block;font-size:15px}.node small{font-size:12px;color:#99b2cd;display:block;margin-top:6px}.node.active{border-color:#35d6ae;box-shadow:0 0 20px #20d3a637}.node.error{border-color:#ff8b93}
+.state{font-size:11px;color:#cad5e4;display:block;margin-top:8px}.node.active .state{color:#67e9c4}
+.connector{height:27px;border-left:2px solid #587998;position:relative}.connector:after{content:"";position:absolute;left:-5px;bottom:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #6a90b3}
+.connector.active:before{content:"";position:absolute;background:#50efc4;width:8px;height:9px;border-radius:50%;left:-5px;top:0;animation:run 1.1s linear infinite}@keyframes run{to{transform:translateY(20px)}}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.split .node{padding:14px 6px;min-width:0}.split .node strong{font-size:13px}
+button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px;padding:10px 14px;cursor:pointer;font:inherit}button:disabled{opacity:.5}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:#0c192b;padding:16px;border-radius:11px;border:1px solid #293e57}.stat b{font-size:22px;display:block;margin-top:6px}.stat span{font-size:12px;color:#a2b7cf}
+.log{font-size:13px;border-top:1px solid #34435d;padding:10px 0;display:flex;justify-content:space-between;gap:10px}.log em{color:#92a9c5;font-style:normal}
+.note{font-size:13px;color:#b6c8dd;background:#243145;border-radius:10px;padding:13px;line-height:1.6}.hide{display:none!important}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.diagram{padding:15px 7px}.log{display:block}}
+@media(prefers-reduced-motion:reduce){.connector.active:before{animation:none}}
 </style></head><body><main>
-<div class="top"><a href="./">← Production Dashboard</a><span class="tag">OUTDOOR STUDIO · AGENT NETWORK</span></div>
-<h1>Agent Collaboration Map</h1>
-<p class="sub">Bản đồ hoạt cảnh phối hợp giữa các agent. ChatGPT trong cuộc trò chuyện là Creative Director, không phải worker tự chạy trên server. Nội dung nghiên cứu, kịch bản và phân cảnh không xuất hiện tại đây.</p>
-<div class="bar"><div class="legend"><span><i></i> Chờ / chưa có job</span><span><i class="active"></i> Job đang chạy</span><span><i class="failed"></i> Job lỗi</span></div><button id="refresh" class="button">↻ Cập nhật trạng thái</button></div>
-<div id="message" role="status"></div>
-<div class="board"><div class="network">
- <div class="node lead" id="node-chatgpt"><div class="avatar">AI</div><strong>ChatGPT · Creative Director</strong><small>Nghiên cứu ngách · Câu chuyện · Kịch bản · Storyboard, thực hiện trong ChatGPT</small><span class="state">Trong cuộc trò chuyện · không có telemetry</span></div>
- <div class="arrow"></div>
- <div class="node" id="node-orchestrator"><strong>Orchestrator</strong><small>Nhận công việc đã duyệt, quản lý quy trình và điều phối</small><span class="state">Chưa có job</span></div>
- <div class="arrow" id="edge-preproduction"></div><div class="stage">Pre-production &amp; approvals</div>
- <div class="node" id="node-storyboard"><strong>Storyboard Handoff</strong><small>Cấu trúc shot · Nhân vật · Continuity</small><span class="state">Chưa có worker</span></div>
- <div class="arrow" id="edge-production"></div><div class="stage">Production workers</div>
- <div class="branch"><div></div><div></div><div></div></div>
- <div class="cluster">
-  <div class="node" id="node-visual"><strong>Visual Agent</strong><small>Cảnh quay &amp; nhất quán hình ảnh</small><span class="state">Chưa có worker</span></div>
-  <div class="node" id="node-voice"><strong>Voice / Sound Agent</strong><small>Thuyết minh, ambience &amp; ASMR</small><span class="state">Chưa có worker</span></div>
-  <div class="node" id="node-render"><strong>Render Agent</strong><small>FFmpeg · Video dọc 9:16 · MP4</small><span class="state">Chưa có worker</span></div>
- </div>
- <div class="arrow" id="edge-quality"></div>
- <div class="node" id="node-quality"><strong>Quality Agent</strong><small>Kiểm tra âm thanh, hình ảnh, continuity và quyền sử dụng</small><span class="state">Chưa có worker</span></div>
- <div class="arrow"></div>
- <div class="node" id="node-approval"><strong>Human Approval</strong><small>Bạn duyệt nội dung và video trước khi xuất bản</small><span class="state">Yêu cầu phê duyệt</span></div>
- <div class="arrow" id="edge-publisher"></div>
- <div class="node" id="node-publisher"><strong>Publisher Agent</strong><small>YouTube workflow · Kiểm tra phê duyệt</small><span class="state">Có backend một phần</span></div>
- <div class="arrow" id="edge-analytics"></div>
- <div class="node" id="node-analytics"><strong>Analytics Agent</strong><small>Thu thập kết quả bài đã đăng</small><span class="state">Có backend một phần</span></div>
- </div></div>
-<div class="info" id="truth">Hoạt cảnh chỉ được kích hoạt khi Supabase trả về job có trạng thái đang chạy. Không có job sẽ không có hiệu ứng chuyển giao giả. ChatGPT trong chat không thể hiển thị trạng thái trực tuyến trên website nếu chưa kết nối hệ thống ghi telemetry.</div>
-<section id="loginPanel" class="panel login"><h2>Xác thực để xem tình trạng thật</h2><p class="sub">Đăng nhập tài khoản Outdoor Studio để đọc job và log của riêng bạn từ Supabase.</p><button class="button primary" id="loginBtn">Đăng nhập Google</button></section>
-<div id="workspace" hidden>
-<section class="panel"><div class="bar"><h2>Production status</h2><span class="tag" id="lastSync">Chưa đồng bộ</span></div><div class="panel-grid" id="metrics"></div></section>
-<section class="panel"><h2>Nhật ký giao tiếp giữa các agent</h2><p class="sub">Hiển thị sự kiện từ các job thực trong Supabase. Đây không phải hội thoại giả lập giữa các AI.</p><div id="events" class="timeline"></div></section>
+<div class="top"><a href="./">← Outdoor Studio</a><span class="tag">WORKFLOW SYSTEM</span></div>
+<h1>Autonomous Video Pipeline</h1><p>Giám sát sơ đồ vận hành 24/7 · Quét ngách theo lịch mỗi giờ · Chỉ duyệt video thành phẩm.</p>
+<div class="tools"><span id="schedule" class="tag">Lịch: mỗi giờ, phút 17 UTC</span><button id="refresh">↻ Làm mới</button></div>
+<div class="panel"><div class="diagram">
+<div class="node" id="research"><strong>01 · DISCOVER</strong><small>Niche Signal Collector · Mỗi 1 giờ</small><span class="state">Đã cấu hình lịch GitHub Actions · Chưa xác minh lượt chạy</span></div>
+<div class="connector"></div>
+<div class="node" id="creative"><strong>02 · CHATGPT CREATIVE AGENT</strong><small>Phân tích nguồn → Ý tưởng → Kịch bản → Storyboard</small><span class="state">Chưa kết nối AI API chạy nền</span></div>
+<div class="connector"></div>
+<div class="split">
+<div class="node" id="visual"><strong>03 · VISUAL</strong><small>Tạo cảnh nhất quán</small><span class="state">Chưa có worker</span></div>
+<div class="node" id="audio"><strong>03 · AUDIO</strong><small>Voice / ASMR</small><span class="state">Chưa có worker</span></div>
+<div class="node" id="render"><strong>03 · RENDER</strong><small>FFmpeg MP4</small><span class="state">Chưa có worker</span></div>
 </div>
+<div class="connector"></div>
+<div class="node" id="quality"><strong>04 · AUTO QUALITY CONTROL</strong><small>Phát hiện lỗi hình / tiếng / continuity</small><span class="state">Chưa có worker QC</span></div>
+<div class="connector"></div>
+<div class="node" id="approval"><strong>05 · FINAL VIDEO REVIEW</strong><small>Bạn chỉ xem MP4 cuối cùng và quyết định duyệt</small><span class="state">Chưa có video chờ duyệt</span></div>
+<div class="connector"></div>
+<div class="node" id="publish"><strong>06 · PUBLISH & ANALYTICS</strong><small>Chỉ đăng sau khi MP4 cuối cùng được duyệt</small><span class="state">Có worker xuất bản một phần</span></div>
+</div>
+<div class="note" style="margin-top:16px">Không có video nào được coi là đã sản xuất nếu chưa có file MP4 và worker xác nhận. Hiệu ứng chỉ bật khi có job thật đang chạy. ChatGPT trong cửa sổ chat không thể tự hoạt động liên tục trên web nếu chưa kết nối AI API riêng.</div>
+</div>
+<div id="signin" class="panel"><strong>Đăng nhập để xem job thật</strong><p>Tình trạng workflow được đọc từ tài khoản Supabase của bạn.</p><button id="login">Đăng nhập Google</button></div>
+<div id="private" class="hide">
+<div class="stats" id="metrics"></div>
+<div class="panel"><div class="tools"><h2 style="font-size:17px">Job activity</h2><span class="tag" id="sync">Chưa cập nhật</span></div><div id="events"></div></div>
+</div>
+<div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
-const $=x=>document.getElementById(x);let user=null;
-const stateMap={storyboard:'storyboard',visual:'visual',image:'visual',voice:'voice',audio:'voice',sound:'voice',render:'render',ffmpeg:'render',quality:'quality',qc:'quality',publish:'publisher',publisher:'publisher',analytics:'analytics',research:'orchestrator',script:'orchestrator',orchestrator:'orchestrator'};
-const nodes=['orchestrator','storyboard','visual','voice','render','quality','publisher','analytics'];
-const defaultStates={orchestrator:'Có backend bản khởi động',storyboard:'Chưa có worker',visual:'Chưa có worker',voice:'Chưa có worker',render:'Chưa có worker',quality:'Chưa có worker',publisher:'Có backend một phần',analytics:'Có backend một phần'};
-function show(msg,bad=false){$('message').textContent=msg;$('message').className=bad?'error':''}
-function mapStage(s){const key=String(s||'').toLowerCase();return stateMap[key]||Object.keys(stateMap).find(k=>key.includes(k))&&stateMap[Object.keys(stateMap).find(k=>key.includes(k))]||null}
-function badge(el,text){el.querySelector('.state').textContent=text}
-function metric(label,count){const el=document.createElement('div');el.className='metric';const a=document.createElement('span'),b=document.createElement('b');a.textContent=label;b.textContent=String(count);el.append(a,b);return el}
-function eventLine(stage,status,when,message){const div=document.createElement('div');div.className='event';const a=document.createElement('div'),b=document.createElement('span');a.textContent=stage+' · '+status+(message?' · '+message.slice(0,190):'');b.textContent=new Date(when).toLocaleString('vi-VN');div.append(a,b);return div}
-async function load(){
- if(!user)return;
- const [prod,drafts]=await Promise.all([
- sb.from('production_jobs').select('id,stage,status,updated_at,error_message').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(50),
- sb.from('agent_runs').select('id,agent_key,status,updated_at,error_message').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(30)]);
- if(prod.error)throw prod.error;if(drafts.error)throw drafts.error;
- const jobs=[...(prod.data||[]),...(drafts.data||[]).map(x=>({...x,stage:x.agent_key}))].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
- const active=jobs.filter(x=>['running','processing'].includes(x.status));
- const failed=jobs.filter(x=>x.status==='failed');
- for(const node of nodes){const el=$('node-'+node);el.classList.remove('live','failed');const related=jobs.filter(x=>mapStage(x.stage)===node);const live=related.find(x=>['running','processing'].includes(x.status));const recent=related[0];if(live){el.classList.add('live');badge(el,'Đang xử lý · '+live.status)}else if(recent?.status==='failed'){el.classList.add('failed');badge(el,'Lỗi · cần kiểm tra')}else if(recent){badge(el,'Lần cuối: '+recent.status)}else badge(el,defaultStates[node]);}
- for(const [id,node] of [['edge-preproduction','orchestrator'],['edge-production','storyboard'],['edge-quality','render'],['edge-publisher','publisher'],['edge-analytics','analytics']])$(''+id).classList.toggle('live',active.some(x=>mapStage(x.stage)===node));
- const metrics=$('metrics');metrics.replaceChildren(metric('Đang chạy',active.length),metric('Lỗi',failed.length),metric('Đã ghi nhận',jobs.length));
- const events=$('events');events.replaceChildren();
- if(!jobs.length){const p=document.createElement('p');p.className='empty';p.textContent='Chưa có sự kiện thực tế. Sơ đồ hiện ở trạng thái nghỉ.';events.append(p)}
- else for(const j of jobs.slice(0,35))events.append(eventLine(j.stage,j.status,j.updated_at,j.error_message));
- $('lastSync').textContent='Đồng bộ: '+new Date().toLocaleTimeString('vi-VN');
- show(active.length?'Có '+active.length+' job đang chạy · hiệu ứng chỉ phản ánh trạng thái từ Supabase.':'Không có job đang chạy. Sơ đồ đang ở trạng thái nghỉ.');
+const $=id=>document.getElementById(id);let user;
+function setNode(id,text,active=false,bad=false){const n=$(id);n.classList.toggle('active',active);n.classList.toggle('error',bad);n.querySelector('.state').textContent=text}
+const stageMap={research:'research',script:'creative',storyboard:'creative',orchestrator:'creative',visual:'visual',image:'visual',voice:'audio',audio:'audio',sound:'audio',render:'render',ffmpeg:'render',quality:'quality',qc:'quality',publish:'publish',publisher:'publish',analytics:'publish'};
+function findNode(stage){const s=String(stage||'').toLowerCase();return Object.entries(stageMap).find(([key])=>s.includes(key))?.[1]||null}
+function stat(a,v){const d=document.createElement('div');d.className='stat';const label=document.createElement('span');label.textContent=a;const n=document.createElement('b');n.textContent=v;d.append(label,n);return d}
+async function refresh(){if(!user)return;
+ const [jobs,runs,vids]=await Promise.all([
+ sb.from('production_jobs').select('stage,status,updated_at,error_message').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(50),
+ sb.from('agent_runs').select('agent_key,status,updated_at,error_message').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(30),
+ sb.from('video_projects').select('status').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100)]);
+ if(jobs.error||runs.error||vids.error){$('sync').textContent='Lỗi đọc trạng thái';return}
+ const all=[...(jobs.data||[]),...(runs.data||[]).map(x=>({...x,stage:x.agent_key}))].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+ for(const id of ['creative','visual','audio','render','quality','publish']){
+ const rel=all.filter(x=>findNode(x.stage)===id),active=rel.some(x=>['running','processing'].includes(x.status)),bad=!active&&rel[0]?.status==='failed';
+ const fallback={creative:'Chưa có AI API chạy nền',visual:'Chưa có worker',audio:'Chưa có worker',render:'Chưa có worker',quality:'Chưa có worker',publish:'Có backend một phần'};
+ setNode(id,active?'Đang thực thi':bad?'Job gần nhất lỗi':rel.length?'Job gần nhất: '+rel[0].status:fallback[id],active,bad);}
+ const videos=vids.data||[],pending=videos.filter(x=>['review','ready'].includes(x.status)).length;
+ setNode('approval',pending?pending+' dự án ở bước review/ready (chưa xác nhận đủ MP4)':'Chưa có video xác minh chờ duyệt');
+ $('metrics').replaceChildren(stat('Job đang chạy',all.filter(x=>['running','processing'].includes(x.status)).length),stat('Job lỗi',all.filter(x=>x.status==='failed').length),stat('Dự án review/ready',pending),stat('Lượt job gần nhất',all.length));
+ const log=$('events');log.replaceChildren();if(!all.length){const p=document.createElement('p');p.textContent='Không có job thực tế.';log.append(p)}
+ for(const j of all.slice(0,20)){const d=document.createElement('div'),l=document.createElement('span'),time=document.createElement('em');d.className='log';l.textContent=j.stage+' · '+j.status+(j.error_message?' · '+j.error_message.slice(0,110):'');time.textContent=new Date(j.updated_at).toLocaleString('vi-VN');d.append(l,time);log.append(d)}
+ $('sync').textContent='Đồng bộ '+new Date().toLocaleTimeString('vi-VN');
 }
-$('refresh').onclick=()=>load().catch(e=>show('Không đọc được trạng thái: '+e.message,true));
-$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)show(error.message,true)};
-const {data}=await sb.auth.getUser();user=data?.user||null;
-$('loginPanel').hidden=!!user;$('workspace').hidden=!user;if(user){load().catch(e=>show('Không tải được trạng thái: '+e.message,true));setInterval(()=>{if(document.visibilityState==='visible')load().catch(()=>{})},15000)}
+async function researchSnapshot(){try{const r=await fetch('./data/hourly_research.json',{cache:'no-store'});if(!r.ok)throw Error('no snapshot');const s=await r.json();setNode('research', 'Lần thu thập gần nhất: '+new Date(s.collected_at).toLocaleString('vi-VN'));$('hourly').textContent=(s.niche||'')+' · '+(s.items||[]).length+' tín hiệu từ RSS · '+new Date(s.collected_at).toLocaleString('vi-VN')+'. Chưa xác minh nội dung video hay viết kịch bản.';}catch{$('hourly').textContent='Lịch thu thập đã cấu hình. Chưa có snapshot thành công hoặc workflow chưa chạy.';}}
+$('refresh').onclick=async()=>{await Promise.all([refresh(),researchSnapshot()])};
+$('login').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert(error.message)};
+const {data}=await sb.auth.getUser();user=data?.user;$('signin').classList.toggle('hide',!!user);$('private').classList.toggle('hide',!user);
+await researchSnapshot();if(user){await refresh();setInterval(()=>{if(document.visibilityState==='visible'){refresh();researchSnapshot()}},15000)}
 </script></main></body></html>
