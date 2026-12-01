@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Outdoor Studio | Agents Control Center</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#eaf2fc}*{box-sizing:border-box}
+body{margin:0}main{max-width:1250px;margin:0 auto;padding:30px 20px}a{color:#7dd3fc}
+h1{font-size:30px;margin:16px 0 6px}h2{font-size:20px}p{color:#a6b7cb;line-height:1.6}
+.panel{background:#142135;border:1px solid #2e3f57;border-radius:15px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;color:#c5d8eb;background:#253a54;padding:5px 10px;border-radius:30px}
+.badge-good{color:#b2f2c1;background:#174333}.badge-warn{color:#f7d8a4;background:#453622}
+button{cursor:pointer;background:#38bdf8;color:#071c30;border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#253b55;color:#e9f3ff;border:1px solid #49607a}
+select{background:#0c192c;color:#eef5ff;border:1px solid #405775;border-radius:8px;padding:9px;width:100%}
+small{color:#93a9c3}.muted{font-size:13px;color:#a8bad0}
+.hint{background:#332d20;border:1px solid #6f5731;color:#f3d9ab;border-radius:10px;padding:12px 15px}
+.notice{padding:12px 15px;background:#23435a;border-radius:10px;margin-top:15px}
+.notice.error{background:#512b36;color:#ffd6dc}.hide{display:none!important}
+.agent{background:#111f31;border:1px solid #32445b;border-radius:12px;padding:18px}
+.agent h3{font-size:16px;margin:0}.agent p{font-size:13px;margin:9px 0}
+.key{font-family:ui-monospace,monospace;color:#8ca4c1;font-size:12px}
+.job{border-top:1px solid #30435b;padding:12px 0;font-size:13px}
+input[type=checkbox]{width:18px;height:18px;accent-color:#38bdf8}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="flex"><a href="./">← Production Dashboard</a><span class="tag">OUTDOOR STUDIO · AGENT CONTROL</span></div>
+<h1>Agents Control Center</h1>
+<p>Thiết kế các agent chuyên biệt cho pipeline sáng tạo video. Cấu hình bật/tắt là ý định vận hành; chỉ agent đã có worker mới thực sự thực hiện tác vụ.</p>
+<div class="hint">Chưa có production worker chạy liên tục cho các agent AI. Không có tác vụ nào được tự động khởi chạy chỉ bằng cách bật công tắc. Orchestrator và pipeline sẽ được nối vào các cấu hình này trong các giai đoạn tiếp theo.</div>
+<div id="message" class="notice hide" role="status"></div>
+<section class="panel" id="loginPanel"><h2>Đăng nhập</h2><p>Dữ liệu agents được bảo vệ theo tài khoản Supabase.</p><button id="loginBtn">Đăng nhập Google</button></section>
+<div id="workspace" class="hide">
+<section class="panel">
+<div class="flex"><h2>Tổng quan hệ thống</h2><button id="reload" class="secondary">Làm mới trạng thái</button></div>
+<div class="grid" id="metrics"></div>
+<p class="muted">Khả năng triển khai được phân loại theo mã nguồn đã có; tình trạng job dựa trên dữ liệu trong Supabase, không phải trạng thái mô phỏng.</p>
+</section>
+<section class="panel"><div class="flex"><h2>Agent Registry</h2><span class="tag">10 vai trò · Orchestrator trung tâm</span></div>
+<div id="agents" class="grid"></div></section>
+<section class="panel"><h2>Luồng thực thi dự kiến</h2>
+<p>Research → Script → <strong>duyệt kịch bản</strong> → Storyboard → Visual + Voice → Render → Quality → <strong>duyệt video</strong> → Publisher → Analytics.</p>
+<p class="muted">Khi triển khai Orchestrator, trạng thái đầu ra và lỗi sẽ lưu trong production_jobs với video_id và owner_id. Publisher phải tuân theo phê duyệt hiện có; không tự xuất bản khi thiếu điều kiện.</p></section>
+<section class="panel"><div class="flex"><h2>Production jobs thực tế</h2><span class="tag" id="jobCount">0 jobs</span></div><div id="jobs"><p class="muted">Chưa tải dữ liệu.</p></div></section>
+</div>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+let user=null,config={};
+const catalog=[
+ {key:'orchestrator',name:'Orchestrator',role:'Chia việc, kiểm tra phụ thuộc, tự phục hồi, chỉ thực thi sau approval',impl:'planned',provider:'unconfigured'},
+ {key:'research',name:'Research Agent',role:'Nghiên cứu một ngách, nguồn công khai, chống trùng ý tưởng',impl:'planned',provider:'unconfigured'},
+ {key:'script',name:'Script Agent',role:'Tiêu đề, hook 3 giây, kịch bản và phân cảnh nội dung',impl:'planned',provider:'unconfigured'},
+ {key:'storyboard',name:'Storyboard Agent',role:'Shot list, thời lượng, nhân vật và continuity',impl:'planned',provider:'unconfigured'},
+ {key:'visual',name:'Visual Agent',role:'Sinh cảnh, kiểm soát nhân vật và phong cách',impl:'planned',provider:'unconfigured'},
+ {key:'voice',name:'Voice Agent',role:'TTS, phát âm và căn thời lượng câu thoại',impl:'planned',provider:'unconfigured'},
+ {key:'render',name:'Render Agent',role:'Dựng MP4 9:16, phụ đề, nhạc và ffprobe/FFmpeg QC',impl:'planned',provider:'unconfigured'},
+ {key:'quality',name:'Quality Agent',role:'Kiểm tra nguồn, kỹ thuật, quyền sử dụng và video trước duyệt',impl:'planned',provider:'unconfigured'},
+ {key:'publisher',name:'Publisher Agent',role:'Đọc lịch + phê duyệt, upload YouTube, ghi publication records',impl:'partial',provider:'github-actions'},
+ {key:'analytics',name:'Analytics Agent',role:'Đọc metrics video đã đăng và rút kinh nghiệm',impl:'partial',provider:'github-actions'}
+];
+function notify(s,err=false){$('message').textContent=s;$('message').className='notice'+(err?' error':'')}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function makeAgent(a){
+ const d=el('div','agent');const top=el('div','flex'),title=el('div'),h=el('h3','',a.name);title.append(h,el('span','key',a.key));
+ const implemented=a.impl==='partial';top.append(title,el('span','tag '+(implemented?'badge-warn':''),implemented?'Có backend một phần':'Chưa có worker'));
+ d.append(top,el('p','',a.role));
+ const saved=config[a.key];const toggle=el('label','flex');toggle.style.margin='10px 0';
+ toggle.append(el('small','', 'Đề xuất kích hoạt khi đã có worker'));
+ const chk=el('input');chk.type='checkbox';chk.checked=!!saved?.enabled;chk.setAttribute('aria-label','Bật cấu hình '+a.name);toggle.append(chk);d.append(toggle);
+ const provider=el('select');['unconfigured','github-actions','windows-nvidia','cloud-worker','external-api'].forEach(x=>{const o=el('option','',x);o.value=x;provider.append(o)});
+ provider.value=saved?.provider||a.provider;d.append(provider);
+ const foot=el('div','flex');foot.style.marginTop='12px';const save=el('button','secondary','Lưu cấu hình');foot.append(save);d.append(foot);
+ if(!implemented)d.append(el('p','muted','Cấu hình chưa đồng nghĩa với agent đang hoạt động.'));
+ save.onclick=async()=>{save.disabled=true;try{
+ const {error}=await sb.from('agent_settings').upsert({owner_id:user.id,agent_key:a.key,enabled:chk.checked,provider:provider.value,updated_at:new Date().toISOString()},{onConflict:'owner_id,agent_key'});if(error)throw error;
+ config[a.key]={enabled:chk.checked,provider:provider.value};notify('Đã lưu cấu hình '+a.name+'. Worker vẫn cần được triển khai và kiểm thử.')}catch(e){notify('Không lưu được: '+e.message,true)}finally{save.disabled=false}};
+ return d
+}
+async function reload(){
+ const [s,j]=await Promise.all([sb.from('agent_settings').select('agent_key,enabled,provider').eq('owner_id',user.id),sb.from('production_jobs').select('id,video_id,stage,provider,status,attempts,error_message,updated_at').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(50)]);
+ if(s.error)throw s.error;if(j.error)throw j.error;
+ config=Object.fromEntries((s.data||[]).map(x=>[x.agent_key,x]));const agents=$('agents');agents.replaceChildren();catalog.forEach(a=>agents.append(makeAgent(a)));
+ const jobs=j.data||[];$('jobCount').textContent=jobs.length+' jobs';
+ const metrics=$('metrics');metrics.replaceChildren();
+ [['Agent roles',catalog.length],['Đã cấu hình bật',Object.values(config).filter(x=>x.enabled).length],['Job đang xử lý',jobs.filter(x=>['running','processing'].includes(x.status)).length],['Job lỗi',jobs.filter(x=>x.status==='failed').length]].forEach(x=>{const b=el('div','agent');b.append(el('small','',x[0]),el('h2','',String(x[1])));metrics.append(b)});
+ const jobArea=$('jobs');jobArea.replaceChildren();if(!jobs.length){jobArea.append(el('p','muted','Chưa có production job. Không có agent nào được báo cáo là đang chạy.'))}
+ else jobs.forEach(j=>{const d=el('div','job');const date=j.updated_at?new Date(j.updated_at).toLocaleString('vi-VN'):'—';d.textContent=(j.stage||'stage')+' · '+j.status+' · '+(j.provider||'no-provider')+' · '+date+' · số lần thử '+(j.attempts??0)+(j.error_message?' · lỗi: '+j.error_message:'');jobArea.append(d)});
+}
+$('loginBtn').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)notify(error.message,true)};
+$('reload').onclick=async()=>{try{await reload();notify('Đã cập nhật trạng thái từ Supabase.')}catch(e){notify(e.message,true)}};
+const {data}=await sb.auth.getUser();user=data?.user||null;
+$('loginPanel').classList.toggle('hide',!!user);$('workspace').classList.toggle('hide',!user);
+if(user)try{await reload()}catch(e){notify('Không tải được cấu hình agent: '+e.message,true)}
+</script></main></body></html>
