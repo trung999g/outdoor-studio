@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outdoor Studio | Social Config & One Niche</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#eaf2fc;background:#0b1220}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:30px 20px}a{color:#7dd3fc}h1{font-size:30px}h2{font-size:21px;margin:0 0 12px}p{color:#a6b7cb;line-height:1.5}.panel{background:#142135;border:1px solid #2e3f57;border-radius:15px;padding:24px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.tag{display:inline-block;color:#86d4fb;background:#1c3850;padding:5px 9px;border-radius:30px;font-size:12px}.warning{background:#382d24;color:#f9daa2;padding:12px 16px;border-radius:10px}label{display:block;font-size:13px;margin:14px 0 5px;color:#c5d5e9}input,select,textarea{width:100%;padding:11px;border:1px solid #445873;background:#0d192a;color:white;border-radius:10px;font:inherit}textarea{min-height:85px}button{background:#38bdf8;color:#061625;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:750}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263a50;color:#edf5fc;border:1px solid #485f7e}.muted{font-size:12px;color:#93a9c3}.line{border-top:1px solid #36465a;margin:17px 0}.hide{display:none!important}.notice{padding:12px 16px;border-radius:10px;background:#23435a;margin:16px 0}.error{background:#512b36;color:#ffd2d7}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="flex"><a href="./">← Dashboard</a><div class="tag">ONE NICHE · SOCIAL CONFIG</div></div>
+<h1>Ngách duy nhất & Social Publishing</h1><p>Nghiên cứu ý tưởng riêng dựa trên một nguồn tham chiếu và chuẩn bị lịch đăng YouTube Shorts / TikTok. Chưa kích hoạt tự động tải lên hoặc đăng công khai.</p>
+<div id="notice" class="notice hide" role="status"></div>
+<div id="login" class="panel"><h2>Cần đăng nhập</h2><p>Cấu hình và lịch đăng sẽ được lưu riêng theo tài khoản Supabase của bạn.</p><button id="loginButton">Đăng nhập Google</button></div>
+<div id="app" class="hide">
+<section class="panel"><div class="flex"><h2>Một ngách đang hoạt động</h2><span class="tag">Đã khóa nguồn tham chiếu</span></div>
+<p>Tham khảo cấu trúc hook, dựng cảnh và nhịp kể của <a href="https://www.youtube.com/@ashkan.a.k.1/shorts" target="_blank" rel="noopener noreferrer">@ashkan.a.k.1/shorts</a>. Chủ đề thực tế của kênh chưa được xác minh qua dữ liệu video. Không tự động sao chép, tải lại hay phát hành video của người khác.</p>
+<form id="nicheForm"><label for="nicheLabel">Tên ngách (một ngách duy nhất)</label><input id="nicheLabel" maxlength="140" required value="Ngách tham chiếu @ashkan.a.k.1 (chưa xác minh chủ đề)"/>
+<label for="nicheInstructions">Quy chuẩn sáng tạo nội dung gốc</label><textarea id="nicheInstructions" maxlength="1500">Nghiên cứu định dạng; tạo video và kịch bản gốc, tránh sao chép lời thoại, hình ảnh và nhân vật của kênh tham chiếu.</textarea>
+<button type="submit">Lưu ngách duy nhất</button></form>
+</section>
+<div class="grid">
+<section class="panel"><div class="flex"><h2>YouTube Shorts</h2><span class="tag" id="youtubeStatus">Chưa kết nối</span></div>
+<p class="muted">Lịch thử nghiệm, không phải giờ tối ưu đã được chứng minh. Ưu tiên số liệu YouTube Studio → Audience khi có đủ dữ liệu.</p>
+<form data-platform="youtube">
+<label>Tên kênh sở hữu (không phải kênh tham chiếu)</label><input name="account" maxlength="120" placeholder="@kenh-cua-ban"/>
+<label>Khung giờ thử nghiệm 1 · GMT+7</label><input name="slot1" type="time" value="12:00" required/>
+<label>Khung giờ thử nghiệm 2 · GMT+7</label><input name="slot2" type="time" value="19:00" required/>
+<label>Chế độ</label><input disabled value="Chuẩn bị lịch / chưa đăng tự động"/>
+<p class="muted">Yêu cầu OAuth Google cấp quyền YouTube; chỉ dùng API ở backend. Có thể lên lịch video riêng tư bằng publishAt sau khi được phê duyệt.</p>
+<button type="submit">Lưu cấu hình YouTube</button>
+</form></section>
+<section class="panel"><div class="flex"><h2>TikTok</h2><span class="tag" id="tiktokStatus">Chưa kết nối</span></div>
+<p class="muted">Thử nghiệm thời gian theo múi giờ khán giả; điều chỉnh dựa trên TikTok Analytics thay vì các công thức viral chung.</p>
+<form data-platform="tiktok">
+<label>Tên tài khoản TikTok sở hữu</label><input name="account" maxlength="120" placeholder="@tai-khoan-cua-ban"/>
+<label>Khung giờ thử nghiệm 1 · GMT+7</label><input name="slot1" type="time" value="11:30" required/>
+<label>Khung giờ thử nghiệm 2 · GMT+7</label><input name="slot2" type="time" value="20:00" required/>
+<label>Chế độ</label><input disabled value="Chuẩn bị lịch / chưa đăng tự động"/>
+<p class="muted">Direct Post đòi hỏi quyền video.publish, xác nhận của chủ tài khoản và kiểm duyệt ứng dụng để đăng công khai.</p>
+<button type="submit">Lưu cấu hình TikTok</button>
+</form></section>
+</div>
+<section class="panel"><h2>Xếp lịch bản nháp (chưa gửi lên social)</h2>
+<div class="warning">Lưu lịch không đồng nghĩa với xuất bản. Video phải được duyệt riêng và API publishing chưa được cấu hình. Không cung cấp mật khẩu/token ở trang này.</div>
+<form id="scheduleForm"><div class="grid">
+<div><label for="video">Video project của bạn</label><select id="video" required><option value="">Chưa có video</option></select></div>
+<div><label for="platform">Nền tảng</label><select id="platform"><option value="youtube">YouTube Shorts</option><option value="tiktok">TikTok</option></select></div>
+<div><label for="date">Ngày đăng · GMT+7</label><input type="date" id="date" required/></div>
+<div><label for="time">Giờ đăng · GMT+7</label><input type="time" id="time" value="19:00" required/></div></div><p class="muted">Chọn giờ phù hợp với tài khoản; chỉ lưu bản nháp. Việc phê duyệt và gửi video sẽ phải thực hiện qua quy trình xuất bản có kiểm soát.</p><button type="submit">Lưu lịch dự kiến</button></form>
+<div id="queue"></div></section>
+<section class="panel"><h2>Tài liệu kết nối chính thức</h2>
+<p><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud OAuth credentials</a> · <a href="https://developers.google.com/youtube/v3/docs/videos/insert" target="_blank" rel="noopener noreferrer">YouTube upload API</a> · <a href="https://developers.tiktok.com/products/content-posting-api/" target="_blank" rel="noopener noreferrer">TikTok Content Posting API</a></p>
+<p class="muted">Nên triển khai OAuth callback phía máy chủ, mã hóa refresh tokens và quản lý việc đồng ý xuất bản trước mỗi video. Không lưu tokens hoặc secrets trong browser hay bảng cấu hình công khai.</p>
+</section>
+</div></main>
+<script type="module">
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
+const db=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let user=null;const forms=[...document.querySelectorAll('form[data-platform]')];
+function alertText(s,error=false){$('notice').textContent=s;$('notice').className='notice'+(error?' error':'')}
+async function ensure(p){const {data,error}=await p;if(error)throw error;return data}
+function showText(el,text){el.textContent=text}
+$('loginButton').onclick=async()=>{const{error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('?')[0].split('#')[0]}});if(error)alertText(error.message,true)};
+async function reload(){
+ const [n,settings,v,s]=await Promise.all([ensure(db.from('niche_profile').select('*').eq('owner_id',user.id).maybeSingle()),ensure(db.from('social_publish_settings').select('*').eq('owner_id',user.id)),ensure(db.from('video_projects').select('id,title').eq('owner_id',user.id).order('created_at',{ascending:false})),ensure(db.from('scheduled_posts').select('id,platform,scheduled_for,status,video_id').eq('owner_id',user.id).order('scheduled_for',{ascending:true}).limit(100))]);
+ if(n){$('nicheLabel').value=n.niche_label;$('nicheInstructions').value=n.instructions}
+ const byPlatform=Object.fromEntries(settings.map(x=>[x.platform,x]));
+ for(const f of forms){const platform=f.dataset.platform,c=byPlatform[platform];if(!c)continue;f.elements.account.value=c.account_handle||'';f.elements.slot1.value=c.posting_times?.[0]||'12:00';f.elements.slot2.value=c.posting_times?.[1]||'19:00';showText($(platform+'Status'),c.connection_status==='connected'?'Kết nối tài khoản':'Chưa kết nối')}
+ $('video').replaceChildren();for(const row of v){const opt=document.createElement('option');opt.value=row.id;opt.textContent=row.title;$('video').append(opt)}
+ const lookup=Object.fromEntries(v.map(x=>[x.id,x.title]));const area=$('queue');area.replaceChildren();
+ if(!s.length){area.textContent='Chưa có lịch dự kiến.';return}for(const row of s){const p=document.createElement('p');const date=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'medium',timeStyle:'short'}).format(new Date(row.scheduled_for));p.textContent=(lookup[row.video_id]||'Video')+' · '+row.platform+' · '+date+' · '+row.status;area.append(p)}
+}
+async function save(task){try{await task();await reload();alertText('Đã lưu vào Supabase. Không có video nào được đăng tự động.')}catch(e){alertText('Không lưu được: '+e.message,true)}}
+$('nicheForm').onsubmit=e=>{e.preventDefault();save(()=>ensure(db.from('niche_profile').upsert({owner_id:user.id,reference_url:'https://www.youtube.com/@ashkan.a.k.1/shorts',niche_label:$('nicheLabel').value.trim(),instructions:$('nicheInstructions').value.trim()},{onConflict:'owner_id'})))};
+for(const f of forms)f.onsubmit=e=>{e.preventDefault();const platform=f.dataset.platform;save(()=>ensure(db.from('social_publish_settings').upsert({owner_id:user.id,platform,account_handle:f.elements.account.value.trim(),timezone:'Asia/Ho_Chi_Minh',posting_times:[f.elements.slot1.value,f.elements.slot2.value],enabled:false,require_approval:true,connection_status:'disconnected'},{onConflict:'owner_id,platform'})))};
+$('scheduleForm').onsubmit=e=>{e.preventDefault();const video=$('video').value;if(!video){alertText('Tạo một video project trước.',true);return}const local=$('date').value+'T'+$('time').value+':00+07:00';const at=new Date(local);if(!Number.isFinite(at.getTime())||at<=new Date()){alertText('Ngày giờ phải nằm trong tương lai.',true);return}save(()=>ensure(db.from('scheduled_posts').insert({owner_id:user.id,video_id:video,platform:$('platform').value,scheduled_for:at.toISOString(),status:'draft'})))};
+async function init(){const{data}=await db.auth.getUser();user=data?.user||null;$('login').classList.toggle('hide',!!user);$('app').classList.toggle('hide',!user);if(user)try{await reload()}catch(e){alertText('Không tải được cấu hình: '+e.message,true)}}await init();
+</script></body></html>
