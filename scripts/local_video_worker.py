@@ -24,7 +24,7 @@ def http(url,method="GET",payload=None,headers=None,timeout=120,binary=False):
     req=urllib.request.Request(url,data=data,method=method,headers=headers or {})
     with urllib.request.urlopen(req,timeout=timeout) as result:
         value=result.read(120*1024*1024)
-    return value if binary else json.loads(value.decode("utf-8"))
+    return value if binary else (json.loads(value.decode("utf-8")) if value else [])
 
 def api(path,method="GET",payload=None,prefer=None):
     if not SERVICE or not SUPA:raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY required")
