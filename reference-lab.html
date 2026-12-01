@@ -1,0 +1,69 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outdoor Studio | Reference Lab</title>
+<style>:root{font:15px system-ui,sans-serif;background:#0b1220;color:#e9f2ff}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:28px 20px}a{color:#7dd3fc}h1{font-size:29px}h2{font-size:19px}p{color:#a6b8cc;line-height:1.6}.panel{background:#142135;border:1px solid #30435c;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{display:inline-block;padding:5px 10px;background:#253b54;color:#bcd4ed;border-radius:30px;font-size:12px}label{font-size:13px;color:#cfdef0;display:block;margin:12px 0 5px}input,textarea,select{width:100%;border-radius:9px;border:1px solid #465b77;background:#0a182a;color:white;font:inherit;padding:11px}textarea{min-height:80px}button{border:0;border-radius:8px;background:#38bdf8;color:#041728;padding:11px 15px;font-weight:700;cursor:pointer}button:disabled{opacity:.5}.secondary{background:#2c415c;color:#eff7ff}.hide{display:none!important}.note{background:#332e22;padding:12px;border-radius:9px;color:#ffddaa}.result{border:1px solid #35516f;background:#102139;border-radius:11px;padding:15px;margin:10px 0}.small{font-size:12px;color:#97adc6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#081524;padding:14px;border-radius:9px}.alert{padding:12px;background:#243e57;border-radius:10px;margin:12px 0}.error{background:#542d3b}@media(max-width:740px){.grid{grid-template-columns:1fr}}</style></head><body><main>
+<div class="row"><a href="./">← Dashboard</a><span class="tag">VIDEO REFERENCE LAB · V1</span></div>
+<h1>Phân tích video tham chiếu &amp; Storyboard</h1>
+<p>Chuyển ý tưởng và các quan sát từ video mẫu thành câu chuyện mới, story beats, shot prompts và báo cáo continuity. Giữ nguyên nội dung gốc của bạn, không sao chép video tham chiếu.</p>
+<div class="note">V1 chưa đọc hoặc xem trực tiếp video TikTok/YouTube chỉ từ URL, chưa chạy mô hình AI, chưa tự dựng MP4. Dữ liệu nguồn được đánh dấu rõ là metadata hoặc quan sát do bạn nhập. Nút tạo storyboard là bộ lập kế hoạch có quy tắc, không phải bằng chứng đã phân tích video.</div>
+<div id="notice" class="alert hide" role="status"></div>
+<section id="login" class="panel"><h2>Đăng nhập để lưu dự án</h2><button id="signIn">Đăng nhập Google</button></section>
+<div id="work" class="hide">
+<section class="panel"><h2>1. Nguồn và ý tưởng câu chuyện mới</h2>
+<form id="form">
+<div class="grid">
+<div><label for="sourceUrl">URL video tham chiếu</label><input id="sourceUrl" type="url" maxlength="2048" required value="https://www.tiktok.com/@tftk007/video/7619192848109276430"/></div>
+<div><label for="sourceTitle">Tên tham chiếu</label><input id="sourceTitle" maxlength="180" value="Outdoor Cooking / Forest ASMR"/></div>
+<div><label for="niche">Ngách nội dung</label><input id="niche" maxlength="160" required value="Outdoor Cooking ASMR"/></div>
+<div><label for="storyTitle">Tên câu chuyện mới</label><input id="storyTitle" maxlength="180" required value="Nướng sườn bò bằng bếp củi giữa thiên nhiên"/></div>
+</div>
+<label for="premise">Mục tiêu và diễn biến câu chuyện mới</label><textarea id="premise" maxlength="2000" required>Người đầu bếp chuẩn bị món sườn bò từ nguyên liệu thô, dựng bếp có kiểm soát, sơ chế, nướng, hoàn thiện món ăn rồi thưởng thức.</textarea>
+<label for="actions">Các bước hành động theo trình tự (mỗi dòng một bước)</label><textarea id="actions" rows="7" maxlength="6000" required>Chuẩn bị thịt, rau, gia vị và dụng cụ trên bàn gỗ
+Sơ chế rau và thấm khô thịt
+Ướp sườn bò với gia vị đã chuẩn bị
+Chuẩn bị bếp củi có kiểm soát, chờ than phù hợp
+Đặt sườn bò lên vỉ, nướng và trở theo diễn biến
+Kiểm tra nhiệt độ thích hợp, cho thịt nghỉ
+Cắt và bày món ăn cùng rau
+Thưởng thức và dập tắt bếp an toàn</textarea>
+<label for="observations">Quan sát có timestamp từ video gốc (tùy chọn, mỗi dòng: 00:10 | mô tả đã trực tiếp nhìn/nghe)</label><textarea id="observations" rows="4" maxlength="6000" placeholder="00:12 | cận cảnh tay đặt nguyên liệu; ghi chỉ khi thực sự quan sát được"></textarea>
+<label for="environment">Character / Environment Bible</label><textarea id="environment" maxlength="1800">Một đầu bếp duy nhất, áo khoác màu nâu, bàn gỗ mộc, bếp củi cố định ngoài trời, ánh sáng ban ngày. Giữ nguyên vỉ, dao, kẹp và nguyên liệu qua các cảnh.</textarea>
+<div class="row" style="margin-top:16px"><button type="button" id="generate">Tạo Story Blueprint + Shot Prompts</button><button type="submit" class="secondary" id="save" disabled>Lưu vào Outdoor Studio</button></div>
+</form></section>
+<section class="panel"><div class="row"><h2>2. Production-ready Blueprint</h2><button type="button" class="secondary" id="copy" disabled>Sao chép JSON</button></div>
+<div id="summary" class="small">Điền câu chuyện rồi chọn Tạo Story Blueprint.</div><div id="beats"></div>
+<details><summary>JSON dữ liệu có thể đưa cho ChatGPT / Production Worker</summary><pre id="json">Chưa có dữ liệu</pre></details></section>
+<section class="panel"><div class="row"><h2>3. Thư viện đã lưu</h2><button class="secondary" id="refresh">Tải lại</button></div><div id="library" class="small">Chưa tải dữ liệu.</div></section>
+</div></main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const db=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let user=null,blueprint=null,sourceMeta=null;
+function message(t,isError=false){$('notice').textContent=t;$('notice').className='alert'+(isError?' error':'')}
+const clean=s=>String(s||'').trim();
+function makeBlueprint(){
+ const url=new URL(clean($('sourceUrl').value));if(!['https:'].includes(url.protocol)||!['www.tiktok.com','tiktok.com','www.youtube.com','youtube.com','youtu.be'].includes(url.hostname))throw Error('Nguồn tham chiếu cần là URL HTTPS TikTok hoặc YouTube hợp lệ.');
+ const title=clean($('storyTitle').value),niche=clean($('niche').value),premise=clean($('premise').value);
+ const actions=$('actions').value.split('\n').map(clean).filter(Boolean);if(actions.length<3||actions.length>24)throw Error('Nhập từ 3 đến 24 bước có thứ tự.');
+ if(!title||!niche||!premise)throw Error('Cần tên ngách, tên câu chuyện và mô tả.');
+ const observations=$('observations').value.split('\n').map(clean).filter(Boolean).map((line,i)=>{const m=/^(\d{1,2}:\d{2}(?::\d{2})?)\s*\|\s*(.+)$/.exec(line);if(!m)throw Error('Sai định dạng quan sát dòng '+(i+1)+'. Hãy dùng 00:10 | mô tả.');return {timestamp:m[1],description:m[2],origin:'user_supplied_unverified'}});
+ const bible=clean($('environment').value);let previous='Nguyên liệu thô, đầu bếp và dụng cụ sẵn sàng';
+ const storyboard=actions.map((action,i)=>{const beatId='B'+String(i+1).padStart(2,'0'),shotId=beatId+'-S01';const stateAfter='Hoàn thành: '+action;const camera=i===0?'Wide establishing shot':i===actions.length-1?'Medium closing shot':i%2===0?'Tight detail close-up':'Over-the-shoulder medium close-up';
+ const shot={shot_id:shotId,story_beat_id:beatId,estimated_seconds:8,story_action:action,camera,subject_consistency:bible,state_before:previous,state_after:stateAfter,audio_cues:['ambient outdoor sound','realistic diegetic action audio'],prompt:'Original cinematic photorealistic outdoor cooking, vertical 9:16, '+camera+'. '+action+'. '+bible+'. Maintain continuity from previous shot. Single clear action. No text, logos, or source video imitation.',reference_evidence:'not_verified',requires_visual_review:true};previous=stateAfter;return {story_beat_id:beatId,story_goal:action,shots:[shot]}})
+ const warnings=[];storyboard.forEach((beat,i)=>{if(!beat.shots?.length)warnings.push(beat.story_beat_id+' thiếu shot');if(i&&beat.shots[0].state_before!==storyboard[i-1].shots.at(-1).state_after)warnings.push(beat.story_beat_id+' continuity mismatch')});
+ sourceMeta={source_url:url.href,source_title:clean($('sourceTitle').value),niche,evidence_level:observations.length?'user_observations':'metadata_only',observations};
+ blueprint={schema_version:'outdoor-storyboard-v1',original_content:true,reference:{url:url.href,analysis_verified:false,evidence_level:sourceMeta.evidence_level,observations},story:{title,premise,niche,character_environment_bible:bible},storyboard,continuity_report:{structural_validation:warnings.length===0?'pass':'needs_revision',warnings,visual_validation:'pending',audio_validation:'pending',reference_frame_analysis:'not_performed'},production:{aspect_ratio:'9:16',render_status:'not_started',estimated_duration_seconds:storyboard.length*8,shot_count:storyboard.length}};
+ $('beats').replaceChildren();for(const beat of storyboard){const e=document.createElement('div');e.className='result';const h=document.createElement('strong');h.textContent=beat.story_beat_id+' · '+beat.story_goal;const p=document.createElement('p');p.className='small';p.textContent='Shot '+beat.shots[0].shot_id+' · '+beat.shots[0].camera+' · 8 giây';const prompt=document.createElement('p');prompt.textContent=beat.shots[0].prompt;e.append(h,p,prompt);$('beats').append(e)}
+ $('summary').textContent=storyboard.length+' beats / '+storyboard.length+' shot mẫu · '+(storyboard.length*8)+' giây dự kiến · kiểm tra cấu trúc: '+(warnings.length?'cần sửa':'đạt')+'. Chưa xác minh video nguồn.';
+ $('json').textContent=JSON.stringify(blueprint,null,2);$('save').disabled=false;$('copy').disabled=false;message('Đã tạo blueprint từ nội dung bạn nhập. Cần biên tập thành nhiều shot và kiểm chứng video gốc trước khi sản xuất.');
+}
+async function library(){
+ const {data,error}=await db.from('reference_studies').select('id,source_title,source_url,niche,evidence_level,created_at,storyboard,master_story').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(30);
+ if(error)throw error;const el=$('library');el.replaceChildren();if(!data.length){el.textContent='Chưa có blueprint đã lưu.';return}
+ data.forEach(row=>{const div=document.createElement('div');div.className='result';const name=document.createElement('strong');name.textContent=row.master_story?.title||row.source_title||row.niche;const note=document.createElement('p');note.className='small';note.textContent=(row.storyboard||[]).length+' story beats · '+row.evidence_level+' · '+new Date(row.created_at).toLocaleString('vi-VN');div.append(name,note);const b=document.createElement('button');b.className='secondary';b.type='button';b.textContent='Xem lại';b.onclick=()=>{blueprint={schema_version:'outdoor-storyboard-v1',reference:{url:row.source_url,evidence_level:row.evidence_level},story:row.master_story,storyboard:row.storyboard};$('json').textContent=JSON.stringify(blueprint,null,2);$('copy').disabled=false;$('save').disabled=true;message('Đã mở bản đã lưu dưới dạng JSON.');};div.append(b);el.append(div)});
+}
+$('generate').onclick=()=>{try{makeBlueprint()}catch(e){message(e.message,true)}};
+$('copy').onclick=()=>{if(blueprint)navigator.clipboard.writeText(JSON.stringify(blueprint,null,2)).then(()=>message('Đã sao chép JSON.')).catch(()=>message('Trình duyệt không cho phép sao chép.',true))};
+$('form').onsubmit=async e=>{e.preventDefault();if(!blueprint||!sourceMeta)return;const b=$('save');b.disabled=true;try{const {error}=await db.from('reference_studies').insert({owner_id:user.id,...sourceMeta,master_story:blueprint.story,storyboard:blueprint.storyboard,continuity_report:blueprint.continuity_report});if(error)throw error;message('Đã lưu Blueprint vào Supabase. Chưa có video nào tự tạo hoặc tự xuất bản.');await library()}catch(e){message('Không lưu được: '+e.message,true)}finally{b.disabled=false}};
+$('refresh').onclick=()=>library().catch(e=>message(e.message,true));
+$('signIn').onclick=async()=>{const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)message(error.message,true)};
+const {data}=await db.auth.getUser();user=data?.user||null;$('login').classList.toggle('hide',!!user);$('work').classList.toggle('hide',!user);if(user)library().catch(e=>message('Không tải được thư viện: '+e.message,true));
+</script></body></html>
