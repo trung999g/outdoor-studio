@@ -108,5 +108,5 @@ async function load(){
 $('refresh').onclick=()=>load().catch(e=>show('Không đọc được trạng thái: '+e.message,true));
 $('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)show(error.message,true)};
 const {data}=await sb.auth.getUser();user=data?.user||null;
-$('loginPanel').hidden=!!user;$('workspace').hidden=!user;if(user)load().catch(e=>show('Không tải được trạng thái: '+e.message,true));
+$('loginPanel').hidden=!!user;$('workspace').hidden=!user;if(user){load().catch(e=>show('Không tải được trạng thái: '+e.message,true));setInterval(()=>{if(document.visibilityState==='visible')load().catch(()=>{})},15000)}
 </script></main></body></html>
