@@ -1,0 +1,32 @@
+name: Approved Social Publisher
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: approved-social-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: https://seuechmkcchugdatufus.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SOCIAL_TOKEN_ENCRYPTION_KEY: ${{ secrets.SOCIAL_TOKEN_ENCRYPTION_KEY }}
+      GOOGLE_YOUTUBE_CLIENT_ID: ${{ secrets.GOOGLE_YOUTUBE_CLIENT_ID }}
+      GOOGLE_YOUTUBE_CLIENT_SECRET: ${{ secrets.GOOGLE_YOUTUBE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3 cryptography==44.0.2
+      - name: Verify deployment secrets
+        run: |
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "Publisher not configured"; exit 1; }
+          test -n "$SOCIAL_TOKEN_ENCRYPTION_KEY" || { echo "Encryption key not configured"; exit 1; }
+      - name: Upload approved video to YouTube privately
+        run: python scripts/social_publisher.py
