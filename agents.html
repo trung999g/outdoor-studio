@@ -20,7 +20,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="panel"><div class="diagram">
 <div class="node" id="research"><strong>01 · DISCOVER</strong><small>Niche Signal Collector · Mỗi 1 giờ</small><span class="state">Đã cấu hình lịch GitHub Actions · Chưa xác minh lượt chạy</span></div>
 <div class="connector"></div>
-<div class="node" id="creative"><strong>02 · CHATGPT CREATIVE AGENT</strong><small>Phân tích nguồn → Ý tưởng → Kịch bản → Storyboard</small><span class="state">Chưa kết nối AI API chạy nền</span></div>
+<div class="node" id="creative"><strong>02 · CHATGPT CREATIVE AGENT</strong><small>Phân tích nguồn → Ý tưởng → Kịch bản → Storyboard</small><span class="state">Đang kiểm tra cấu hình AI API</span></div>
 <div class="connector"></div>
 <div class="split">
 <div class="node" id="visual"><strong>03 · VISUAL</strong><small>Tạo cảnh nhất quán</small><span class="state">Chưa có worker</span></div>
@@ -68,9 +68,11 @@ async function refresh(){if(!user)return;
  for(const j of all.slice(0,20)){const d=document.createElement('div'),l=document.createElement('span'),time=document.createElement('em');d.className='log';l.textContent=j.stage+' · '+j.status+(j.error_message?' · '+j.error_message.slice(0,110):'');time.textContent=new Date(j.updated_at).toLocaleString('vi-VN');d.append(l,time);log.append(d)}
  $('sync').textContent='Đồng bộ '+new Date().toLocaleTimeString('vi-VN');
 }
+
+async function checkAI(){if(!user)return;try{const {data:{session}}=await sb.auth.getSession();if(!session)return;const r=await fetch('https://seuechmkcchugdatufus.supabase.co/functions/v1/creative-agent',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe','Content-Type':'application/json'},body:JSON.stringify({action:'status'})});const data=await r.json();if(!r.ok)throw Error('request unsuccessful');const node=$('creative');if(!node.classList.contains('active'))node.querySelector('.state').textContent=data.key_configured?'Đã khai báo key · '+data.model_configured+' · Chưa bật AI tự động':'Chưa cấu hình OPENAI_API_KEY';}catch{if(!$('creative').classList.contains('active'))$('creative').querySelector('.state').textContent='Không kiểm tra được kết nối API'}}
 async function researchSnapshot(){try{const r=await fetch('./data/hourly_research.json',{cache:'no-store'});if(!r.ok)throw Error('no snapshot');const s=await r.json();setNode('research', 'Lần thu thập gần nhất: '+new Date(s.collected_at).toLocaleString('vi-VN'));$('hourly').textContent=(s.niche||'')+' · '+(s.items||[]).length+' tín hiệu từ RSS · '+new Date(s.collected_at).toLocaleString('vi-VN')+'. Chưa xác minh nội dung video hay viết kịch bản.';}catch{$('hourly').textContent='Lịch thu thập đã cấu hình. Chưa có snapshot thành công hoặc workflow chưa chạy.';}}
 $('refresh').onclick=async()=>{await Promise.all([refresh(),researchSnapshot()])};
 $('login').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert(error.message)};
 const {data}=await sb.auth.getUser();user=data?.user;$('signin').classList.toggle('hide',!!user);$('private').classList.toggle('hide',!user);
-await researchSnapshot();if(user){await refresh();setInterval(()=>{if(document.visibilityState==='visible'){refresh();researchSnapshot()}},15000)}
+await researchSnapshot();if(user){await refresh();await checkAI();setInterval(()=>{if(document.visibilityState==='visible'){refresh();researchSnapshot()}},15000)}
 </script></main></body></html>
