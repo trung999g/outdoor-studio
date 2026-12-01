@@ -103,7 +103,7 @@ def video(shots,audio,out):
     command(["ffmpeg","-y","-f","concat","-safe","0","-i",str(playlist),"-c","copy",str(raw)])
     args=["ffmpeg","-y","-i",str(raw)]
     if audio:
-        args+=["-i",str(audio),"-map","0:v:0","-map","1:a:0","-c:a","aac","-shortest"]
+        args+=["-i",str(audio),"-map","0:v:0","-map","1:a:0","-af","apad","-c:a","aac","-shortest"]
     else:args+=["-map","0:v:0","-an"]
     args+=["-c:v","copy","-movflags","+faststart",str(out)]
     command(args)
