@@ -6,7 +6,7 @@
 <section id="panel" class="panel hide"><h2>1. Chọn video thành phẩm</h2><form id="upload">
 <label for="video">Video project</label><select id="video" required></select>
 <label for="file">Tệp video MP4</label><input id="file" type="file" accept="video/mp4" required>
-<label><input id="rights" type="checkbox" required> Tôi xác nhận video là nội dung gốc hoặc đã được cấp quyền sử dụng.</label>
+<label for="kids">Video có dành cho trẻ em không?</label><select id="kids" required><option value="">Chọn xác nhận</option><option value="no">Không dành cho trẻ em</option><option value="yes">Có, dành cho trẻ em</option></select><label for="synthetic">Video có nội dung tổng hợp/chỉnh sửa thực tế bằng AI cần công bố không?</label><select id="synthetic" required><option value="">Chọn xác nhận</option><option value="no">Không</option><option value="yes">Có</option></select><label><input id="rights" type="checkbox" required> Tôi xác nhận video là nội dung gốc hoặc đã được cấp quyền sử dụng.</label>
 <label><input id="quality" type="checkbox" required> Tôi đã kiểm tra chất lượng, nội dung và quyền xuất bản.</label>
 <button type="submit" id="save">Lưu video & phê duyệt bước xuất bản</button>
 </form>
@@ -24,7 +24,7 @@ $('upload').onsubmit=async e=>{e.preventDefault();const f=$('file').files?.[0],i
 const objectPath=user.id+'/'+id+'/'+crypto.randomUUID()+'.mp4';
 await ensure(db.storage.from('video-renders').upload(objectPath,f,{contentType:'video/mp4',upsert:false}));
 await ensure(db.from('video_assets').insert({owner_id:user.id,video_id:id,asset_type:'render',storage_path:'video-renders/'+objectPath,metadata:{filename:f.name,bytes:f.size,mime:'video/mp4'}}));
-await ensure(db.from('video_projects').update({status:'ready'}).eq('id',id).eq('owner_id',user.id));
+const current=await ensure(db.from('video_projects').select('metadata').eq('id',id).eq('owner_id',user.id).single());await ensure(db.from('video_projects').update({status:'ready',metadata:{...(current?.metadata||{}),platform_disclosures:{made_for_kids:$('kids').value==='yes',contains_synthetic_media:$('synthetic').value==='yes'}}}).eq('id',id).eq('owner_id',user.id));
 await ensure(db.from('approvals').insert({owner_id:user.id,video_id:id,stage:'publish',decision:'approved',notes:'Owner rights and QA confirmation via Outdoor Studio',decided_at:new Date().toISOString()}));
 notify('Đã lưu video MP4 và phê duyệt xuất bản. Hãy tạo lịch ở Social Config; chưa có bài đăng công khai.');
 }catch(err){notify('Không thể hoàn tất: '+err.message)}finally{b.disabled=false}};
