@@ -47,7 +47,7 @@ import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);let user;let aiStatus=null;
 function setNode(id,text,active=false,bad=false){const n=$(id);n.classList.toggle('active',active);n.classList.toggle('error',bad);n.querySelector('.state').textContent=text}
-const stageMap={research:'research',script:'creative',storyboard:'creative',orchestrator:'creative',visual:'visual',image:'visual',voice:'audio',audio:'audio',sound:'audio',render:'render',ffmpeg:'render',quality:'quality',qc:'quality',publish:'publish',publisher:'publish',analytics:'publish'};
+const stageMap={research:'research',script:'creative',storyboard:'creative',orchestrator:'creative',visual:'visual',visuals:'visual',image:'visual',voice:'audio',audio:'audio',sound:'audio',render:'render',ffmpeg:'render',edit:'render',quality:'quality',qc:'quality',qa:'quality',publish:'publish',publisher:'publish',analytics:'publish'};
 function findNode(stage){const s=String(stage||'').toLowerCase();return Object.entries(stageMap).find(([key])=>s.includes(key))?.[1]||null}
 function stat(a,v){const d=document.createElement('div');d.className='stat';const label=document.createElement('span');label.textContent=a;const n=document.createElement('b');n.textContent=v;d.append(label,n);return d}
 async function refresh(){if(!user)return;
