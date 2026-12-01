@@ -27,7 +27,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#38bdf8}
 <div class="flex"><a href="./">← Production Dashboard</a><span class="tag">OUTDOOR STUDIO · AGENT CONTROL</span></div>
 <h1>Agents Control Center</h1>
 <p>Thiết kế các agent chuyên biệt cho pipeline sáng tạo video. Cấu hình bật/tắt là ý định vận hành; chỉ agent đã có worker mới thực sự thực hiện tác vụ.</p>
-<div class="hint">Chưa có production worker chạy liên tục cho các agent AI. Không có tác vụ nào được tự động khởi chạy chỉ bằng cách bật công tắc. Orchestrator và pipeline sẽ được nối vào các cấu hình này trong các giai đoạn tiếp theo.</div>
+<div class="hint">Research và Script đã có bản chạy thử tạo ý tưởng và kịch bản mẫu theo yêu cầu. Chưa gọi mô hình AI, chưa thu thập nguồn web, chưa chạy tự động định kỳ. Agent tạo cảnh, giọng đọc và dựng MP4 chưa có worker.</div>
 <div id="message" class="notice hide" role="status"></div>
 <section class="panel" id="loginPanel"><h2>Đăng nhập</h2><p>Dữ liệu agents được bảo vệ theo tài khoản Supabase.</p><button id="loginBtn">Đăng nhập Google</button></section>
 <div id="workspace" class="hide">
@@ -41,7 +41,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#38bdf8}
 <section class="panel"><h2>Luồng thực thi dự kiến</h2>
 <p>Research → Script → <strong>duyệt kịch bản</strong> → Storyboard → Visual + Voice → Render → Quality → <strong>duyệt video</strong> → Publisher → Analytics.</p>
 <p class="muted">Khi triển khai Orchestrator, trạng thái đầu ra và lỗi sẽ lưu trong production_jobs với video_id và owner_id. Publisher phải tuân theo phê duyệt hiện có; không tự xuất bản khi thiếu điều kiện.</p></section>
-<section class="panel"><div class="flex"><h2>Production jobs thực tế</h2><span class="tag" id="jobCount">0 jobs</span></div><div id="jobs"><p class="muted">Chưa tải dữ liệu.</p></div></section>
+<section class="panel"><div class="flex"><h2>Research / Script run history</h2><span class="tag" id="draftCount">0 runs</span></div><div id="draftRuns"><p class="muted">Chưa có bản chạy.</p></div></section><section class="panel"><div class="flex"><h2>Production jobs thực tế</h2><span class="tag" id="jobCount">0 jobs</span></div><div id="jobs"><p class="muted">Chưa tải dữ liệu.</p></div></section>
 </div>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
@@ -79,12 +79,13 @@ function makeAgent(a){
  return d
 }
 async function reload(){
- const [s,j]=await Promise.all([sb.from('agent_settings').select('agent_key,enabled,provider').eq('owner_id',user.id),sb.from('production_jobs').select('id,video_id,stage,provider,status,attempts,error_message,updated_at').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(50)]);
- if(s.error)throw s.error;if(j.error)throw j.error;
+ const [s,j,r]=await Promise.all([sb.from('agent_settings').select('agent_key,enabled,provider').eq('owner_id',user.id),sb.from('production_jobs').select('id,video_id,stage,provider,status,attempts,error_message,updated_at').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(50),sb.from('agent_runs').select('agent_key,status,error_message,updated_at').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(30)]);
+ if(s.error)throw s.error;if(j.error)throw j.error;if(r.error)throw r.error;
  config=Object.fromEntries((s.data||[]).map(x=>[x.agent_key,x]));const agents=$('agents');agents.replaceChildren();catalog.forEach(a=>agents.append(makeAgent(a)));
  const jobs=j.data||[];$('jobCount').textContent=jobs.length+' jobs';
  const metrics=$('metrics');metrics.replaceChildren();
  [['Agent roles',catalog.length],['Đã cấu hình bật',Object.values(config).filter(x=>x.enabled).length],['Job đang xử lý',jobs.filter(x=>['running','processing'].includes(x.status)).length],['Job lỗi',jobs.filter(x=>x.status==='failed').length]].forEach(x=>{const b=el('div','agent');b.append(el('small','',x[0]),el('h2','',String(x[1])));metrics.append(b)});
+ const runs=r.data||[];$('draftCount').textContent=runs.length+' runs';const hist=$('draftRuns');hist.replaceChildren();if(!runs.length)hist.append(el('p','muted','Chưa có lượt chạy agent.'));for(const run of runs){hist.append(el('div','job',run.agent_key+' · '+run.status+' · '+new Date(run.updated_at).toLocaleString('vi-VN')+(run.error_message?' · '+run.error_message:'')))}
  const jobArea=$('jobs');jobArea.replaceChildren();if(!jobs.length){jobArea.append(el('p','muted','Chưa có production job. Không có agent nào được báo cáo là đang chạy.'))}
  else jobs.forEach(j=>{const d=el('div','job');const date=j.updated_at?new Date(j.updated_at).toLocaleString('vi-VN'):'—';d.textContent=(j.stage||'stage')+' · '+j.status+' · '+(j.provider||'no-provider')+' · '+date+' · số lần thử '+(j.attempts??0)+(j.error_message?' · lỗi: '+j.error_message:'');jobArea.append(d)});
 }
