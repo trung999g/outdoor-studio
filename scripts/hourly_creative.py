@@ -19,7 +19,7 @@ def req(url,method="GET",data=None,token=None,apikey=None):
     if token:headers["Authorization"]="Bearer "+token
     if apikey:headers["apikey"]=apikey
     req=urllib.request.Request(url,method=method,headers=headers,data=json.dumps(data).encode() if data is not None else None)
-    with urllib.request.urlopen(req,timeout=75) as res:return json.load(res)
+    with urllib.request.urlopen(req,timeout=75) as res:\n        raw=res.read()\n        return json.loads(raw) if raw else []
 def main():
     if os.environ.get("ENABLE_PAID_AI","false").lower()!="true":
         mark("creative","blocked","AI automation disabled to protect zero-USD budget")
