@@ -34,18 +34,18 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="connector"></div>
 <div class="node" id="publish"><strong>06 · PUBLISH & ANALYTICS</strong><small>Chỉ đăng sau khi MP4 cuối cùng được duyệt</small><span class="state">Có worker xuất bản một phần</span></div>
 </div>
-<div class="note" style="margin-top:16px">Không có video nào được coi là đã sản xuất nếu chưa có file MP4 và worker xác nhận. Hiệu ứng chỉ bật khi có job thật đang chạy. ChatGPT trong cửa sổ chat không thể tự hoạt động liên tục trên web nếu chưa kết nối AI API riêng.</div>
+<div class="note" style="margin-top:16px">Không có video nào được coi là đã sản xuất nếu chưa có file MP4 và worker xác nhận. Hiệu ứng chỉ bật khi có job thật đang chạy. Trạng thái secret là kiểm tra hiện diện, không phải xác thực với OpenAI. Không có worker video tự động; AI API chưa được bật chạy theo lịch.</div>
 </div>
 <div id="signin" class="panel"><strong>Đăng nhập để xem job thật</strong><p>Tình trạng workflow được đọc từ tài khoản Supabase của bạn.</p><button id="login">Đăng nhập Google</button></div>
 <div id="private" class="hide">
 <div class="stats" id="metrics"></div>
 <div class="panel"><div class="tools"><h2 style="font-size:17px">Job activity</h2><span class="tag" id="sync">Chưa cập nhật</span></div><div id="events"></div></div>
 </div>
-<div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
+<div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không yêu cầu bạn duyệt kịch bản; duyệt duy nhất ở MP4 cuối cùng trên Dashboard.</p></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
-const $=id=>document.getElementById(id);let user;
+const $=id=>document.getElementById(id);let user;let aiStatus=null;
 function setNode(id,text,active=false,bad=false){const n=$(id);n.classList.toggle('active',active);n.classList.toggle('error',bad);n.querySelector('.state').textContent=text}
 const stageMap={research:'research',script:'creative',storyboard:'creative',orchestrator:'creative',visual:'visual',image:'visual',voice:'audio',audio:'audio',sound:'audio',render:'render',ffmpeg:'render',quality:'quality',qc:'quality',publish:'publish',publisher:'publish',analytics:'publish'};
 function findNode(stage){const s=String(stage||'').toLowerCase();return Object.entries(stageMap).find(([key])=>s.includes(key))?.[1]||null}
@@ -59,7 +59,7 @@ async function refresh(){if(!user)return;
  const all=[...(jobs.data||[]),...(runs.data||[]).map(x=>({...x,stage:x.agent_key}))].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
  for(const id of ['creative','visual','audio','render','quality','publish']){
  const rel=all.filter(x=>findNode(x.stage)===id),active=rel.some(x=>['running','processing'].includes(x.status)),bad=!active&&rel[0]?.status==='failed';
- const fallback={creative:'Chưa có AI API chạy nền',visual:'Chưa có worker',audio:'Chưa có worker',render:'Chưa có worker',quality:'Chưa có worker',publish:'Có backend một phần'};
+ const fallback={creative:aiStatus===null?'Đang kiểm tra secret API':aiStatus.key_configured?('Đã khai báo OPENAI_API_KEY · '+(aiStatus.model_configured||'model chưa rõ')+' · Chưa bật lịch AI'):('Không thấy OPENAI_API_KEY trong Edge Function'),visual:'Chưa có worker',audio:'Chưa có worker',render:'Chưa có worker',quality:'Chưa có worker',publish:'Có backend một phần'};
  setNode(id,active?'Đang thực thi':bad?'Job gần nhất lỗi':rel.length?'Job gần nhất: '+rel[0].status:fallback[id],active,bad);}
  const videos=vids.data||[],pending=videos.filter(x=>['review','ready'].includes(x.status)).length;
  setNode('approval',pending?pending+' dự án ở bước review/ready (chưa xác nhận đủ MP4)':'Chưa có video xác minh chờ duyệt');
@@ -69,9 +69,9 @@ async function refresh(){if(!user)return;
  $('sync').textContent='Đồng bộ '+new Date().toLocaleTimeString('vi-VN');
 }
 
-async function checkAI(){if(!user)return;try{const {data:{session}}=await sb.auth.getSession();if(!session)return;const r=await fetch('https://seuechmkcchugdatufus.supabase.co/functions/v1/creative-agent',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe','Content-Type':'application/json'},body:JSON.stringify({action:'status'})});const data=await r.json();if(!r.ok)throw Error('request unsuccessful');const node=$('creative');if(!node.classList.contains('active'))node.querySelector('.state').textContent=data.key_configured?'Đã khai báo key · '+data.model_configured+' · Chưa bật AI tự động':'Chưa cấu hình OPENAI_API_KEY';}catch{if(!$('creative').classList.contains('active'))$('creative').querySelector('.state').textContent='Không kiểm tra được kết nối API'}}
+async function checkAI(){if(!user)return;try{const {data:{session}}=await sb.auth.getSession();if(!session)return;const r=await fetch('https://seuechmkcchugdatufus.supabase.co/functions/v1/creative-agent',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe','Content-Type':'application/json'},body:JSON.stringify({action:'status'})});const data=await r.json();if(!r.ok)throw Error('request unsuccessful');aiStatus=data;const node=$('creative');if(!node.classList.contains('active'))node.querySelector('.state').textContent=data.key_configured?'Đã khai báo OPENAI_API_KEY · '+data.model_configured+' · Chưa bật lịch AI':'Không thấy OPENAI_API_KEY trong Edge Function';}catch{if(!$('creative').classList.contains('active'))$('creative').querySelector('.state').textContent='Không kiểm tra được kết nối API'}}
 async function researchSnapshot(){try{const r=await fetch('./data/hourly_research.json',{cache:'no-store'});if(!r.ok)throw Error('no snapshot');const s=await r.json();setNode('research', 'Lần thu thập gần nhất: '+new Date(s.collected_at).toLocaleString('vi-VN'));$('hourly').textContent=(s.niche||'')+' · '+(s.items||[]).length+' tín hiệu từ RSS · '+new Date(s.collected_at).toLocaleString('vi-VN')+'. Chưa xác minh nội dung video hay viết kịch bản.';}catch{$('hourly').textContent='Lịch thu thập đã cấu hình. Chưa có snapshot thành công hoặc workflow chưa chạy.';}}
-$('refresh').onclick=async()=>{await Promise.all([refresh(),researchSnapshot()])};
+$('refresh').onclick=async()=>{await Promise.all([refresh(),researchSnapshot()]);await checkAI()};
 $('login').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert(error.message)};
 const {data}=await sb.auth.getUser();user=data?.user;$('signin').classList.toggle('hide',!!user);$('private').classList.toggle('hide',!user);
 await researchSnapshot();if(user){await refresh();await checkAI();setInterval(()=>{if(document.visibilityState==='visible'){refresh();researchSnapshot()}},15000)}
