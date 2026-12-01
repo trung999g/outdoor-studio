@@ -11,6 +11,9 @@ ENC=os.environ.get("SOCIAL_TOKEN_ENCRYPTION_KEY","")
 def decode(t):return base64.urlsafe_b64decode(t+"="*((-len(t))%4))
 def decrypt(v):
   iv,c=v.split(".");return json.loads(AESGCM(decode(ENC)).decrypt(decode(iv),decode(c),None))
+def encrypt(v):
+  iv=os.urandom(12);b=AESGCM(decode(ENC)).encrypt(iv,json.dumps(v).encode(),None)
+  return base64.urlsafe_b64encode(iv).decode().rstrip("=")+"."+base64.urlsafe_b64encode(b).decode().rstrip("=")
 def api(method,table,params=None,body=None,prefer=None):
   h={"apikey":KEY,"Authorization":"Bearer "+KEY}
   if body is not None:h["Content-Type"]="application/json"
@@ -64,7 +67,8 @@ def run():
       refresh=token.get("refresh_token")
       if not refresh:continue
       rr=requests.post("https://open.tiktokapis.com/v2/oauth/token/",data={"client_key":os.environ.get("TIKTOK_CLIENT_KEY",""),"client_secret":os.environ.get("TIKTOK_CLIENT_SECRET",""),"grant_type":"refresh_token","refresh_token":refresh},timeout=30)
-      rr.raise_for_status();access=rr.json()["access_token"]
+      rr.raise_for_status();updated=rr.json();access=updated["access_token"];token.update(updated)
+      api("PATCH","social_oauth_tokens",{"owner_id":"eq."+owner,"platform":"eq.tiktok"},body={"encrypted_token":encrypt(token),"expires_at":(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=int(updated.get("expires_in",3600)))).isoformat()})
       records=api("GET","publication_records",{"owner_id":"eq."+owner,"platform":"eq.tiktok","status":"eq.published","select":"video_id,external_post_id","limit":"20"})
       idmap={row["external_post_id"]:row["video_id"] for row in records if row["external_post_id"]}
       if not idmap:continue
