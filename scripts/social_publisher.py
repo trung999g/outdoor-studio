@@ -68,10 +68,10 @@ def download_video(asset):
             f.write(chunk)
     if count<1024:raise RuntimeError("Video empty")
     return tmp.name,count
-def youtube_upload(token,title,path,size):
+def youtube_upload(token,title,path,size,disclosures):
     # Public only after owner enabled channel and explicitly approved each video. Runs at due time.
     headers={"Authorization":"Bearer "+token,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":str(size),"X-Upload-Content-Type":"video/mp4"}
-    body={"snippet":{"title":title[:100],"description":"Original content | Outdoor Studio","categoryId":"22"},"status":{"privacyStatus":"public","selfDeclaredMadeForKids":False}}
+    body={"snippet":{"title":title[:100],"description":"Original content | Outdoor Studio","categoryId":"22"},"status":{"privacyStatus":"public","selfDeclaredMadeForKids":disclosures["made_for_kids"],"containsSyntheticMedia":disclosures["contains_synthetic_media"]}}
     r=requests.post("https://www.googleapis.com/upload/youtube/v3/videos",params={"uploadType":"resumable","part":"snippet,status"},headers=headers,json=body,timeout=40)
     r.raise_for_status();location=r.headers.get("Location")
     if not location or not location.startswith("https://www.googleapis.com/"):raise RuntimeError("Invalid resumable upload location")
@@ -91,6 +91,9 @@ def run():
         context=approved(post)
         if not context:continue
         video,asset=context
+        disclosures=(video.get("metadata") or {}).get("platform_disclosures") or {}
+        if not all(isinstance(disclosures.get(key),bool) for key in ("made_for_kids","contains_synthetic_media")):
+            log("Owner must confirm YouTube content disclosures before upload");continue
         platform=post["platform"];owner=post["owner_id"]
         if platform!="youtube":
             log("TikTok awaiting verified-domain URL, creator_info and posting consent; no auto-publication");continue
@@ -101,7 +104,7 @@ def run():
             access=refresh_youtube(owner,token)
             mark(post,"publishing")
             file_path,size=download_video(asset)
-            try:published_id=youtube_upload(access,video["title"],file_path,size)
+            try:published_id=youtube_upload(access,video["title"],file_path,size,disclosures)
             finally:pathlib.Path(file_path).unlink(missing_ok=True)
             api("POST","publication_records",data={"owner_id":owner,"video_id":post["video_id"],"platform":"youtube","external_post_id":published_id,"external_url":"https://www.youtube.com/watch?v="+published_id,"status":"published","published_at":dt.datetime.now(dt.timezone.utc).isoformat()},prefer="return=minimal")
             mark(post,"published")
