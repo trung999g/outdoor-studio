@@ -36,7 +36,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#38bdf8}
 <div class="grid" id="metrics"></div>
 <p class="muted">Khả năng triển khai được phân loại theo mã nguồn đã có; tình trạng job dựa trên dữ liệu trong Supabase, không phải trạng thái mô phỏng.</p>
 </section>
-<section class="panel"><div class="flex"><h2>Agent Registry</h2><span class="tag">10 vai trò · Orchestrator trung tâm</span></div>
+<section class="panel"><h2>Chạy Research và Script</h2><p>Tạo ý tưởng và kịch bản mẫu dựa trên ngách đã lưu; nội dung cần kiểm chứng và duyệt trước khi sản xuất.</p><button id="runDraft">Tạo bản nháp kịch bản</button><p id="runResult" class="muted"></p></section><section class="panel"><div class="flex"><h2>Agent Registry</h2><span class="tag">10 vai trò · Orchestrator trung tâm</span></div>
 <div id="agents" class="grid"></div></section>
 <section class="panel"><h2>Luồng thực thi dự kiến</h2>
 <p>Research → Script → <strong>duyệt kịch bản</strong> → Storyboard → Visual + Voice → Render → Quality → <strong>duyệt video</strong> → Publisher → Analytics.</p>
@@ -49,9 +49,9 @@ const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable
 const $=id=>document.getElementById(id);
 let user=null,config={};
 const catalog=[
- {key:'orchestrator',name:'Orchestrator',role:'Chia việc, kiểm tra phụ thuộc, tự phục hồi, chỉ thực thi sau approval',impl:'planned',provider:'unconfigured'},
- {key:'research',name:'Research Agent',role:'Nghiên cứu một ngách, nguồn công khai, chống trùng ý tưởng',impl:'planned',provider:'unconfigured'},
- {key:'script',name:'Script Agent',role:'Tiêu đề, hook 3 giây, kịch bản và phân cảnh nội dung',impl:'planned',provider:'unconfigured'},
+ {key:'orchestrator',name:'Orchestrator',role:'Chia việc, kiểm tra phụ thuộc, tự phục hồi, chỉ thực thi sau approval',impl:'starter',provider:'supabase-edge'},
+ {key:'research',name:'Research Agent',role:'Gợi ý ý tưởng từ ngách (chưa nghiên cứu web)',impl:'starter',provider:'supabase-edge'},
+ {key:'script',name:'Script Agent',role:'Soạn cấu trúc kịch bản mẫu để duyệt',impl:'starter',provider:'supabase-edge'},
  {key:'storyboard',name:'Storyboard Agent',role:'Shot list, thời lượng, nhân vật và continuity',impl:'planned',provider:'unconfigured'},
  {key:'visual',name:'Visual Agent',role:'Sinh cảnh, kiểm soát nhân vật và phong cách',impl:'planned',provider:'unconfigured'},
  {key:'voice',name:'Voice Agent',role:'TTS, phát âm và căn thời lượng câu thoại',impl:'planned',provider:'unconfigured'},
@@ -64,12 +64,12 @@ function notify(s,err=false){$('message').textContent=s;$('message').className='
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function makeAgent(a){
  const d=el('div','agent');const top=el('div','flex'),title=el('div'),h=el('h3','',a.name);title.append(h,el('span','key',a.key));
- const implemented=a.impl==='partial';top.append(title,el('span','tag '+(implemented?'badge-warn':''),implemented?'Có backend một phần':'Chưa có worker'));
+ const implemented=a.impl==='partial'||a.impl==='starter';top.append(title,el('span','tag '+(implemented?'badge-warn':''),a.impl==='starter'?'Bản khởi động':implemented?'Có backend một phần':'Chưa có worker'));
  d.append(top,el('p','',a.role));
  const saved=config[a.key];const toggle=el('label','flex');toggle.style.margin='10px 0';
  toggle.append(el('small','', 'Đề xuất kích hoạt khi đã có worker'));
  const chk=el('input');chk.type='checkbox';chk.checked=!!saved?.enabled;chk.setAttribute('aria-label','Bật cấu hình '+a.name);toggle.append(chk);d.append(toggle);
- const provider=el('select');['unconfigured','github-actions','windows-nvidia','cloud-worker','external-api'].forEach(x=>{const o=el('option','',x);o.value=x;provider.append(o)});
+ const provider=el('select');['unconfigured','supabase-edge','github-actions','windows-nvidia','cloud-worker','external-api'].forEach(x=>{const o=el('option','',x);o.value=x;provider.append(o)});
  provider.value=saved?.provider||a.provider;d.append(provider);
  const foot=el('div','flex');foot.style.marginTop='12px';const save=el('button','secondary','Lưu cấu hình');foot.append(save);d.append(foot);
  if(!implemented)d.append(el('p','muted','Cấu hình chưa đồng nghĩa với agent đang hoạt động.'));
