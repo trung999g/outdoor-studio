@@ -155,6 +155,8 @@ def main():
         shots=brief.get("storyboard",[])
         if not shots or len(shots)>MAX_SHOTS:
             status("blocked","Invalid or oversized storyboard",{"brief":brief["id"]});continue
+        vid=None
+        current_stage="visuals"
         try:
             vid=ensure_project(brief,folder)
             job_event(vid,"visuals","running","comfyui-windows")
@@ -165,6 +167,7 @@ def main():
                 add_shot_log(folder,"Visual %s ready"%i)
                 produced.append(filename)
             job_event(vid,"visuals","completed","comfyui-windows")
+            current_stage="voice"
             job_event(vid,"voice","running","voicebox-local")
             # Audio narration is OPTIONAL for cooking ASMR; do not fake it when script has no voiceover.
             notes=brief.get("production_notes") or {}
@@ -177,10 +180,12 @@ def main():
                     raise RuntimeError("Outdoor ASMR requires an original/licensed STUDIO_AMBIENCE_FILE audio track or production_notes.narration for Voicebox. Silent fake-ASMR video refused.")
                 audio=pathlib.Path(ambience)
             job_event(vid,"voice","completed","voicebox-local")
+            current_stage="edit"
             job_event(vid,"edit","running","ffmpeg-windows")
             mp4=folder/"final.mp4"
             video(produced,audio,mp4)
             job_event(vid,"edit","completed","ffmpeg-windows")
+            current_stage="qa"
             job_event(vid,"qa","running","ffprobe")
             vid=upload(brief,mp4,vid)
             job_event(vid,"qa","completed","ffprobe")
@@ -188,8 +193,8 @@ def main():
             (folder/"completed.json").write_text(json.dumps({"video_id":vid,"mp4":str(mp4)}),encoding="utf-8")
             status("completed","Final MP4 uploaded for human review",{"brief":brief["id"],"video_id":vid})
         except Exception as exc:
-            if "vid" in locals():
-                job_event(vid,"qa","failed","ffprobe",type(exc).__name__+": "+str(exc)[:220])
+            if vid:
+                job_event(vid,current_stage,"failed","local-production",type(exc).__name__+": "+str(exc)[:220])
             status("failed","Worker blocked: "+type(exc).__name__+" - "+str(exc)[:240],{"brief":brief["id"]})
             continue
 if __name__=="__main__":main()
