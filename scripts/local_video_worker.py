@@ -109,12 +109,29 @@ def video(shots,audio,out):
     command(args)
     if out.stat().st_size<25000 or probe(out)<5:raise RuntimeError("Invalid final MP4")
 
-def upload(brief,mp4):
-    # Create a real video_projects row for the final-only approval gate.
+def ensure_project(brief,folder):
+    marker=folder/"project.json"
+    if marker.is_file():return json.loads(marker.read_text(encoding="utf-8"))["video_id"]
     st=api("/rest/v1/studio_projects?select=id&owner_id=eq."+OWNER+"&limit=1")
     if not st:st=api("/rest/v1/studio_projects","POST",{"owner_id":OWNER,"name":"Outdoor Studio","description":"Automated production","status":"active"},"return=representation")
     project=api("/rest/v1/video_projects","POST",{"owner_id":OWNER,"studio_id":st[0]["id"],"title":brief["title"],"concept":"Original outdoor cooking content","script":brief.get("script",""),"status":"idea","metadata":{"generated_by":"local-production-worker","creative_brief_id":brief["id"]}},"return=representation")
     vid=project[0]["id"]
+    marker.write_text(json.dumps({"video_id":vid}),encoding="utf-8")
+    return vid
+
+def job_event(video_id,stage,status,provider,details=""):
+    """Use production_jobs recognized stages: visuals, voice, edit, qa."""
+    try:
+        rows=api("/rest/v1/production_jobs?select=id&owner_id=eq."+OWNER+"&video_id=eq."+video_id+"&stage=eq."+stage+"&order=created_at.desc&limit=1")
+        payload={"status":status,"updated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"error_message":details[:350] if status=="failed" else None}
+        if rows:
+            api("/rest/v1/production_jobs?id=eq."+rows[0]["id"]+"&owner_id=eq."+OWNER,"PATCH",payload)
+        else:
+            api("/rest/v1/production_jobs","POST",{"owner_id":OWNER,"video_id":video_id,"stage":stage,"provider":provider,"attempts":1,**payload})
+    except Exception as exc:
+        print("WARNING: failed to report "+stage+" job: "+type(exc).__name__,flush=True)
+
+def upload(brief,mp4,vid):
     key=OWNER+"/"+vid+"/"+uuid.uuid4().hex+".mp4"
     if mp4.stat().st_size>50*1024*1024:raise RuntimeError("Final MP4 exceeds 50MB bucket upload limit; manual storage upgrade required")
     data=mp4.read_bytes()
@@ -139,12 +156,16 @@ def main():
         if not shots or len(shots)>MAX_SHOTS:
             status("blocked","Invalid or oversized storyboard",{"brief":brief["id"]});continue
         try:
+            vid=ensure_project(brief,folder)
+            job_event(vid,"visuals","running","comfyui-windows")
             produced=[]
             for i,shot in enumerate(shots,1):
                 filename=folder/("shot_%02d.mp4"%i)
                 if not filename.exists():filename=comfy_shot(str(shot.get("visual_prompt") or shot.get("action","")),i,folder)
                 add_shot_log(folder,"Visual %s ready"%i)
                 produced.append(filename)
+            job_event(vid,"visuals","completed","comfyui-windows")
+            job_event(vid,"voice","running","voicebox-local")
             # Audio narration is OPTIONAL for cooking ASMR; do not fake it when script has no voiceover.
             notes=brief.get("production_notes") or {}
             narration=str(notes.get("narration","")).strip()
@@ -155,13 +176,20 @@ def main():
                 if not ambience or not pathlib.Path(ambience).is_file():
                     raise RuntimeError("Outdoor ASMR requires an original/licensed STUDIO_AMBIENCE_FILE audio track or production_notes.narration for Voicebox. Silent fake-ASMR video refused.")
                 audio=pathlib.Path(ambience)
+            job_event(vid,"voice","completed","voicebox-local")
+            job_event(vid,"edit","running","ffmpeg-windows")
             mp4=folder/"final.mp4"
             video(produced,audio,mp4)
-            vid=upload(brief,mp4)
+            job_event(vid,"edit","completed","ffmpeg-windows")
+            job_event(vid,"qa","running","ffprobe")
+            vid=upload(brief,mp4,vid)
+            job_event(vid,"qa","completed","ffprobe")
             api("/rest/v1/creative_briefs?id=eq."+brief["id"]+"&owner_id=eq."+OWNER,"PATCH",{"status":"ready_for_production"})
             (folder/"completed.json").write_text(json.dumps({"video_id":vid,"mp4":str(mp4)}),encoding="utf-8")
             status("completed","Final MP4 uploaded for human review",{"brief":brief["id"],"video_id":vid})
         except Exception as exc:
+            if "vid" in locals():
+                job_event(vid,"qa","failed","ffprobe",type(exc).__name__+": "+str(exc)[:220])
             status("failed","Worker blocked: "+type(exc).__name__+" - "+str(exc)[:240],{"brief":brief["id"]})
             continue
 if __name__=="__main__":main()
