@@ -1,4 +1,4 @@
-name: Hourly Niche Signal Monitor
+name: Hourly Niche + Creative Pipeline
 on:
   workflow_dispatch:
   schedule:
@@ -11,7 +11,14 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
+    env:
+      ENABLE_PAID_AI: ${{ vars.ENABLE_PAID_AI || 'false' }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5-mini' }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      SUPABASE_URL: https://seuechmkcchugdatufus.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      STUDIO_OWNER_ID: ${{ secrets.STUDIO_OWNER_ID }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,14 +26,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect source-grounded niche signals
+      - name: Discover niche RSS signals
+        id: discovery
+        continue-on-error: true
         run: python scripts/hourly_research.py
-      - name: Save snapshot on success
+      - name: Write original creative script and storyboard if explicitly enabled
+        if: steps.discovery.outcome == 'success'
+        run: python scripts/hourly_creative.py
+      - name: Save publicly viewable signal snapshot and non-sensitive stage status
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/hourly_research.json
+          git add data/hourly_research.json data/pipeline_status.json || true
           if ! git diff --cached --quiet; then
-            git commit -m "data: refresh hourly niche research signals"
+            git commit -m "data: refresh hourly niche and pipeline status"
             git push
           fi
+      - name: Signal collection did not complete
+        if: steps.discovery.outcome != 'success'
+        run: exit 1
