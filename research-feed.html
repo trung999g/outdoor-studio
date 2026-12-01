@@ -1,0 +1,22 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outdoor Studio | Niche Research Feed</title><style>
+:root{font:15px system-ui,sans-serif;color:#edf4ff;background:#0b1220}*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:30px auto;padding:0 20px}a{color:#79d9ff}h1{font-size:28px}h2{font-size:19px}p{color:#a1b4cb;line-height:1.55}.card{background:#142235;border:1px solid #2b405d;padding:18px;border-radius:12px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.small{color:#9aafc7;font-size:12px}.tag{background:#25415c;padding:5px 10px;border-radius:35px;color:#c8e1f5;font-size:12px}button{background:#38bdf8;color:#051a2a;padding:10px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}.list{display:grid;gap:10px}.item{background:#0e1c2e;padding:15px;border:1px solid #29405b;border-radius:10px}.item a{font-weight:650}.muted{color:#9fb2ca;font-size:13px}code{font-size:12px;overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="row"><a href="./agents.html">← Sơ đồ hệ thống</a><span class="tag">RESEARCH FEED · NGUỒN CÔNG KHAI</span></div>
+<h1>Nội dung ngách được tìm mỗi giờ</h1>
+<p>Đây là nơi xem <b>tín hiệu RSS cùng liên kết nguồn</b> mà Research Worker đã thu thập. Tiêu đề bài báo và liên kết RSS không đồng nghĩa AI đã xem được video TikTok hay kiểm chứng cốt truyện.</p>
+<div class="grid">
+<div class="card"><div class="small">Ngách đang quét</div><h2 id="niche">Đang tải</h2><div class="small" id="collected"></div></div>
+<div class="card"><div class="small">Trạng thái Creative Agent</div><h2 id="stage">Chưa có dữ liệu</h2><div class="small" id="detail"></div></div>
+</div>
+<div class="card row"><div><b>Thư viện kịch bản và storyboard</b><p class="muted">Các bản AI tạo thành công lưu riêng tại Supabase và yêu cầu đăng nhập Google.</p><a href="./creative-library.html">Xem kịch bản / phân cảnh →</a></div><button id="reload">Làm mới</button></div>
+<div class="card"><div class="row"><h2>Kết quả nghiên cứu gần nhất</h2><span class="tag" id="count">0 nguồn</span></div><div id="items" class="list"></div></div>
+<script>
+const $=s=>document.getElementById(s);
+function node(tag,text,cl){let e=document.createElement(tag);e.textContent=text;if(cl)e.className=cl;return e}
+async function json(path){const r=await fetch(path+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Chưa có lượt chạy thành công");return r.json()}
+async function load(){
+try{const d=await json("./data/hourly_research.json");$('niche').textContent=d.niche||"Chưa xác định";$('collected').textContent="Thu thập: "+new Date(d.collected_at).toLocaleString("vi-VN");let items=d.items||[];$('count').textContent=items.length+" tín hiệu";$('items').replaceChildren();for(const i of items){const div=node("div","","item"),a=node("a",i.title||"Không có tiêu đề"),meta=node("p",(i.source_name||"RSS")+" · "+(i.published_at||"không rõ thời gian")+" · RSS metadata, chưa xác minh","small");try{const u=new URL(i.source_url);if(u.protocol!=="https:")throw Error();a.href=u.href;a.target="_blank";a.rel="noopener noreferrer"}catch{a.textContent="Nguồn không hợp lệ"}div.append(a,meta);$('items').append(div)}if(!items.length)$('items').append(node("p","Chưa có tín hiệu.","muted"))}catch(e){$('niche').textContent="Chưa có dữ liệu";$('collected').textContent=e.message;$('items').replaceChildren(node("p","Chưa có snapshot. Kiểm tra lịch chạy GitHub Actions.","muted"))}
+try{const d=await json("./data/pipeline_status.json");$('stage').textContent=(d.stage||"creative")+" · "+(d.status||"unknown");$('detail').textContent=(d.reason||"")+" · "+new Date(d.checked_at).toLocaleString("vi-VN")}catch{$('stage').textContent="Chưa có trạng thái";$('detail').textContent="Chưa có lượt xử lý AI theo lịch."}
+}
+$('reload').onclick=load;load();
+</script></main></body></html>
