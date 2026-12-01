@@ -69,9 +69,9 @@ def download_video(asset):
     if count<1024:raise RuntimeError("Video empty")
     return tmp.name,count
 def youtube_upload(token,title,path,size):
-    # Resumable upload; private first, avoid public posting before explicit publish.
+    # Public only after owner enabled channel and explicitly approved each video. Runs at due time.
     headers={"Authorization":"Bearer "+token,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":str(size),"X-Upload-Content-Type":"video/mp4"}
-    body={"snippet":{"title":title[:100],"description":"Original content | Outdoor Studio","categoryId":"22"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False}}
+    body={"snippet":{"title":title[:100],"description":"Original content | Outdoor Studio","categoryId":"22"},"status":{"privacyStatus":"public","selfDeclaredMadeForKids":False}}
     r=requests.post("https://www.googleapis.com/upload/youtube/v3/videos",params={"uploadType":"resumable","part":"snippet,status"},headers=headers,json=body,timeout=40)
     r.raise_for_status();location=r.headers.get("Location")
     if not location or not location.startswith("https://www.googleapis.com/"):raise RuntimeError("Invalid resumable upload location")
@@ -103,10 +103,9 @@ def run():
             file_path,size=download_video(asset)
             try:published_id=youtube_upload(access,video["title"],file_path,size)
             finally:pathlib.Path(file_path).unlink(missing_ok=True)
-            api("POST","publication_records",data={"owner_id":owner,"video_id":post["video_id"],"platform":"youtube","external_post_id":published_id,"external_url":"https://www.youtube.com/watch?v="+published_id,"status":"pending"},prefer="return=minimal")
-            # Uploaded privately: do not mark public-published before status.publishAt or public consent.
-            mark(post,"approved")
-            log("YouTube private upload completed; publish scheduling requires final platform approval: "+published_id)
+            api("POST","publication_records",data={"owner_id":owner,"video_id":post["video_id"],"platform":"youtube","external_post_id":published_id,"external_url":"https://www.youtube.com/watch?v="+published_id,"status":"published","published_at":dt.datetime.now(dt.timezone.utc).isoformat()},prefer="return=minimal")
+            mark(post,"published")
+            log("YouTube public upload acknowledged by API; video id: "+published_id)
         except Exception as exc:
             log("Upload error for schedule "+post["id"]+": "+type(exc).__name__)
             mark(post,"failed")
