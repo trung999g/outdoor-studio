@@ -45,7 +45,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
-const $=id=>document.getElementById(id);let user;let aiStatus=null;
+const $=id=>document.getElementById(id);let user;let aiStatus=null;let liveJobs=[];
 function setNode(id,text,active=false,bad=false){const n=$(id);n.classList.toggle('active',active);n.classList.toggle('error',bad);n.querySelector('.state').textContent=text}
 const stageMap={research:'research',script:'creative',storyboard:'creative',orchestrator:'creative',visual:'visual',visuals:'visual',image:'visual',voice:'audio',audio:'audio',sound:'audio',render:'render',ffmpeg:'render',edit:'render',quality:'quality',qc:'quality',qa:'quality',publish:'publish',publisher:'publish',analytics:'publish'};
 function findNode(stage){const s=String(stage||'').toLowerCase();return Object.entries(stageMap).find(([key])=>s.includes(key))?.[1]||null}
@@ -57,6 +57,7 @@ async function refresh(){if(!user)return;
  sb.from('video_projects').select('status').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100)]);
  if(jobs.error||runs.error||vids.error){$('sync').textContent='Lỗi đọc trạng thái';return}
  const all=[...(jobs.data||[]),...(runs.data||[]).map(x=>({...x,stage:x.agent_key}))].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+ liveJobs=all;
  for(const id of ['creative','visual','audio','render','quality','publish']){
  const rel=all.filter(x=>findNode(x.stage)===id),active=rel.some(x=>['running','processing'].includes(x.status)),bad=!active&&rel[0]?.status==='failed';
  const fallback={creative:aiStatus===null?'Đang kiểm tra secret API':aiStatus.key_configured?('Đã khai báo OPENAI_API_KEY · '+(aiStatus.model_configured||'model chưa rõ')+' · Chưa bật lịch AI'):('Không thấy OPENAI_API_KEY trong Edge Function'),visual:'Chưa có worker',audio:'Chưa có worker',render:'Chưa có worker',quality:'Chưa có worker',publish:'Có backend một phần'};
@@ -96,18 +97,24 @@ async function researchSnapshot(){
  add('01 · DISCOVER',research?'COMPLETED':'NOT VERIFIED',research?(research.items||[]).length+' tín hiệu RSS từ nguồn công khai':'chưa có lượt chạy thành công','./research-feed.html');
  const creativeState=creative?.status||'not_started';
  add('02 · CREATIVE',creativeState.toUpperCase(),creative?.reason||'Chưa có lượt tạo kịch bản tự động được xác minh','./creative-library.html');
- add('03 · VISUAL','WAITING','ComfyUI cần máy Windows NVIDIA trực tuyến');
- add('03 · AUDIO','WAITING','Voicebox cần có cấu hình và mẫu âm thanh hợp lệ');
- add('03 · RENDER','WAITING','FFmpeg chỉ ghép video khi đã có các shot thực tế');
- add('04 · QA','WAITING','Chưa có video để kiểm tra chất lượng');
- add('05 · FINAL APPROVAL','WAITING','Chỉ có MP4 thật mới được đưa vào hàng chờ duyệt','./');
+ function actualStage(label,id,defaultMessage){
+   const jobs=liveJobs.filter(j=>findNode(j.stage)===id);
+   const recent=jobs[0];
+   const status=jobs.some(j=>j.status==='running')?'RUNNING':recent?.status?.toUpperCase()||'WAITING';
+   add(label,status,recent?'Job '+recent.stage+' · '+new Date(recent.updated_at).toLocaleString('vi-VN'):defaultMessage);
+ }
+ actualStage('03 · VISUAL','visual','ComfyUI cần máy Windows NVIDIA trực tuyến');
+ actualStage('03 · AUDIO','audio','Voicebox cần được cấu hình và có âm thanh hợp lệ');
+ actualStage('03 · RENDER','render','FFmpeg cần các shot video đã tạo thật');
+ actualStage('04 · QA','quality','Chưa có video để kiểm tra chất lượng');
+ add('05 · FINAL APPROVAL','WAITING','Chỉ MP4 hoàn chỉnh mới được đưa vào hàng chờ duyệt','./');
  if(creativeState==='blocked'||creativeState==='failed'){
    const n=$('creative');if(!n.classList.contains('active'))setNode('creative',creative?.reason||'Creative không thể chạy',false,creativeState==='failed');
  }
 }
 
-$('refresh').onclick=async()=>{await Promise.all([refresh(),researchSnapshot()]);await checkAI()};
+$('refresh').onclick=async()=>{await refresh();await checkAI();await researchSnapshot()};
 $('login').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert(error.message)};
 const {data}=await sb.auth.getUser();user=data?.user;$('signin').classList.toggle('hide',!!user);$('private').classList.toggle('hide',!user);
-await researchSnapshot();if(user){await refresh();await checkAI();setInterval(()=>{if(document.visibilityState==='visible'){refresh();researchSnapshot()}},15000)}
+if(user){await refresh();await checkAI()}await researchSnapshot();if(user){setInterval(async()=>{if(document.visibilityState==='visible'){await refresh();await researchSnapshot()}},15000)}
 </script></main></body></html>
