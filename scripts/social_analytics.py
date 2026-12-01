@@ -54,5 +54,28 @@ def run():
         api("POST","social_video_metrics",body=row,prefer="resolution=merge-duplicates,return=minimal")
         print("Saved metric snapshot for video")
       except Exception as e:print("Metrics query failed:",type(e).__name__)
+  # TikTok Display API gives public owned-video engagement, not watch-time retention.
+  # Requires an approved Display API app with video.list and an authorized account.
+  tikcreds=api("GET","social_oauth_tokens",{"platform":"eq.tiktok","select":"owner_id,encrypted_token"})
+  for cred in tikcreds:
+    owner=cred["owner_id"]
+    try:
+      token=decrypt(cred["encrypted_token"])
+      refresh=token.get("refresh_token")
+      if not refresh:continue
+      rr=requests.post("https://open.tiktokapis.com/v2/oauth/token/",data={"client_key":os.environ.get("TIKTOK_CLIENT_KEY",""),"client_secret":os.environ.get("TIKTOK_CLIENT_SECRET",""),"grant_type":"refresh_token","refresh_token":refresh},timeout=30)
+      rr.raise_for_status();access=rr.json()["access_token"]
+      records=api("GET","publication_records",{"owner_id":"eq."+owner,"platform":"eq.tiktok","status":"eq.published","select":"video_id,external_post_id","limit":"20"})
+      idmap={row["external_post_id"]:row["video_id"] for row in records if row["external_post_id"]}
+      if not idmap:continue
+      ids=list(idmap)[:20]
+      response=requests.post("https://open.tiktokapis.com/v2/video/query/",params={"fields":"id,view_count,like_count,comment_count,share_count"},headers={"Authorization":"Bearer "+access,"Content-Type":"application/json"},json={"filters":{"video_ids":ids}},timeout=30)
+      response.raise_for_status()
+      for video in response.json().get("data",{}).get("videos",[]):
+        if video.get("id") not in idmap:continue
+        row={"owner_id":owner,"platform":"tiktok","video_id":idmap[video["id"]],"measured_at":dt.date.today().isoformat(),"views":int(video.get("view_count",0)),"likes":int(video.get("like_count",0)),"comments":int(video.get("comment_count",0)),"shares":int(video.get("share_count",0))}
+        api("POST","social_video_metrics",body=row,prefer="resolution=merge-duplicates,return=minimal")
+        print("Saved TikTok public engagement snapshot")
+    except Exception as e:print("TikTok metrics unavailable:",type(e).__name__)
   return 0
 if __name__=="__main__":sys.exit(run())
