@@ -1,0 +1,67 @@
+{
+  "schema_version": "outdoor-manual-research-test-v1",
+  "run_type": "manual_live_web_research",
+  "run_date": "2026-12-01",
+  "niche": "Outdoor Cooking / Cooking ASMR",
+  "method": "Public web search of video titles, descriptions, public listings; no frame/audio analysis and no downloaded video",
+  "automatic_hourly_job": false,
+  "evidence_level": "public_metadata_and_descriptions_only",
+  "items": [
+    {
+      "title": "5 Wild Recipes Cooked in the Forest (ASMR)",
+      "source_name": "CookTrail",
+      "source_url": "https://www.youtube.com/watch?v=nzTh9FnDmJA",
+      "published_at": "2026-10-18",
+      "observed_metadata": "Five recipes include diced meat burger, lamb on stone, chicken drumsticks, colorful burgers and hanging spit chicken",
+      "angle": "Multiple sequential food transformations in an outdoor location"
+    },
+    {
+      "title": "Crispy Golden Chicken & Sizzling Potatoes Over Open Fire",
+      "source_name": "Wild Flame Hub",
+      "source_url": "https://www.youtube.com/watch?v=Z9S6cc92EZo",
+      "published_at": "2026-11-19",
+      "observed_metadata": "Bone-in chicken thighs and rosemary butter potatoes in one cast iron skillet; ASMR outdoor fire cooking",
+      "angle": "One coherent main course and side dish"
+    },
+    {
+      "title": "Cooking in the Wild: 5 Recipes You Need to Try",
+      "source_name": "CookTrail",
+      "source_url": "https://www.youtube.com/watch?v=YK_v1uidmho",
+      "published_at": "2026-11-22",
+      "observed_metadata": "Mountain burger, hanging chicken, fish, lamb skewers, cheese-stuffed kofta",
+      "angle": "Distinct visual payoffs and recipe choice"
+    },
+    {
+      "title": "Hot Stone T-Bone Steak & Blooming Onion Over a Campfire",
+      "source_name": "camping48h.yt",
+      "source_url": "https://ttanon.com/discover/cooking-on-stone-in-forest",
+      "published_at": "2026-11-28",
+      "observed_metadata": "TikTok public listing reports T-bone steak and blooming onion",
+      "angle": "Visual transformation with blooming onion and steak"
+    },
+    {
+      "title": "Wild Cooking ASMR | Slow-Braised Pulled Beef Sliders on Open Fire",
+      "source_name": "Cook Loop",
+      "source_url": "https://www.youtube.com/watch?v=BH89AJQY38Q",
+      "published_at": "2026-06-10",
+      "observed_metadata": "Description provides timestamps for prepping, fire, braise, sauce, onion topping and taste test",
+      "angle": "Clear temporal progression and final food reveal"
+    }
+  ],
+  "original_test_concept": {
+    "title": "Gà nướng chảo gang và khoai tây bơ hương thảo giữa rừng",
+    "status": "proposed_not_produced",
+    "hook": "Cận cảnh lớp da gà vàng giòn và tiếng xèo; rồi quay về chuẩn bị nguyên liệu",
+    "beats": [
+      "Thành phẩm gây tò mò 2–3 giây",
+      "Bày nguyên liệu, nồi/chảo, bếp an toàn",
+      "Sơ chế gà và khoai tây, gia vị",
+      "Làm nóng chảo bằng than trong bếp có kiểm soát",
+      "Áp chảo gà, trở mặt, quay cận bề mặt",
+      "Nướng khoai tây với bơ và hương thảo",
+      "Kiểm tra độ chín an toàn, cho thịt nghỉ và trình bày",
+      "Thưởng thức và dập lửa hoàn toàn"
+    ],
+    "production_notes": "Original proposal only; no claim source video has been fully viewed. Fire safety, food handling and licensed sound assets required."
+  }
+}
