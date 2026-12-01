@@ -21,7 +21,7 @@
 <div class="flex" style="margin-top:12px"><span class="muted" id="ytVerifyStatus">Chưa xác minh hồ sơ</span><button type="button" class="secondary" id="refreshYoutube">Làm mới thông tin kênh</button></div></div>
 <p class="muted">Lịch thử nghiệm, không phải giờ tối ưu đã được chứng minh. Ưu tiên số liệu YouTube Studio → Audience khi có đủ dữ liệu.</p>
 <form data-platform="youtube">
-<label>Nhãn kênh (tùy chọn — hồ sơ xác thực được lấy tự động từ YouTube)</label><input name="account" maxlength="120" placeholder="@kenh-cua-ban"/>
+<div id="youtubeManualLabel"><label>Nhãn kênh (chỉ sử dụng trước khi kết nối)</label><input name="account" maxlength="120" placeholder="@kenh-cua-ban"/></div>
 <label>Khung giờ thử nghiệm 1 · GMT+7</label><input name="slot1" type="time" value="12:00" required/>
 <label>Khung giờ thử nghiệm 2 · GMT+7</label><input name="slot2" type="time" value="19:00" required/>
 <label>Chế độ</label><input disabled value="Tự động xếp lịch video đã duyệt"/>
@@ -31,7 +31,7 @@
 <section class="panel"><div class="flex"><h2>TikTok</h2><span class="tag" id="tiktokStatus">Chưa kết nối</span></div>
 <p class="muted">Thử nghiệm thời gian theo múi giờ khán giả; điều chỉnh dựa trên TikTok Analytics thay vì các công thức viral chung.</p>
 <form data-platform="tiktok">
-<label>Tên tài khoản TikTok sở hữu</label><input name="account" maxlength="120" placeholder="@tai-khoan-cua-ban"/>
+<div id="tiktokManualLabel"><label>Nhãn tài khoản TikTok (chỉ sử dụng trước khi kết nối)</label><input name="account" maxlength="120" placeholder="@tai-khoan-cua-ban"/></div>
 <label>Khung giờ thử nghiệm 1 · GMT+7</label><input name="slot1" type="time" value="11:30" required/>
 <label>Khung giờ thử nghiệm 2 · GMT+7</label><input name="slot2" type="time" value="20:00" required/>
 <label>Chế độ</label><input disabled value="Chuẩn bị lịch / chưa đăng tự động"/>
@@ -73,7 +73,7 @@ function showYoutubeProfile(c){
 async function reload(){
  const [n,settings,v,s]=await Promise.all([ensure(db.from('niche_profile').select('*').eq('owner_id',user.id).maybeSingle()),ensure(db.from('social_publish_settings').select('*').eq('owner_id',user.id)),ensure(db.from('video_projects').select('id,title').eq('owner_id',user.id).order('created_at',{ascending:false})),ensure(db.from('scheduled_posts').select('id,platform,scheduled_for,status,video_id').eq('owner_id',user.id).order('scheduled_for',{ascending:true}).limit(100))]);
  if(n){$('nicheLabel').value=n.niche_label;$('nicheInstructions').value=n.instructions}
- const byPlatform=Object.fromEntries(settings.map(x=>[x.platform,x]));settingsByPlatform=byPlatform;showYoutubeProfile(byPlatform.youtube);$('youtubeEnabled').textContent='Đăng công khai tự động sau khi duyệt: '+(byPlatform.youtube?.enabled?'Bật':'Tắt');$('enableYoutube').textContent=byPlatform.youtube?.enabled?'Tắt đăng tự động':'Bật đăng công khai video đã duyệt';
+ const byPlatform=Object.fromEntries(settings.map(x=>[x.platform,x]));settingsByPlatform=byPlatform;showYoutubeProfile(byPlatform.youtube);$('youtubeManualLabel').classList.toggle('hide',byPlatform.youtube?.connection_status==='connected');$('tiktokManualLabel').classList.toggle('hide',byPlatform.tiktok?.connection_status==='connected');$('youtubeEnabled').textContent='Đăng công khai tự động sau khi duyệt: '+(byPlatform.youtube?.enabled?'Bật':'Tắt');$('enableYoutube').textContent=byPlatform.youtube?.enabled?'Tắt đăng tự động':'Bật đăng công khai video đã duyệt';
  for(const f of forms){const platform=f.dataset.platform,c=byPlatform[platform];if(!c)continue;f.elements.account.value=c.account_handle||'';f.elements.slot1.value=c.posting_times?.[0]||'12:00';f.elements.slot2.value=c.posting_times?.[1]||'19:00';showText($(platform+'Status'),c.connection_status==='connected'?'Kết nối tài khoản':'Chưa kết nối')}
  const lookup=Object.fromEntries(v.map(x=>[x.id,x.title]));const area=$('queue');area.replaceChildren();
  if(!s.length){area.textContent='Chưa có video được duyệt để xếp lịch. Khi duyệt bản MP4 hoàn thành, lịch sẽ tự xuất hiện tại đây.';return}for(const row of s){const p=document.createElement('p');const date=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'medium',timeStyle:'short'}).format(new Date(row.scheduled_for));p.textContent=(lookup[row.video_id]||'Video')+' · '+row.platform+' · '+date+' · '+row.status;area.append(p)}
