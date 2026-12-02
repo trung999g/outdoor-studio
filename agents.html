@@ -13,11 +13,13 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 .note{font-size:13px;color:#b6c8dd;background:#243145;border-radius:10px;padding:13px;line-height:1.6}.hide{display:none!important}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.diagram{padding:15px 7px}.log{display:block}}
 @media(prefers-reduced-motion:reduce){.connector.active:before{animation:none}}
+
+.node.active{overflow:hidden}.node.active:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#35d6ae18 48%,transparent 72%);transform:translateX(-100%);animation:agentSweep 2.4s ease-in-out infinite}.node.active .state:before,.log.running .job-label:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#50efc4;margin-right:8px;vertical-align:middle;animation:agentPulse 1.5s ease-out infinite}.node.active strong:after{content:" · LIVE";font-size:10px;color:#67e9c4;letter-spacing:.08em}.log.running{border-left:2px solid #35d6ae;padding-left:10px}.log.running .job-label{color:#67e9c4}.node.stale{border-color:#c59a51}.node.stale .state{color:#e7bd78}.node.completed{border-color:#477a70}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a2b7cf;margin:12px 0 0}.legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--dot)}@keyframes agentSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}@keyframes agentPulse{0%{box-shadow:0 0 0 0 #50efc477}100%{box-shadow:0 0 0 8px #50efc400}}@media(prefers-reduced-motion:reduce){.node.active:before,.node.active .state:before,.log.running .job-label:before{animation:none}.node.active:before{display:none}}
 </style></head><body><main>
 <div class="top"><a href="./">← Outdoor Studio</a><span class="tag">WORKFLOW SYSTEM</span></div>
 <h1>Cloud Research & Creative Pipeline</h1><p>Research và ChatGPT Script Writer chạy theo lịch trên đám mây, không phụ thuộc máy tính hoặc Dashboard. Video và giọng đọc tạm hoãn.</p>
-<div class="tools"><span id="schedule" class="tag">Research: phút 17 mỗi giờ · ChatGPT: mỗi giờ</span><button id="refresh">↻ Làm mới</button></div>
-<div class="panel"><div class="diagram">
+<div class="tools"><span id="schedule" class="tag">Research & Script Writer: mỗi giờ · LIVE chỉ khi có job xác nhận</span><button id="refresh">↻ Làm mới</button></div>
+<div class="panel"><div class="legend"><span style="--dot:#50efc4">Đang chạy (job xác nhận)</span><span style="--dot:#477a70">Đã hoàn thành</span><span style="--dot:#c59a51">Chậm / chưa xác minh</span><span style="--dot:#ff8b93">Lỗi</span><span style="--dot:#587998">Chờ / tạm hoãn</span></div><div class="diagram">
 <div class="node" id="research"><strong>01 · DISCOVER</strong><small>Niche Signal Collector · Mỗi 1 giờ</small><span class="state">Đã cấu hình lịch GitHub Actions · Chưa xác minh lượt chạy</span></div>
 <div class="connector"></div>
 <div class="node" id="creative"><strong>02 · CHATGPT CLOUD SCRIPT WRITER</strong><small>ChatGPT Task chạy mỗi giờ · Viết kịch bản &amp; storyboard</small><span class="state">Task đã lên lịch · Chưa xác minh ghi Supabase</span></div>
@@ -34,19 +36,21 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="connector"></div>
 <div class="node" id="publish"><strong>06 · PUBLISH · PAUSED</strong><small>Chỉ đăng sau khi MP4 cuối cùng được duyệt</small><span class="state">Có worker xuất bản một phần</span></div>
 </div>
-<div class="note" style="margin-top:16px">Cloud workflow hiện chỉ gồm nghiên cứu và tạo kịch bản: GitHub Actions + ChatGPT Task + Supabase + Render. Task ChatGPT chạy độc lập khi bạn offline nhưng quyền ghi trực tiếp vào Supabase vẫn phải được xác minh qua lượt chạy. Visual, Voice, Render, QA và Publish tạm hoãn.</div>
+<div class="note" style="margin-top:16px">Cloud workflow hiện chỉ gồm nghiên cứu và tạo kịch bản: GitHub Actions + ChatGPT Task + Supabase + Render. Task ChatGPT chạy độc lập khi bạn offline. Hiệu ứng LIVE chỉ dựa trên bản ghi running/processing cập nhật trong 2 giờ gần nhất; không phải tín hiệu heartbeat trực tiếp. Visual, Voice, Render, QA và Publish tạm hoãn.</div>
 </div>
 <div id="signin" class="panel"><strong>Đăng nhập để xem job thật</strong><p>Tình trạng workflow được đọc từ tài khoản Supabase của bạn.</p><button id="login">Đăng nhập Google</button></div>
 <div id="private" class="hide">
 <div class="stats" id="metrics"></div>
 <div class="panel"><div class="tools"><h2 style="font-size:17px">Job activity</h2><span class="tag" id="sync">Chưa cập nhật</span></div><div id="events"></div></div>
 </div>
-<div class="panel"><div class="tools"><strong>Nội dung ngách theo giờ</strong><a href="./research-feed.html">Xem các nguồn RSS →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Các worker video và voice được tạm hoãn.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không cần duyệt kịch bản. ChatGPT Task viết trên cloud mỗi giờ, kết quả chỉ xuất hiện sau khi lưu Supabase thành công.</p></div><div class="panel"><div class="tools"><strong>Nhật ký Cloud Workflow</strong><span class="tag" id="flowStamp">Chưa có lượt chạy</span></div><p class="sub">Trạng thái RSS lấy từ GitHub. Tác vụ ChatGPT đã được tạo nhưng chưa có telemetry ghi kết quả xác minh trong Supabase.</p><div id="flowTrace"></div></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
+<div class="panel"><div class="tools"><strong>Nội dung ngách theo giờ</strong><a href="./research-feed.html">Xem các nguồn RSS →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Các worker video và voice được tạm hoãn.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không cần duyệt kịch bản. ChatGPT Task viết trên cloud mỗi giờ, kết quả chỉ xuất hiện sau khi lưu Supabase thành công.</p></div><div class="panel"><div class="tools"><strong>Nhật ký Cloud Workflow</strong><span class="tag" id="flowStamp">Chưa có lượt chạy</span></div><p class="sub">Trạng thái RSS lấy từ GitHub. Trạng thái job lấy từ Supabase khi đăng nhập. Lịch chạy không đồng nghĩa với job đang thực thi.</p><div id="flowTrace"></div></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);let user;let aiStatus=null;let liveJobs=[];
-function setNode(id,text,active=false,bad=false){const n=$(id);n.classList.toggle('active',active);n.classList.toggle('error',bad);n.querySelector('.state').textContent=text}
+function setNode(id,text,active=false,bad=false,completed=false,stale=false){const n=$(id);n.classList.toggle('active',active);n.classList.toggle('error',bad);n.classList.toggle('completed',completed);n.classList.toggle('stale',stale);n.querySelector('.state').textContent=text;const link=n.previousElementSibling;if(link?.classList.contains('connector'))link.classList.toggle('active',active);}
+function isRunning(j){return ['running','processing'].includes(j.status)&&Number.isFinite(Date.parse(j.updated_at))&&Date.now()-Date.parse(j.updated_at)<2*3600000;}
+function clearLive(){liveJobs=[];document.querySelectorAll('.node.active,.connector.active,.log.running').forEach(n=>n.classList.remove('active','running'));for(const id of ['research','creative','visual','audio','render','quality','publish'])setNode(id,'Chưa xác minh trạng thái hiện tại',false,false,false,true);$('metrics').replaceChildren();}
 const stageMap={research:'research',script:'creative',storyboard:'creative',orchestrator:'creative',visual:'visual',visuals:'visual',image:'visual',voice:'audio',audio:'audio',sound:'audio',render:'render',ffmpeg:'render',edit:'render',quality:'quality',qc:'quality',qa:'quality',publish:'publish',publisher:'publish',analytics:'publish'};
 function findNode(stage){const s=String(stage||'').toLowerCase();return Object.entries(stageMap).find(([key])=>s.includes(key))?.[1]||null}
 function stat(a,v){const d=document.createElement('div');d.className='stat';const label=document.createElement('span');label.textContent=a;const n=document.createElement('b');n.textContent=v;d.append(label,n);return d}
@@ -55,18 +59,18 @@ async function refresh(){if(!user)return;
  sb.from('production_jobs').select('stage,status,updated_at,error_message').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(50),
  sb.from('agent_runs').select('agent_key,status,updated_at,error_message').eq('owner_id',user.id).order('updated_at',{ascending:false}).limit(30),
  sb.from('video_projects').select('status').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100)]);
- if(jobs.error||runs.error||vids.error){$('sync').textContent='Lỗi đọc trạng thái';return}
+ if(jobs.error||runs.error||vids.error){clearLive();$('sync').textContent='Lỗi đọc trạng thái · không hiển thị LIVE';return}
  const all=[...(jobs.data||[]),...(runs.data||[]).map(x=>({...x,stage:x.agent_key}))].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
  liveJobs=all;
  for(const id of ['creative','visual','audio','render','quality','publish']){
- const rel=all.filter(x=>findNode(x.stage)===id),active=rel.some(x=>['running','processing'].includes(x.status)),bad=!active&&rel[0]?.status==='failed';
+ const rel=all.filter(x=>findNode(x.stage)===id),active=rel.some(isRunning),bad=!active&&rel[0]?.status==='failed';
  const fallback={creative:'ChatGPT Task đã lên lịch mỗi giờ · Supabase write chưa xác minh',visual:'Tạm hoãn',audio:'Tạm hoãn',render:'Tạm hoãn',quality:'Tạm hoãn',publish:'Tạm hoãn'};
- setNode(id,active?'Đang thực thi':bad?'Job gần nhất lỗi':rel.length?'Job gần nhất: '+rel[0].status:fallback[id],active,bad);}
+ const stale=!active&&['running','processing'].includes(rel[0]?.status);setNode(id,active?'Đang thực thi · job đã ghi nhận':bad?'Job gần nhất lỗi':stale?'Job running cũ · cần xác minh':rel.length?'Job gần nhất: '+rel[0].status:fallback[id],active,bad,!active&&['completed','succeeded','success'].includes(rel[0]?.status),stale);}
  const videos=vids.data||[],pending=videos.filter(x=>['review','ready'].includes(x.status)).length;
  setNode('approval',pending?pending+' dự án ở bước review/ready (chưa xác nhận đủ MP4)':'Chưa có video xác minh chờ duyệt');
- $('metrics').replaceChildren(stat('Job đang chạy',all.filter(x=>['running','processing'].includes(x.status)).length),stat('Job lỗi',all.filter(x=>x.status==='failed').length),stat('Dự án review/ready',pending),stat('Lượt job gần nhất',all.length));
+ $('metrics').replaceChildren(stat('Job đang chạy',all.filter(isRunning).length),stat('Job lỗi',all.filter(x=>x.status==='failed').length),stat('Dự án review/ready',pending),stat('Lượt job gần nhất',all.length));
  const log=$('events');log.replaceChildren();if(!all.length){const p=document.createElement('p');p.textContent='Không có job thực tế.';log.append(p)}
- for(const j of all.slice(0,20)){const d=document.createElement('div'),l=document.createElement('span'),time=document.createElement('em');d.className='log';l.textContent=j.stage+' · '+j.status+(j.error_message?' · '+j.error_message.slice(0,110):'');time.textContent=new Date(j.updated_at).toLocaleString('vi-VN');d.append(l,time);log.append(d)}
+ for(const j of all.slice(0,20)){const d=document.createElement('div'),l=document.createElement('span'),time=document.createElement('em');d.className='log'+(isRunning(j)?' running':'');l.className='job-label';l.textContent=j.stage+' · '+j.status+(j.error_message?' · '+j.error_message.slice(0,110):'');time.textContent=new Date(j.updated_at).toLocaleString('vi-VN');d.append(l,time);log.append(d)}
  $('sync').textContent='Đồng bộ '+new Date().toLocaleTimeString('vi-VN');
 }
 
@@ -78,11 +82,11 @@ async function researchSnapshot(){
    research=await r.json();
    const count=(research.items||[]).length;
    const when=new Date(research.collected_at).toLocaleString('vi-VN');
-   setNode('research','Hoàn thành · '+count+' nguồn · '+when);
+   const current=liveJobs.find(j=>findNode(j.stage)==='research'&&isRunning(j));const age=Date.now()-Date.parse(research.collected_at);const stale=!Number.isFinite(age)||age>2*3600000||age<0;setNode('research',current?'Đang thu thập · job đã ghi nhận':(stale?'Snapshot chậm cập nhật · ':'Hoàn thành · ')+count+' nguồn · '+when,!!current,false,!current&&!stale,!current&&stale);
    $('hourly').textContent=(research.niche||'')+' · '+count+' tín hiệu RSS · '+when+' · chỉ có metadata, chưa xem trực tiếp video.';
    $('flowStamp').textContent=when;
  }catch{
-   setNode('research','Chưa có snapshot thực tế');
+   const current=liveJobs.some(j=>findNode(j.stage)==='research'&&isRunning(j));setNode('research',current?'Đang thu thập · job đã ghi nhận':'Chưa có snapshot thực tế',current,false,false,!current);
    $('hourly').textContent='Chưa có bản ghi thu thập thành công. Kiểm tra GitHub Actions.';
  }
  try{const r=await fetch('./data/pipeline_status.json',{cache:'no-store'});if(r.ok)creative=await r.json()}catch{}
@@ -96,7 +100,7 @@ async function researchSnapshot(){
  }
  add('01 · DISCOVER',research?'COMPLETED':'NOT VERIFIED',research?(research.items||[]).length+' tín hiệu RSS từ nguồn công khai':'chưa có lượt chạy thành công','./research-feed.html');
  const creativeState=creative?.status||'not_started';
- add('02 · CHATGPT TASK','SCHEDULED','Tác vụ ChatGPT trên cloud đã được lên lịch mỗi giờ; kết quả lưu Studio đang chờ xác minh','./creative-library.html');
+ const scriptJobs=liveJobs.filter(j=>findNode(j.stage)==='creative');const running=scriptJobs.some(isRunning);add('02 · CHATGPT TASK',running?'RUNNING':scriptJobs[0]?.status?.toUpperCase()||'SCHEDULED',scriptJobs.length?'Job gần nhất · '+new Date(scriptJobs[0].updated_at).toLocaleString('vi-VN'):'Lịch mỗi giờ · chưa có telemetry xác minh','./creative-library.html');
  function actualStage(label,id,defaultMessage){
    const jobs=liveJobs.filter(j=>findNode(j.stage)===id);
    const recent=jobs[0];
@@ -114,5 +118,5 @@ async function researchSnapshot(){
 $('refresh').onclick=async()=>{await refresh();await checkAI();await researchSnapshot()};
 $('login').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert(error.message)};
 const {data}=await sb.auth.getUser();user=data?.user;$('signin').classList.toggle('hide',!!user);$('private').classList.toggle('hide',!user);
-if(user){await refresh();await checkAI()}await researchSnapshot();if(user){setInterval(async()=>{if(document.visibilityState==='visible'){await refresh();await researchSnapshot()}},15000)}
+if(user){await refresh();await checkAI()}await researchSnapshot();let syncing=false;async function syncVisible(){if(syncing||document.visibilityState!=='visible')return;syncing=true;try{if(user)await refresh();await researchSnapshot()}catch{clearLive();$('sync').textContent='Mất kết nối · không hiển thị LIVE'}finally{syncing=false}}setInterval(syncVisible,15000);document.addEventListener('visibilitychange',syncVisible);
 </script></main></body></html>
