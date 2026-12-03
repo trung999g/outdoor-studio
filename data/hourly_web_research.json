@@ -1,0 +1,75 @@
+{
+  "schema_version": "outdoor-hourly-web-research-v1",
+  "collected_at": "2026-12-03T06:57:38.218032Z",
+  "niche": "Outdoor Cooking ASMR",
+  "status": "signals_collected",
+  "items": [
+    {
+      "title": "Grilled Pineapple",
+      "source_url": "https://koa.com/camping-recipes/grilled-pineapple/",
+      "source_name": "KOA",
+      "source_type": "public_web",
+      "published_at": null,
+      "updated_at": null,
+      "observed_at": "2026-12-03T06:57:38.218032Z",
+      "observed_metadata": "Công thức của Cora Autenrieb hướng dẫn nướng dứa với bơ và quế đến khi vàng mềm.",
+      "concept": "Dứa nướng than phủ đường thốt nốt, gừng và vừng đen",
+      "hook": "Cận dao cắt dứa, tiếng vỏ tách khỏi thịt quả."
+    },
+    {
+      "title": "Grilled Halloumi Breakfast Sandwich",
+      "source_url": "https://www.freshoffthegrid.com/grilled-halloumi-breakfast-sandwich/",
+      "source_name": "Fresh Off The Grid",
+      "source_type": "public_web",
+      "published_at": null,
+      "updated_at": "2020-11-22",
+      "observed_at": "2026-12-03T06:57:38.218032Z",
+      "observed_metadata": "Trang mô tả phô mai halloumi áp chảo vàng, kết hợp bánh mì và trứng trong bữa sáng cắm trại.",
+      "concept": "Bánh mì kẹp halloumi áp chảo với cà chua nướng và sốt rau thơm",
+      "hook": "Tiếng phô mai xèo trên chảo gang."
+    },
+    {
+      "title": "Foil Packet Grilled Nachos",
+      "source_url": "https://www.freshoffthegrid.com/foil-packet-grilled-nachos/",
+      "source_name": "Fresh Off The Grid",
+      "source_type": "public_web",
+      "published_at": null,
+      "updated_at": "2022-06-06",
+      "observed_at": "2026-12-03T06:57:38.218032Z",
+      "observed_metadata": "Trang mô tả bánh tortilla giòn và phô mai nóng chảy khi nướng gián tiếp trong gói giấy bạc.",
+      "concept": "Nachos phô mai, đậu đen và cà chua nướng, hoàn thiện với bơ nghiền",
+      "hook": "Tiếng bánh giòn gãy và phô mai kéo sợi."
+    },
+    {
+      "title": "Banana Coconut French Toast",
+      "source_url": "https://www.freshoffthegrid.com/vegan-coconut-french-toast/",
+      "source_name": "Fresh Off The Grid",
+      "source_type": "public_web",
+      "published_at": null,
+      "updated_at": "2020-05-19",
+      "observed_at": "2026-12-03T06:57:38.218032Z",
+      "observed_metadata": "Bài hướng dẫn dùng chuối nghiền và nước cốt dừa thay hỗn hợp trứng sữa, áp chảo bánh mì.",
+      "concept": "Bánh mì ngâm chuối và cốt dừa áp chảo, thêm cacao và hạt điều rang",
+      "hook": "Tiếng nĩa nghiền chuối rồi lát bánh chạm chảo."
+    },
+    {
+      "title": "Campfire Shakshuka",
+      "source_url": "https://www.eater.com/c/22518492/the-great-eater-campout/shakshuka-recipe-how-to-make-recipe",
+      "source_name": "Eater",
+      "source_type": "public_web",
+      "published_at": null,
+      "updated_at": null,
+      "observed_at": "2026-12-03T06:57:38.218032Z",
+      "observed_metadata": "Bài của Nettie Colón hướng dẫn nấu trứng trong sốt rau cà chua trên chảo gang ngoài trời.",
+      "concept": "Trứng om cà chua, ớt ngọt và cải bó xôi, ăn cùng bánh mì giòn",
+      "hook": "Tiếng đập trứng trên nền sốt đang sôi."
+    }
+  ],
+  "errors": [
+    {
+      "source": "Fresh Off The Grid RSS",
+      "error": "Feed inaccessible via web retrieval; zero newly verified RSS items."
+    }
+  ],
+  "source_limitations": "Five publisher pages retrieved and read in this run; web retrieval may use cached copies. Publication dates not established; updated_at is separately recorded when displayed. These are research signals, not proof of recent publication or current popularity. Concepts and hooks are original proposals; no video frames or audio inspected. Existing RSS snapshot untouched."
+}
