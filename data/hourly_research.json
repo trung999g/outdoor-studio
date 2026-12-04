@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-03T15:53:26.571430+00:00",
+  "collected_at": "2026-12-04T08:56:35.673135+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "items": [
@@ -32,37 +32,10 @@
       "fact_checked": false
     },
     {
-      "title": "36 Easy Make-Ahead Camping Meals Worth Packing - Brit + Co",
-      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ITzF2dzVfbjk3TGhRZ3VPM1JBWEEwNmNZX1V3c1RUWFlGOE5BTGUxdHdUVmt4cG5YZ1pFREdqaGNZMlRwblFVUjJzZGRjejJuZGo3UFo0SzU?oc=5",
-      "published_at": "Sat, 15 Aug 2026 07:00:00 GMT",
-      "source_name": "Brit + Co",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "5 camping recipes you'll want to make all summer long - qz.com",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEJFenFFZnlqUDNScklkRHkwWVkxM0RodWFVMzl1QXhyU05EbjRKNjZfZTQxSk9iaTJYaGVhVGZ4LUJMZ2J1S0RTdUgta1hOTGp5bEtfRUlsU3hINXFtb2oxb3BXcnJZeXpDc1pQdUJHSW9talBVY21pQnJIVUJNYnlwV2J4a1k?oc=5",
-      "published_at": "Tue, 07 Jul 2026 07:00:00 GMT",
-      "source_name": "qz.com",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
       "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
       "published_at": "Thu, 14 May 2026 07:00:00 GMT",
       "source_name": "Outside Magazine",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "How to Make Tasty Foil Packet Camping Meals – Recipes & Tips - CleverHiker",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QTW9nSVBVdzFBbDE1bHVyVTZ2WWNmdUZ6d00wdWNQOUV5cE4tNHloVjFDbjkzbzlWU1daUlVfc2pZeG5YQ0l0YUFLY3c3WXRiMTFzYUdVSzQ3cDVicUJvOWlIWjFySlNsZU82bWNvQ0lfSDd1YWc?oc=5",
-      "published_at": "Mon, 02 Feb 2026 08:00:00 GMT",
-      "source_name": "CleverHiker",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -77,28 +50,28 @@
       "fact_checked": false
     },
     {
-      "title": "Cracker Barrel Is Bringing Back Fan Favorite Meals This Summer—Plus an All New Menu Item - Sporked",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBlRTZSekw0SlhsWnBRemxFbXJmeUV4VndVY2JCcFJsY2U3Qkh1M01mcHdtMFZXUW9GaFNtdVNlVGM2SmgzWlozOW85MFU4TmFPQzQ5aGxPV0hMa25iNWgtdHNGMmp3Q3VDSEo3R1FQOWQ?oc=5",
-      "published_at": "Wed, 06 May 2026 07:00:00 GMT",
-      "source_name": "Sporked",
+      "title": "How to Make Tasty Foil Packet Camping Meals – Recipes & Tips - CleverHiker",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QTW9nSVBVdzFBbDE1bHVyVTZ2WWNmdUZ6d00wdWNQOUV5cE4tNHloVjFDbjkzbzlWU1daUlVfc2pZeG5YQ0l0YUFLY3c3WXRiMTFzYUdVSzQ3cDVicUJvOWlIWjFySlNsZU82bWNvQ0lfSDd1YWc?oc=5",
+      "published_at": "Mon, 02 Feb 2026 08:00:00 GMT",
+      "source_name": "CleverHiker",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Here’s Why the Dutch Oven Is Still the Single Greatest Tool in Outdoor Cooking - Outdoor Life",
-      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MOUdIY1pGckdPTHBXMldTdXotT1BQUVA5c3BOQ1lBdVktX0lESHBDdXB2cTdBN3VGLVU5ZkM4aWtiRVFFdzdMMWx4WmlLaGNjcTVuSnFwY1FBbmtRV3NockJ3ekNJYkNVSGxGNWd0WlV1Zw?oc=5",
-      "published_at": "Mon, 05 Oct 2026 07:00:00 GMT",
-      "source_name": "Outdoor Life",
+      "title": "Campfire Chili in a Dutch Oven Recipe - Serious Eats",
+      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBHeWxNNmZKU19MQ09wQUQyR0pFNldZRFloOG9HeEJiUHN0TDNyWkxsYmtDWWp3ZC0wRDBINTJZcmU4a3dmbk1md3V0NGJNcUtiNDNZSm51bXpRUVNlWDdXM3VDNnVGaXcxWnM2c3FVdWhSREU?oc=5",
+      "published_at": "Wed, 05 May 2021 21:41:39 GMT",
+      "source_name": "Serious Eats",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
-      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
-      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
-      "source_name": "MeatEater",
+      "title": "Eating Well in the Great Outdoors (Published 2022) - The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
+      "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
+      "source_name": "The New York Times",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -113,6 +86,42 @@
       "fact_checked": false
     },
     {
+      "title": "Camp cooking: how to cook over a campfire - Advnture",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
+      "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
+      "source_name": "Advnture",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "The Great Eater Campout - Eater",
+      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9IdDR4YmdPbGtRcWY2QURCM1lhQkFhcFBSQlVfRmRyWDFkTmFQUXBLZ0IwV05ZeDNFMkpfQUJTSE1IdU55NTRlMC03U3ZaUnhBbU5QQ1dGMUF5cFRzOUFBNU9oVjk?oc=5",
+      "published_at": "Thu, 13 Jan 2022 01:03:32 GMT",
+      "source_name": "Eater",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "The art of campfire cooking - BBC",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNd1VsZGNCQnVSRGU2STh4SWc0LXFOTXF4bkVUSUNtOW02enZpazh1M281VW9ZTzlreTMzcWdLRVpLb0wyYU9vbWFGSzE4SXNab0k0UjFheTIxdmxURXBpY0s5TGxSd0hlQU54NTRxYW1jdTY0dzJ0SVNSV21qaC04UGJlbUVhS3hTOWc?oc=5",
+      "published_at": "Fri, 06 Jul 2012 07:00:00 GMT",
+      "source_name": "BBC",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "Sumac’s last weekend: Sperryville’s renowned food trailer cl... - Rappahannock News",
+      "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcHEzMUpKZDNyN3dyZEtkZVY2bkIwNmZWY0dpVWZwTjVSRHpqYnh6RW82UzNjNmF1d1ZCTTZrcndEVkVPWmNzX3ZnNWxJdWR3SkhjWVJ1RnFLV2RXSVhaZjBCTkp6aTZVU2VrQmdWeFE4S0RYRVhhTEtQamY1dXJjbFduVV9jS0xXbG40ek92aVBJRkQ1bTNQVGg2Z1BpeFBnLW51VTdJM19ZU0dvTDVwUnhqUjRqNGlGMlhBRm5aQQ?oc=5",
+      "published_at": "Thu, 03 Dec 2026 22:29:50 GMT",
+      "source_name": "Rappahannock News",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "I Tested 6 Fire Pits—These Are the Best for Backyard Cooking and Hangouts - Serious Eats",
       "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE85OGlha3Q5NWtNX1NxQjZRcldGN0hyMERzODlhWWV6dlB4Z1FpazdjQkJ2VGpsMURiQy1VVjE1T19TV0hNeTJqc3hXV0MwMjZ4X1B5LWFYMERmR2R2enhwdA?oc=5",
       "published_at": "Mon, 31 Aug 2026 07:00:00 GMT",
@@ -122,10 +131,28 @@
       "fact_checked": false
     },
     {
-      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
-      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
+      "title": "The Best Portable Grills of 2026 - GearLab",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPXzU5NnRORXFlMlVhZXJmaEJlMTJ4V0RJazl1SnF6TURaaDc0cHU1dUVrcFNmWFB1MkVxanhNeWdBUjVYbmpmRXVSNEJVWDlXRm16emIxS2w3akhlVjRJWlZ3UldVdnZFU1JjbG5VWEZwVEs0bktHQ3lyMkEtZGNORVVR?oc=5",
+      "published_at": "Thu, 01 Oct 2026 07:00:00 GMT",
+      "source_name": "GearLab",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
+      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
+      "source_name": "The Independent",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "Best Outdoor Pizza Ovens: Gas, Electric and Hybrid Options Tested for Ultimate Performance - Taste of Home",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkRjlmTFN0b2pncHQ0dDJaYjFxRFlpZG5VT3hGdW5pOWh4akNLUE11clRmeG5tTkVCSm41cGFIUS1INEs3cGdHMXVzOXd2UjIwUnBnVVVDT3NjMDFoM2NpNTAwMS1YejRzZVhCWWpGRzV2Zw?oc=5",
+      "published_at": "Thu, 23 Jul 2026 07:00:00 GMT",
+      "source_name": "Taste of Home",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -140,33 +167,6 @@
       "fact_checked": false
     },
     {
-      "title": "This Is the Outdoor Entertaining Staple Your Yard Is Missing - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1xNUFWSjAxOEdpdkdhdTNzU2VUTEZndEdPbmVvREFvbU0wX0RsU3RnMF9nRGVoaFpYVi1yakJySEd5YmtxdERBQUlMaTdGTGZCVUd1QTBBa2RxQW0ySkZ3ZXhmMllNOGVPZkdmZg?oc=5",
-      "published_at": "Wed, 01 Jul 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Forest to Table: How the Oldest Cooking Method Became the (Literal) Hottest Trend in Restaurants - Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
-      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBwZnF3eUc5MlZHZU1jai1ZRGJ0LVpPaUg4RjZUVnNOdVByMTBKaXJfWXlUQmlFSUhmNDBvQ1NMR09uaTdIUHk1ajFpbXJtZm1TLXN5NUFzcjNFQUZqT2ZOdk1FUE9pbzFWY3Rr?oc=5",
-      "published_at": "Thu, 08 Jun 2017 07:00:00 GMT",
-      "source_name": "Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Where There’s Smoke, There’s an Open-Fire Wedding Meal - The New York Times",
-      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE15SDRYYVJDOUl1TU9KakdmUjJWUFpDc0lBNHJnQ2pVRmw3cW1pTDlVNXJ4YWloaW1qQ01ZcGhUdHZwMWhGUzd3M1ZGVGJMQlRKTkM4bzVTMlNhQjlwNEpNTjQ4QXhiSHEteW01MGY5cHg2TU1Ld1U4?oc=5",
-      "published_at": "Mon, 19 Jan 2026 08:00:00 GMT",
-      "source_name": "The New York Times",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "The Underrated Foods That Benefit Most From Wood-Fired Grilling - Tasting Table",
       "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeTJpRzNEYi13eUNRV1V5MGo0aGRva09IMVhTN3Zjdy1DSGZhdktlclJ3RkduUTNPbzNuR3F0YWkwN25SUDZvMDJxSFBHOXhOX2JNSWlEOFVFS1VTYnhKVGVvdWFTUXhCZG9abEtMUXZESzV0TWpMY0tmaWtfTy1tRw?oc=5",
       "published_at": "Wed, 13 May 2026 07:00:00 GMT",
@@ -176,10 +176,10 @@
       "fact_checked": false
     },
     {
-      "title": "Francis Mallmann Is the King of Outdoor Cooking. But He Still Has Work to Do. - Outside Magazine",
-      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBEYkJWVWNDMURBWnpYSDhjZ0FGdll1OVk4dW9lMkxscnJjN1BCclM0amlZNWVsUHVReUdjME9jaWVSV2k4SllvSUM5YnFHS1NKYnMxNms5bzB0UXAzNkNfWjI0R3drTTNReFZORGJoYXhaa05qejN5Z0NGTjAzQQ?oc=5",
-      "published_at": "Mon, 25 Jul 2022 07:00:00 GMT",
-      "source_name": "Outside Magazine",
+      "title": "Long Weekend opening this week with live fire cooking and huge outdoor play area - Houston Chronicle",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUzhXYTNNUHhDVVN1U1ZIRHAzNzZGZVRjcmJaUHdvVGc3REU2NXNPVlRsZzdNVVpUaDBIb1p4WDNXaGhyZS16RDg1TVhaeEdHcHk5SnFLZkRoY2JIY3dOTDZRTmFrcXB1ZGJPdUZObDVsSzcyM3NQYnd2V3hxZFF3ZUZ4XzBHLUh5X1ZxUXAyZXBqUnZmamtmdndYRGFlejk3TUI0Wg?oc=5",
+      "published_at": "Mon, 02 Mar 2026 08:00:00 GMT",
+      "source_name": "Houston Chronicle",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
