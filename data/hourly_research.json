@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-04T08:56:35.673135+00:00",
+  "collected_at": "2026-12-04T17:57:46.293057+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "items": [
@@ -32,19 +32,28 @@
       "fact_checked": false
     },
     {
-      "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
-      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
-      "published_at": "Thu, 14 May 2026 07:00:00 GMT",
-      "source_name": "Outside Magazine",
+      "title": "36 Easy Make-Ahead Camping Meals Worth Packing - Brit + Co",
+      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ITzF2dzVfbjk3TGhRZ3VPM1JBWEEwNmNZX1V3c1RUWFlGOE5BTGUxdHdUVmt4cG5YZ1pFREdqaGNZMlRwblFVUjJzZGRjejJuZGo3UFo0SzU?oc=5",
+      "published_at": "Sat, 15 Aug 2026 07:00:00 GMT",
+      "source_name": "Brit + Co",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Feast on 3 camping-friendly recipes in the great outdoors this summer - WBUR",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1nbENjSTE2YVJYMFZyamZuVktLdm9weVhzVTBfV3NyRE5TTHliV2xVZlpmdU1PWTJiV0k3Z0dEWHpmTC1zY0NEckNnRTg4YUwxeG9uSjRDYVR5TXVtYzRvMkNXYVQ2Zmljc0RRMDhuQmxsVGZyWnc?oc=5",
-      "published_at": "Tue, 08 Aug 2023 07:00:00 GMT",
-      "source_name": "WBUR",
+      "title": "5 camping recipes you'll want to make all summer long - qz.com",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEJFenFFZnlqUDNScklkRHkwWVkxM0RodWFVMzl1QXhyU05EbjRKNjZfZTQxSk9iaTJYaGVhVGZ4LUJMZ2J1S0RTdUgta1hOTGp5bEtfRUlsU3hINXFtb2oxb3BXcnJZeXpDc1pQdUJHSW9talBVY21pQnJIVUJNYnlwV2J4a1k?oc=5",
+      "published_at": "Tue, 07 Jul 2026 07:00:00 GMT",
+      "source_name": "qz.com",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
+      "published_at": "Thu, 14 May 2026 07:00:00 GMT",
+      "source_name": "Outside Magazine",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -59,19 +68,19 @@
       "fact_checked": false
     },
     {
-      "title": "Campfire Chili in a Dutch Oven Recipe - Serious Eats",
-      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBHeWxNNmZKU19MQ09wQUQyR0pFNldZRFloOG9HeEJiUHN0TDNyWkxsYmtDWWp3ZC0wRDBINTJZcmU4a3dmbk1md3V0NGJNcUtiNDNZSm51bXpRUVNlWDdXM3VDNnVGaXcxWnM2c3FVdWhSREU?oc=5",
-      "published_at": "Wed, 05 May 2021 21:41:39 GMT",
-      "source_name": "Serious Eats",
+      "title": "Feast on 3 camping-friendly recipes in the great outdoors this summer - WBUR",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1nbENjSTE2YVJYMFZyamZuVktLdm9weVhzVTBfV3NyRE5TTHliV2xVZlpmdU1PWTJiV0k3Z0dEWHpmTC1zY0NEckNnRTg4YUwxeG9uSjRDYVR5TXVtYzRvMkNXYVQ2Zmljc0RRMDhuQmxsVGZyWnc?oc=5",
+      "published_at": "Tue, 08 Aug 2023 07:00:00 GMT",
+      "source_name": "WBUR",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Eating Well in the Great Outdoors (Published 2022) - The New York Times",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
-      "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
-      "source_name": "The New York Times",
+      "title": "Here’s Why the Dutch Oven Is Still the Single Greatest Tool in Outdoor Cooking - Outdoor Life",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MOUdIY1pGckdPTHBXMldTdXotT1BQUVA5c3BOQ1lBdVktX0lESHBDdXB2cTdBN3VGLVU5ZkM4aWtiRVFFdzdMMWx4WmlLaGNjcTVuSnFwY1FBbmtRV3NockJ3ekNJYkNVSGxGNWd0WlV1Zw?oc=5",
+      "published_at": "Mon, 05 Oct 2026 07:00:00 GMT",
+      "source_name": "Outdoor Life",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -86,34 +95,25 @@
       "fact_checked": false
     },
     {
-      "title": "Camp cooking: how to cook over a campfire - Advnture",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
-      "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
-      "source_name": "Advnture",
+      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
+      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
+      "source_name": "MeatEater",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "The Great Eater Campout - Eater",
-      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9IdDR4YmdPbGtRcWY2QURCM1lhQkFhcFBSQlVfRmRyWDFkTmFQUXBLZ0IwV05ZeDNFMkpfQUJTSE1IdU55NTRlMC03U3ZaUnhBbU5QQ1dGMUF5cFRzOUFBNU9oVjk?oc=5",
-      "published_at": "Thu, 13 Jan 2022 01:03:32 GMT",
-      "source_name": "Eater",
+      "title": "Eating Well in the Great Outdoors (Published 2022) - The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
+      "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
+      "source_name": "The New York Times",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "The art of campfire cooking - BBC",
-      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNd1VsZGNCQnVSRGU2STh4SWc0LXFOTXF4bkVUSUNtOW02enZpazh1M281VW9ZTzlreTMzcWdLRVpLb0wyYU9vbWFGSzE4SXNab0k0UjFheTIxdmxURXBpY0s5TGxSd0hlQU54NTRxYW1jdTY0dzJ0SVNSV21qaC04UGJlbUVhS3hTOWc?oc=5",
-      "published_at": "Fri, 06 Jul 2012 07:00:00 GMT",
-      "source_name": "BBC",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Sumac’s last weekend: Sperryville’s renowned food trailer cl... - Rappahannock News",
+      "title": "Sumac’s last weekend: Sperryville’s renowned food trailer closes after 6 years - Rappahannock News",
       "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcHEzMUpKZDNyN3dyZEtkZVY2bkIwNmZWY0dpVWZwTjVSRHpqYnh6RW82UzNjNmF1d1ZCTTZrcndEVkVPWmNzX3ZnNWxJdWR3SkhjWVJ1RnFLV2RXSVhaZjBCTkp6aTZVU2VrQmdWeFE4S0RYRVhhTEtQamY1dXJjbFduVV9jS0xXbG40ek92aVBJRkQ1bTNQVGg2Z1BpeFBnLW51VTdJM19ZU0dvTDVwUnhqUjRqNGlGMlhBRm5aQQ?oc=5",
       "published_at": "Thu, 03 Dec 2026 22:29:50 GMT",
       "source_name": "Rappahannock News",
