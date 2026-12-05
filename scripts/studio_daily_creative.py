@@ -140,7 +140,7 @@ def generate(source):
              "Both visual prompts are in English and name the actual ingredient or utensil. Other action, voice and sound fields use Vietnamese. "
              "Keep fields short and concrete. Voiceover fits eight seconds. No cooking safety temperatures or exact cook times unless sourced.")
     payload = {"model":"studio-local", "temperature":0.35, "max_tokens":4200,
-               "messages":[{"role":"system","content":instr + "\n\n" + guide},
+               "messages":[{"role":"system","content":instr},
                            {"role":"user","content":"SOURCE RECIPE: "+json.dumps(source,ensure_ascii=False)+"\nReturn the eight-shot JSON storyboard for that recipe."}],
                "response_format":{"type":"json_schema","json_schema":{"name":"studio_draft","schema":schema()}}}
     reply = json.loads(request("http://127.0.0.1:8081/v1/chat/completions", payload=payload, timeout=690))
