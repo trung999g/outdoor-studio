@@ -71,9 +71,10 @@ def main():
         "collected_at": now,
         "niche": niche,
         "status": "signals_collected",
+        "production_fit_status": "needs_editorial_review",
         "items": items,
         "errors": errors,
-        "source_limitations": "RSS titles and source links only. Not a source-video breakdown; articles and claims unverified.",
+        "source_limitations": "RSS titles and source links only. Not a source-video breakdown; articles and claims unverified. Evaluate the opening frame, observable motion, visible result and edit cue before scripting.",
         "workflow": {
             "research": "rss_metadata_collected",
             "script": "blocked_no_connected_ai_model",
