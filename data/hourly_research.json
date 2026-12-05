@@ -1,8 +1,9 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-05T09:03:46.969337+00:00",
+  "collected_at": "2026-12-05T17:58:29.135720+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
+  "production_fit_status": "needs_editorial_review",
   "items": [
     {
       "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
@@ -167,15 +168,6 @@
       "fact_checked": false
     },
     {
-      "title": "The Underrated Foods That Benefit Most From Wood-Fired Grilling - Tasting Table",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeTJpRzNEYi13eUNRV1V5MGo0aGRva09IMVhTN3Zjdy1DSGZhdktlclJ3RkduUTNPbzNuR3F0YWkwN25SUDZvMDJxSFBHOXhOX2JNSWlEOFVFS1VTYnhKVGVvdWFTUXhCZG9abEtMUXZESzV0TWpMY0tmaWtfTy1tRw?oc=5",
-      "published_at": "Wed, 13 May 2026 07:00:00 GMT",
-      "source_name": "Tasting Table",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "Long Weekend opening this week with live fire cooking and huge outdoor play area - Houston Chronicle",
       "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUzhXYTNNUHhDVVN1U1ZIRHAzNzZGZVRjcmJaUHdvVGc3REU2NXNPVlRsZzdNVVpUaDBIb1p4WDNXaGhyZS16RDg1TVhaeEdHcHk5SnFLZkRoY2JIY3dOTDZRTmFrcXB1ZGJPdUZObDVsSzcyM3NQYnd2V3hxZFF3ZUZ4XzBHLUh5X1ZxUXAyZXBqUnZmamtmdndYRGFlejk3TUI0Wg?oc=5",
       "published_at": "Mon, 02 Mar 2026 08:00:00 GMT",
@@ -183,10 +175,19 @@
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
+    },
+    {
+      "title": "The Underrated Foods That Benefit Most From Wood-Fired Grilling - Tasting Table",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeTJpRzNEYi13eUNRV1V5MGo0aGRva09IMVhTN3Zjdy1DSGZhdktlclJ3RkduUTNPbzNuR3F0YWkwN25SUDZvMDJxSFBHOXhOX2JNSWlEOFVFS1VTYnhKVGVvdWFTUXhCZG9abEtMUXZESzV0TWpMY0tmaWtfTy1tRw?oc=5",
+      "published_at": "Wed, 13 May 2026 07:00:00 GMT",
+      "source_name": "Tasting Table",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
     }
   ],
   "errors": [],
-  "source_limitations": "RSS titles and source links only. Not a source-video breakdown; articles and claims unverified.",
+  "source_limitations": "RSS titles and source links only. Not a source-video breakdown; articles and claims unverified. Evaluate the opening frame, observable motion, visible result and edit cue before scripting.",
   "workflow": {
     "research": "rss_metadata_collected",
     "script": "blocked_no_connected_ai_model",
