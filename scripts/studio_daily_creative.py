@@ -147,7 +147,7 @@ def main():
         print("Publisher sources need further editorial review. No draft written.")
         return
     result = sync(draft)
-    print("Creative Library:", result["outcome"], result.get("id", ""))
+    print("Creative Library:", result["outcome"])
 
 if __name__ == "__main__":
     try:

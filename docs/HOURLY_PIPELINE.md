@@ -2,7 +2,7 @@
 
 ## What runs now / what does not
 - GitHub Actions `.github/workflows/hourly-niche-monitor.yml`: **scheduled every hour at minute 17 UTC**, reads Google News RSS metadata for Outdoor Cooking. Snapshot visible at `/research-feed.html`. GitHub Actions schedules are best-effort, not guaranteed exact minute.
-- `scripts/hourly_creative.py`: connected after successful RSS scan. **Disabled by default** (`ENABLE_PAID_AI=false`) and rate-capped to one successful draft per 24 hours. When explicitly enabled with the GitHub secrets and a valid OpenAI model, creates a new script/shot storyboard in private `creative_briefs` stored in Supabase. Does NOT use the user's interactive ChatGPT session and incurs separate API costs.
+- `Outdoor Studio Creative Refresh` runs on the repository's standard GitHub runner at 08:23 and 14:23 Vietnam time. It reads publisher RSS on its own schedule, filters out used sources and tries up to one private draft per Vietnam calendar day. The second check can recover a failed morning run. A run with no suitable new source leaves existing drafts intact. The Qwen CPU model runs on the runner, with no paid inference API.
 - `scripts/local_video_worker.py`: code is present and uses Voicebox (voice), ComfyUI (visual), FFmpeg (MP4). Requires a running Windows GPU PC and a tested exported ComfyUI *video* API workflow. It is not an available cloud GPU service, nor confirmed installed on the user's PC.
 - Final MP4 upload is **ready**, not approved or published. User manually approves the finished file in the Studio Dashboard. Publisher still needs independent operational verification.
 
@@ -12,7 +12,11 @@
 - Hourly flow status: https://outdoor-studio.onrender.com/agents.html
 - Final video approval: https://outdoor-studio.onrender.com/
 
-## Scheduling / cloud creative opt-in
+## Scheduled writer and manual checks
+
+See [Creative Refresh runs](https://github.com/trung999g/outdoor-studio/actions/workflows/studio-creative-refresh.yml) for completion, lack of suitable sources, or errors. The free job uses a short-lived GitHub OIDC token accepted only for this repository, workflow and main branch. The Supabase Edge Function `studio-draft-sync` scopes all reads and inserts to the existing owner's private draft library. The deployment-specific `owner.generated.ts` is supplied only when deploying the function. Publisher RSS is research metadata, and generated drafts still need editorial review.
+
+## Optional legacy cloud creative API
 GitHub repository -> Settings -> Secrets and variables -> Actions:
 
 **Secrets (values are sensitive):**
@@ -41,6 +45,6 @@ Read [AGENTS.md](../AGENTS.md) for the shared writing, shot, transition and audi
 
 ## Known limitations
 - The AI script currently is not a video-by-video analysis of TikTok. There is no licensed source video ingestion or visual/audio reference analyzer yet.
-- Hourly cloud AI generation is disabled by default for $0 cost, and 24-hour generation cap applies even when explicitly enabled. Every-hour research remains scheduled.
+- The legacy hosted-API script remains optional and outside the scheduled writer. RSS and draft schedules run independently. GitHub schedules are best effort.
 - Local worker is a first integration adapter, not a deployed GPU worker; exact ComfyUI node IDs and API outputs need configuration and an end-to-end test on the user's NVIDIA PC.
 - No proof of a completed AI-generated MP4 or active production task until a real result exists.

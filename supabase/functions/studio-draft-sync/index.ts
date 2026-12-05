@@ -39,7 +39,7 @@ async function authorize(req: Request) {
     const { payload } = await jwtVerify(header.slice(7), keys, {
       issuer, audience, algorithms: ["RS256"], requiredClaims: ["exp", "iat", "sub"], maxTokenAge: "10 minutes",
     });
-    return payload.sub === `repo:${repo}:ref:refs/heads/main` &&
+    return payload.sub === 'repo:trung999g@173448622/outdoor-studio@1479312846:ref:refs/heads/main' &&
       payload.repository_id === "1479312846" && payload.repository_owner_id === "173448622" &&
       payload.workflow_ref === workflow && payload.ref === "refs/heads/main" &&
       ["schedule", "workflow_dispatch", "push"].includes(String(payload.event_name));
