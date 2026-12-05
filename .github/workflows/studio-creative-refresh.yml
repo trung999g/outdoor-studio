@@ -32,7 +32,7 @@ jobs:
           mkdir -p "$dir"
           cd "$dir"
           curl -fsSL --retry 2 --max-time 180 -o llama.tar.gz 'https://github.com/ggml-org/llama.cpp/releases/download/b12755/llama-b12755-bin-ubuntu-x64.tar.gz'
-          echo '39b8cb04a6e928730731f7ce6952a290e1cb5bb2026752f5c30dd3ff6ed859  llama.tar.gz' | sha256sum -c -
+          echo '39b8cb04a6e928730731f7ce6952a290e1cb5bcbb2026752f5c30dd3ff6ed859  llama.tar.gz' | sha256sum -c -
           tar -xzf llama.tar.gz
           curl -fsSL --retry 2 --max-time 600 -o model.gguf 'https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf'
           echo '626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d  model.gguf' | sha256sum -c -
