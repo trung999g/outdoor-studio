@@ -4,7 +4,7 @@ running on the same Windows machine. Refuses to fabricate missing footage/audio.
 Only processes a stored creative brief once; stores MP4 for final human approval.
 Python standard library + FFmpeg. No model bills in this script.
 """
-import copy, datetime, json, os, pathlib, shutil, subprocess, sys, time
+import copy, datetime, hashlib, io, json, math, os, pathlib, shutil, subprocess, sys, time, wave
 import urllib.error, urllib.parse, urllib.request, uuid
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -43,15 +43,58 @@ def command(args):
 def add_shot_log(base,status_line):
     with (base/"processing.log").open("a",encoding="utf-8") as f:f.write(status_line+"\n")
 
-def voicebox(text,path):
-    if not text.strip():return False
-    if not VOICE_NAME:raise RuntimeError("Set VOICEBOX_VOICE to a profile name in Voicebox")
+def vietnamese_voice():
+    if not VOICE_NAME:
+        raise RuntimeError("Set VOICEBOX_VOICE to the verified Vietnamese male profile ID")
+    try:
+        catalog=http(VOICE+"/v1/audio/voices",timeout=10)
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("Voicebox voice catalog is unavailable") from exc
+    choices=[v for v in catalog.get("data",[]) if VOICE_NAME in (v.get("id"),v.get("name"))]
+    if len(choices)!=1 or choices[0].get("language","").lower().replace("_","-") not in ("vi","vi-vn"):
+        raise RuntimeError("Voicebox profile is missing or does not advertise Vietnamese synthesis")
+    profile=choices[0]
+    if profile.get("gender") and profile["gender"].lower() not in ("male","m"):
+        raise RuntimeError("Voicebox profile does not match the requested male voice")
+    return profile["id"]
+
+def voicebox(text,path,voice_id):
     response=http(VOICE+"/v1/audio/speech","POST",{
-        "model":"tts-1","voice":VOICE_NAME,"input":text[:3600],"response_format":"wav"
+        "model":"tts-1","voice":voice_id,"input":text,"response_format":"wav"
     },{"Content-Type":"application/json"},timeout=600,binary=True)
-    if len(response)<1000:raise RuntimeError("Voicebox response not audio")
+    try:
+        with wave.open(io.BytesIO(response),"rb") as wav:
+            if wav.getnframes()<wav.getframerate()/10:
+                raise RuntimeError("Voicebox response is too short")
+    except (wave.Error, EOFError) as exc:
+        raise RuntimeError("Voicebox did not return a PCM WAV") from exc
     path.write_bytes(response)
-    return True
+
+def shot_audio(shots,folder,voice_id):
+    segments=[]
+    for index,shot in enumerate(shots,1):
+        seconds=float(shot["seconds"])
+        text=shot["voiceover"].strip()
+        digest=hashlib.sha256((voice_id+"\0"+text).encode()).hexdigest()[:12]
+        raw=folder/f"voice_{index:02d}_{digest}.wav"
+        normalized=folder/f"audio_{index:02d}.wav"
+        args=["ffmpeg","-y"]
+        if text:
+            if not raw.exists():
+                voicebox(text,raw,voice_id)
+            factor=max(1,probe(raw)/max(.1,seconds-.12))
+            if factor>1.25:
+                raise RuntimeError(f"Voiceover exceeds shot {index:02d}; shorten the line")
+            args+=["-i",str(raw),"-af",f"atempo={factor},apad"]
+        else:
+            args+=["-f","lavfi","-i","anullsrc=r=48000:cl=stereo"]
+        command(args+["-t",str(seconds),"-ac","2","-ar","48000","-c:a","pcm_s16le",str(normalized)])
+        segments.append(normalized.name)
+    listing=folder/"voice_concat.txt"
+    listing.write_text("".join(f"file '{name}'\n" for name in segments),encoding="utf-8")
+    track=folder/"voice_timeline.wav"
+    command(["ffmpeg","-y","-f","concat","-safe","1","-i",str(listing),"-c","copy",str(track)])
+    return track
 
 def comfy_shot(prompt,index,folder):
     if not WORKFLOW.is_file():raise RuntimeError("Export ComfyUI VIDEO workflow in API JSON format into "+str(WORKFLOW))
@@ -90,19 +133,29 @@ def probe(path):
     if p.returncode!=0:raise RuntimeError("ffprobe failed for "+str(path))
     return float(p.stdout.strip())
 
-def video(shots,audio,out):
-    inputs=[]
+def video(shots,audio,out,durations=None,ambience=None):
     for i,s in enumerate(shots):
         normalized=out.parent/("normalized_%02d.mp4"%i)
-        command(["ffmpeg","-y","-i",str(s),"-vf","scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24","-an","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p","-movflags","+faststart",str(normalized)])
+        vf="scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24"
+        timing=[]
+        if durations is not None:
+            seconds=durations[i]
+            if probe(s)+.20<seconds:
+                raise RuntimeError(f"Shot {i+1:02d} is shorter than its storyboard slot")
+            vf+=",tpad=stop_mode=clone:stop_duration=0.2"
+            timing=["-t",str(seconds)]
+        command(["ffmpeg","-y","-i",str(s),"-vf",vf,*timing,"-an","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p","-movflags","+faststart",str(normalized)])
         if probe(normalized)<1:raise RuntimeError("Generated shot too short")
-        inputs.extend(["-i",str(normalized)])
     playlist=out.parent/"concat.txt"
     playlist.write_text("".join("file '"+(out.parent/("normalized_%02d.mp4"%i)).as_posix().replace("'","'\\''")+"'\n" for i in range(len(shots))),encoding="utf-8")
     raw=out.parent/"silent.mp4"
     command(["ffmpeg","-y","-f","concat","-safe","0","-i",str(playlist),"-c","copy",str(raw)])
     args=["ffmpeg","-y","-i",str(raw)]
-    if audio:
+    if audio and ambience:
+        args+=["-i",str(audio),"-stream_loop","-1","-i",str(ambience),
+               "-filter_complex","[1:a]apad[voice];[2:a]volume=0.16[bed];[voice][bed]amix=inputs=2:normalize=0,alimiter=limit=0.85[a]",
+               "-map","0:v:0","-map","[a]","-c:a","aac","-shortest"]
+    elif audio:
         args+=["-i",str(audio),"-map","0:v:0","-map","1:a:0","-af","apad","-c:a","aac","-shortest"]
     else:args+=["-map","0:v:0","-an"]
     args+=["-c:v","copy","-movflags","+faststart",str(out)]
@@ -158,32 +211,51 @@ def main():
         vid=None
         current_stage="visuals"
         try:
+            notes=brief.get("production_notes") or {}
+            narration=str(notes.get("narration","")).strip()
+            per_shot=all(isinstance(shot.get("voiceover"),str) for shot in shots)
+            has_voice=any(shot["voiceover"].strip() for shot in shots) if per_shot else bool(narration)
+            durations=[float(shot["seconds"]) for shot in shots] if per_shot else None
+            if durations and any(not math.isfinite(seconds) or seconds<=0 for seconds in durations):
+                raise RuntimeError("Invalid storyboard duration")
+            if has_voice:
+                current_stage="voice"
+                voice_id=vietnamese_voice()
+            ambience_name=os.getenv("STUDIO_AMBIENCE_FILE","").strip()
+            ambience=pathlib.Path(ambience_name) if ambience_name and pathlib.Path(ambience_name).is_file() else None
+            work_folder=folder
+            if per_shot:
+                key=hashlib.sha256(json.dumps(shots,sort_keys=True).encode()).hexdigest()[:12]
+                work_folder=(folder/key)
+                work_folder.mkdir(exist_ok=True)
+            current_stage="visuals"
             vid=ensure_project(brief,folder)
             job_event(vid,"visuals","running","comfyui-windows")
             produced=[]
             for i,shot in enumerate(shots,1):
-                filename=folder/("shot_%02d.mp4"%i)
-                if not filename.exists():filename=comfy_shot(str(shot.get("visual_prompt") or shot.get("action","")),i,folder)
+                filename=work_folder/("shot_%02d.mp4"%i)
+                if not filename.exists():filename=comfy_shot(str(shot.get("visual_prompt") or shot.get("action","")),i,work_folder)
                 add_shot_log(folder,"Visual %s ready"%i)
                 produced.append(filename)
             job_event(vid,"visuals","completed","comfyui-windows")
             current_stage="voice"
             job_event(vid,"voice","running","voicebox-local")
-            # Audio narration is OPTIONAL for cooking ASMR; do not fake it when script has no voiceover.
-            notes=brief.get("production_notes") or {}
-            narration=str(notes.get("narration","")).strip()
-            audio=folder/"voice.wav" if narration else None
-            if narration and not audio.exists():voicebox(narration,audio)
-            if not narration:
-                ambience=os.getenv("STUDIO_AMBIENCE_FILE","").strip()
-                if not ambience or not pathlib.Path(ambience).is_file():
-                    raise RuntimeError("Outdoor ASMR requires an original/licensed STUDIO_AMBIENCE_FILE audio track or production_notes.narration for Voicebox. Silent fake-ASMR video refused.")
-                audio=pathlib.Path(ambience)
+            if has_voice and per_shot:
+                audio=shot_audio(shots,work_folder,voice_id)
+            elif has_voice:
+                voice_key=hashlib.sha256((voice_id+"\0"+narration).encode()).hexdigest()[:12]
+                audio=folder/f"voice_{voice_key}.wav"
+                if not audio.exists():
+                    voicebox(narration,audio,voice_id)
+            else:
+                if not ambience:
+                    raise RuntimeError("Outdoor ASMR requires original/licensed STUDIO_AMBIENCE_FILE audio")
+                audio=ambience
             job_event(vid,"voice","completed","voicebox-local")
             current_stage="edit"
             job_event(vid,"edit","running","ffmpeg-windows")
             mp4=folder/"final.mp4"
-            video(produced,audio,mp4)
+            video(produced,audio,mp4,durations,ambience if has_voice else None)
             job_event(vid,"edit","completed","ffmpeg-windows")
             current_stage="qa"
             job_event(vid,"qa","running","ffprobe")

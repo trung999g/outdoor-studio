@@ -8,6 +8,8 @@ import json, os, pathlib, sys, time, urllib.request, urllib.error
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SIGNALS=ROOT/"data/hourly_research.json"
 STATUS=ROOT/"data/pipeline_status.json"
+WEB_SIGNALS=ROOT/"data/hourly_web_research.json"
+EDITORIAL_GUIDE=ROOT/"AGENTS.md"
 def mark(stage,status,reason,**extra):
     payload={"stage":stage,"status":status,"reason":reason,"checked_at":__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),**extra}
     STATUS.parent.mkdir(parents=True,exist_ok=True)
@@ -39,13 +41,21 @@ def main():
     except ValueError:
         mark("creative","blocked","Invalid STUDIO_OWNER_ID")
         return
-    if not SIGNALS.exists():
-        mark("creative","blocked","No successful research snapshot")
-        return
-    snapshot=json.loads(SIGNALS.read_text(encoding="utf-8"))
-    candidates=snapshot.get("items",[])[:6]
+    snapshot=json.loads(SIGNALS.read_text(encoding="utf-8")) if SIGNALS.is_file() else {}
+    web=json.loads(WEB_SIGNALS.read_text(encoding="utf-8")) if WEB_SIGNALS.is_file() else {}
+    candidates=[]
+    seen=set()
+    for source,evidence in ((web,"public_web_research"),(snapshot,"rss_metadata_only")):
+        for item in source.get("items",[]):
+            link=item.get("source_url")
+            if not link or link in seen:
+                continue
+            seen.add(link)
+            candidates.append({"title":item.get("title",""),"source_url":link,"evidence_level":evidence,
+                               "observed_metadata":item.get("observed_metadata","")})
+    candidates=candidates[:6]
     if not candidates:
-        mark("creative","blocked","No source-grounded RSS signals")
+        mark("creative","blocked","No source-grounded research signals")
         return
     # A maximum of one draft per day, default safety cap, no credit usage until enabled.
     endpoint=url+"/rest/v1/creative_briefs"
@@ -54,18 +64,31 @@ def main():
         if recent and time.time()-__import__('datetime').datetime.fromisoformat(recent[0]["created_at"].replace("Z","+00:00")).timestamp()<24*3600:
             mark("creative","skipped","Daily generation cap: existing draft younger than 24 hours")
             return
-        prompt={"niche":snapshot.get("niche","Outdoor Cooking ASMR"),"reference_signals":[{"title":i["title"],"source_url":i["source_url"],"evidence_level":"rss_metadata_only"} for i in candidates],"task":"Create a NEW original, coherent outdoor-cooking story; no copying source text or asserting the RSS headlines were inspected as videos. Output JSON object with title (string), script (string, Vietnamese), storyboard (array of 8-12 shots containing story_beat_id, shot_id, seconds, action, camera, state_before, state_after, visual_prompt, sound_prompt), production_notes (object). Each shot's state_before MUST be byte-for-byte equal to previous shot's state_after. Start with safe controlled fire and finish with safe cleanup. No claims about cooking safety unless verified. 60-90 s. Return JSON only."}
-        res=req("https://api.openai.com/v1/responses","POST",{"model":model,"input":json.dumps(prompt,ensure_ascii=False),"max_output_tokens":3800},token=key)
+        prompt={"niche":snapshot.get("niche",web.get("niche","Outdoor Cooking ASMR")),
+                "reference_signals":candidates,"editorial_guide":EDITORIAL_GUIDE.read_text(encoding="utf-8"),
+                "task":"Return one original Vietnamese creative brief as JSON: title, script, storyboard, source_urls, production_notes. Follow the editorial guide. Storyboard has 8–12 shots of 60–90 seconds total. Adjacent states match verbatim. Use only the listed source_urls actually consulted and distinguish publisher evidence from style references. Include short per-shot voiceover for Voicebox and action-specific sound. Show safe fire supervision and cleanup when relevant."}
+        res=req("https://api.openai.com/v1/responses","POST",{"model":model,"input":json.dumps(prompt,ensure_ascii=False),"max_output_tokens":7500},token=key)
         text="".join(c.get("text","") for output in res.get("output",[]) for c in output.get("content",[]) if c.get("type")=="output_text")
         data=json.loads(text)
         shots=data.get("storyboard")
         if not isinstance(shots,list) or not 6<=len(shots)<=20:raise ValueError("invalid shots")
+        elapsed=0
         for index,shot in enumerate(shots):
-            for prop in ("story_beat_id","shot_id","action","visual_prompt","state_before","state_after"):
+            for prop in ("story_beat_id","shot_id","action","visual_prompt","state_before","state_after","voiceover","transition","camera","sound_prompt"):
                 if not isinstance(shot.get(prop),str) or not shot[prop]:raise ValueError("invalid shot "+prop)
+            duration=shot.get("seconds")
+            if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not 0<duration<=90:
+                raise ValueError("invalid shot duration")
+            shot.update(start_seconds=round(elapsed,3),end_seconds=round(elapsed+duration,3))
+            elapsed+=duration
             if index and shot["state_before"]!=shots[index-1]["state_after"]:raise ValueError("continuity failed")
+        if not 60<=elapsed<=90:raise ValueError("invalid total duration")
+        by_url={c["source_url"]:c for c in candidates}
+        sources=data.get("source_urls")
+        if not isinstance(sources,list) or not sources or any(not isinstance(link,str) or link not in by_url for link in sources):
+            raise ValueError("missing or unverified source URLs")
         if not all(isinstance(data.get(f),str) and data[f] for f in ("title","script")):raise ValueError("missing title/script")
-        new={"owner_id":owner,"niche":snapshot.get("niche","Outdoor Cooking ASMR"),"source_urls":[i["source_url"] for i in candidates],"title":data["title"][:200],"script":data["script"][:15000],"storyboard":shots,"production_notes":{**(data.get("production_notes") if isinstance(data.get("production_notes"),dict) else {}),"research_evidence":"rss_metadata_only","production_requires_gpu":True},"model":model,"status":"draft"}
+        new={"owner_id":owner,"niche":prompt["niche"],"source_urls":list(dict.fromkeys(sources)),"title":data["title"][:200],"script":data["script"][:15000],"storyboard":shots,"production_notes":{**(data.get("production_notes") if isinstance(data.get("production_notes"),dict) else {}),"research_evidence":[by_url[link] for link in dict.fromkeys(sources)],"production_requires_gpu":True,"narration":"\n".join(shot["voiceover"] for shot in shots),"voice_provider":"voicebox","voice_locale":"vi-VN","voice_gender":"male","audio_mode":"narration_with_foley"},"model":model,"status":"draft"}
         req(endpoint,"POST",new,token=service,apikey=service)
         mark("creative","completed","Script/storyboard written to private Supabase Creative Library",shot_count=len(shots))
     except (urllib.error.HTTPError,urllib.error.URLError,ValueError,KeyError,json.JSONDecodeError) as exc:

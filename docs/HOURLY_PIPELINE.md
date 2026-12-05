@@ -27,13 +27,17 @@ No API key should ever be shared in chat, logs, browser code, or committed. The 
 
 ## Windows / NVIDIA worker (every hour, separately)
 1. Install FFmpeg and confirm `ffmpeg -version` and `ffprobe -version`.
-2. Install Voicebox from https://voicebox.sh/ and start it. Create a **voice profile** you have rights to use, test speech, and note its profile name. Local OpenAI-compatible endpoint is `http://127.0.0.1:17493/v1/audio/speech`. The app needs to remain running.
+2. Install Voicebox from https://voicebox.sh/ and start it. Create a **voice profile** you have rights to use, test speech, and copy the profile ID from `GET /v1/audio/voices`. For narration, the worker requires a profile that advertises `vi` or `vi-VN`; listen to confirm the voice is male before setting `VOICEBOX_VOICE`. Local OpenAI-compatible endpoint is `http://127.0.0.1:17493/v1/audio/speech`. The app needs to remain running.
 3. Install ComfyUI and a locally runnable video model. Suggested free-first: Wan2.2 TI2V 5B (approx. 8 GB VRAM with offloading per official docs; subject to GPU). Use ComfyUI -> Workflow -> Export (API format). Ensure output node saves MP4 video. Put the exported file in `config/comfyui-video-api.json`. Set the node ID that has an editable text input to `COMFYUI_PROMPT_NODE`.
-4. Set persistent Windows **user environment variables**: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `STUDIO_OWNER_ID` (same as above); `VOICEBOX_VOICE` (name/profile ID), optional `VOICEBOX_URL`, `COMFYUI_URL`, `COMFYUI_WORKFLOW`, and `STUDIO_AMBIENCE_FILE` pointing to original/licensed recording of outdoor sounds for silent cooking ASMR scenes. The script refuses to fake ASMR with silence. Do NOT include secrets in the repo.
+4. Set persistent Windows **user environment variables**: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `STUDIO_OWNER_ID` (same as above); `VOICEBOX_VOICE` (verified Vietnamese male profile ID), optional `VOICEBOX_URL`, `COMFYUI_URL`, `COMFYUI_WORKFLOW`, and `STUDIO_AMBIENCE_FILE` pointing to original/licensed recording of outdoor sounds for silent cooking ASMR scenes. The script refuses to fake ASMR with silence. Do NOT include secrets in the repo.
 5. Run once in a terminal: `python scripts/local_video_worker.py`. When dependencies are missing, the worker reports **blocked** and never uploads a fake MP4.
 6. From PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-local-worker.ps1`. This registers a Windows Task Scheduler job that attempts production every hour. The machine, Voicebox and ComfyUI must remain available. A desktop PC cannot fulfill independent 24/7 service if sleeping/off.
 
 Safety: don't clone a real person's voice without permission; use original or licensed footage, audio and model assets. ComfyUI workflow/model licenses vary. Use controlled, safe fire scenes, do not misrepresent generated footage as footage of a real event.
+
+## Editorial and editing contract
+
+Read [AGENTS.md](../AGENTS.md) for the shared writing, shot, transition and audio rules. The optional GitHub writer loads this file with public-web and RSS research snapshots. The production worker times new narration by storyboard shot and can mix a licensed ambience bed under it; the Creative Library shows scene narration and transition notes.
 
 ## Known limitations
 - The AI script currently is not a video-by-video analysis of TikTok. There is no licensed source video ingestion or visual/audio reference analyzer yet.
