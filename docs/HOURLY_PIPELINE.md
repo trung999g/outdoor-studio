@@ -14,7 +14,9 @@
 
 ## Scheduled writer and manual checks
 
-See [Creative Refresh runs](https://github.com/trung999g/outdoor-studio/actions/workflows/studio-creative-refresh.yml) for completion, lack of suitable sources, or errors. The free job uses a short-lived GitHub OIDC token accepted only for this repository, workflow and main branch. The Supabase Edge Function `studio-draft-sync` scopes all reads and inserts to the existing owner's private draft library. The deployment-specific `owner.generated.ts` is supplied only when deploying the function. Publisher RSS is research metadata, and generated drafts still need editorial review.
+See [Creative Refresh runs](https://github.com/trung999g/outdoor-studio/actions/workflows/studio-creative-refresh.yml) for completion, lack of suitable sources, or errors. The free job uses a short-lived GitHub OIDC token accepted only for this repository, workflow and main branch. The Supabase Edge Function `studio-draft-sync` scopes all reads and inserts to the existing owner's private draft library. The deployment-specific `owner.generated.ts` is supplied only when deploying the function. The writer pulls the ingredients from a publisher's structured recipe data before generating, then checks the story beats, source ingredients and knife-hand continuity before saving. Drafts still need editorial review.
+
+A public GitHub repository's schedule is disabled after 60 days without repository activity. If that happens, [re-enable the workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) and use **Run workflow** for a manual check. It still enforces the one-draft-per-day limit.
 
 ## Optional legacy cloud creative API
 GitHub repository -> Settings -> Secrets and variables -> Actions:
