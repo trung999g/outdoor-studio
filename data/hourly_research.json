@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-05T00:57:57.801900+00:00",
+  "collected_at": "2026-12-05T09:03:46.969337+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "items": [
@@ -86,19 +86,19 @@
       "fact_checked": false
     },
     {
-      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
-      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
-      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
-      "source_name": "RIOTUS",
+      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
+      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
+      "source_name": "MeatEater",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
-      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
-      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
-      "source_name": "MeatEater",
+      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
+      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
+      "source_name": "RIOTUS",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
