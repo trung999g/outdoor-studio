@@ -71,7 +71,7 @@ function normalize(body: any, id: string) {
       generated_by: "studio_daily_creative",
       visual_fit: Object.fromEntries(fitFields.map((key) => [key, body.visual_fit[key].trim()])),
       narration: storyboard.map((shot: any) => shot.voiceover).join("\n"),
-      research_evidence: "publisher_rss_metadata; recipe variation proposed; fact review pending",
+      research_evidence: "publisher_recipe_metadata; recipe variation proposed; editorial review pending",
       voice_provider: "voicebox", voice_locale: "vi-VN", voice_gender: "male",
       voice_verification: "pending_compatible_profile", final_video_approval_required: true,
     },

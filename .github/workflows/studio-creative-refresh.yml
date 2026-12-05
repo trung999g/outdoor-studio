@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/studio-creative-refresh.yml
+      - scripts/studio_daily_creative.py
   schedule:
     - cron: '23 1,7 * * *'
 permissions:
