@@ -66,7 +66,7 @@ function normalize(body: any, id: string) {
   });
   if (elapsed < 56 || elapsed > 90) throw new Error("invalid duration");
   return { id, owner_id: ownerId, niche: "Outdoor Cooking ASMR", title: body.title.trim(), script: body.script.trim(),
-    source_urls: [link], storyboard, status: "draft", model: "Qwen2.5-3B-Instruct (GitHub CPU)",
+    source_urls: [link], storyboard, status: "draft", model: "Qwen3-4B-Instruct-2507 (GitHub CPU)",
     production_notes: {
       generated_by: "studio_daily_creative",
       visual_fit: Object.fromEntries(fitFields.map((key) => [key, body.visual_fit[key].trim()])),

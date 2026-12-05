@@ -35,8 +35,8 @@ jobs:
           curl -fsSL --retry 2 --max-time 180 -o llama.tar.gz 'https://github.com/ggml-org/llama.cpp/releases/download/b12755/llama-b12755-bin-ubuntu-x64.tar.gz'
           echo '39b8cb04a6e928730731f7ce6952a290e1cb5bcbb2026752f5c30dd3ff6ed859  llama.tar.gz' | sha256sum -c -
           tar -xzf llama.tar.gz
-          curl -fsSL --retry 2 --max-time 600 -o model.gguf 'https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf'
-          echo '626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d  model.gguf' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 600 -o model.gguf 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf'
+          echo '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597  model.gguf' | sha256sum -c -
       - name: Generate and store a private draft
         if: steps.preflight.outputs.needed == 'yes'
         run: |
