@@ -1,0 +1,56 @@
+name: Outdoor Studio Creative Refresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/studio-creative-refresh.yml
+  schedule:
+    - cron: '23 1,7 * * *'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: outdoor-studio-creative-refresh
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Studio for today's draft and unused sources
+        id: preflight
+        run: python3 scripts/studio_daily_creative.py --preflight
+      - name: Install pinned CPU runtime and model
+        if: steps.preflight.outputs.needed == 'yes'
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/studio-model"
+          mkdir -p "$dir"
+          cd "$dir"
+          curl -fsSL --retry 2 --max-time 180 -o llama.tar.gz 'https://github.com/ggml-org/llama.cpp/releases/download/b12755/llama-b12755-bin-ubuntu-x64.tar.gz'
+          echo '39b8cb04a6e928730731f7ce6952a290e1cb5bb2026752f5c30dd3ff6ed859  llama.tar.gz' | sha256sum -c -
+          tar -xzf llama.tar.gz
+          curl -fsSL --retry 2 --max-time 600 -o model.gguf 'https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf'
+          echo '626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d  model.gguf' | sha256sum -c -
+      - name: Generate and store a private draft
+        if: steps.preflight.outputs.needed == 'yes'
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/studio-model"
+          runner="$(find "$dir" -type f -name llama-server -print -quit)"
+          test -n "$runner"
+          env -i PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="$(dirname "$runner")"             "$runner" --model "$dir/model.gguf" --alias studio-local --host 127.0.0.1 --port 8081             --ctx-size 8192 --parallel 1 --threads 4 > "$dir/runtime.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1; then ready=1; break; fi
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 2
+          done
+          if [ "$ready" != 1 ]; then tail -40 "$dir/runtime.log"; exit 1; fi
+          python3 scripts/studio_daily_creative.py
