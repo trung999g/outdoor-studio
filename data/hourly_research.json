@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-04T17:57:46.293057+00:00",
+  "collected_at": "2026-12-05T00:57:57.801900+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "items": [
@@ -140,19 +140,19 @@
       "fact_checked": false
     },
     {
-      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
-      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
-      "source_name": "The Independent",
+      "title": "Best Outdoor Pizza Ovens: Gas, Electric and Hybrid Options Tested for Ultimate Performance - Taste of Home",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkRjlmTFN0b2pncHQ0dDJaYjFxRFlpZG5VT3hGdW5pOWh4akNLUE11clRmeG5tTkVCSm41cGFIUS1INEs3cGdHMXVzOXd2UjIwUnBnVVVDT3NjMDFoM2NpNTAwMS1YejRzZVhCWWpGRzV2Zw?oc=5",
+      "published_at": "Thu, 23 Jul 2026 07:00:00 GMT",
+      "source_name": "Taste of Home",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Best Outdoor Pizza Ovens: Gas, Electric and Hybrid Options Tested for Ultimate Performance - Taste of Home",
-      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkRjlmTFN0b2pncHQ0dDJaYjFxRFlpZG5VT3hGdW5pOWh4akNLUE11clRmeG5tTkVCSm41cGFIUS1INEs3cGdHMXVzOXd2UjIwUnBnVVVDT3NjMDFoM2NpNTAwMS1YejRzZVhCWWpGRzV2Zw?oc=5",
-      "published_at": "Thu, 23 Jul 2026 07:00:00 GMT",
-      "source_name": "Taste of Home",
+      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
+      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
+      "source_name": "The Independent",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
