@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-06T07:31:29.396673+00:00",
+  "collected_at": "2026-12-06T17:08:44.160573+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -69,6 +69,15 @@
       "fact_checked": false
     },
     {
+      "title": "Is this Australia's most iconic camping recipe of all time? - Taste",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa2VvYi1wX1A4LVk0QVYzeTJ0ZFhJYVplWGFHTGE4eE1YZ3hFSXNzeS0tVEJuQ3RCVFRLdTJwb092aXp4R3dYTlJOS2hBN3JReXlCekFSTnV2TkViYjVkLTl0cTNTQ05wWkd2bWdEbXlZSFd6Z3pGRDVuaUw5SkU5LU9xVUFuUVdxbHczRjdQUk9ZdW1qQ3QzelV6UEpDaFlSY3ZmT05SYnI?oc=5",
+      "published_at": "Fri, 25 Sep 2026 07:00:00 GMT",
+      "source_name": "Taste",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "Feast on 3 camping-friendly recipes in the great outdoors this summer - WBUR",
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1nbENjSTE2YVJYMFZyamZuVktLdm9weVhzVTBfV3NyRE5TTHliV2xVZlpmdU1PWTJiV0k3Z0dEWHpmTC1zY0NEckNnRTg4YUwxeG9uSjRDYVR5TXVtYzRvMkNXYVQ2Zmljc0RRMDhuQmxsVGZyWnc?oc=5",
       "published_at": "Tue, 08 Aug 2023 07:00:00 GMT",
@@ -105,15 +114,6 @@
       "fact_checked": false
     },
     {
-      "title": "Eating Well in the Great Outdoors (Published 2022) - The New York Times",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
-      "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
-      "source_name": "The New York Times",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "Sumac’s last weekend: Sperryville’s renowned food trailer cl... - InsideNoVa",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU19fR1N2M0ZkdUNzRWFLQURId2xRMUliZC1DT2E1WmlOZlNLdTBVbmpXUkY4bWY1SWJTNG1YYXVUVko1aWFXZUtqWGNQakgwUjFMVkR4TXZKVnJScElTeTdGNjBHMDg1YTlMUTNLbHNwd0g3SWpaVm5pUHB1NVpnYnJHcWtGa1E2UFhGSnJoek1ybG5iVU43TTU2aWZvdFNGRzhmMERuYkdSb1JwcHpVN1h3cHc1SHc?oc=5",
       "published_at": "Sat, 05 Dec 2026 18:21:54 GMT",
@@ -141,15 +141,6 @@
       "fact_checked": false
     },
     {
-      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
-      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
-      "source_name": "The Independent",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "Best Outdoor Pizza Ovens: Gas, Electric and Hybrid Options Tested for Ultimate Performance - Taste of Home",
       "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkRjlmTFN0b2pncHQ0dDJaYjFxRFlpZG5VT3hGdW5pOWh4akNLUE11clRmeG5tTkVCSm41cGFIUS1INEs3cGdHMXVzOXd2UjIwUnBnVVVDT3NjMDFoM2NpNTAwMS1YejRzZVhCWWpGRzV2Zw?oc=5",
       "published_at": "Thu, 23 Jul 2026 07:00:00 GMT",
@@ -163,6 +154,15 @@
       "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM2VEYkFZTGIxcVpRU2V0X2E1bUwtRVNqUnNBWGtFYmZvcVQzUkY5dXpwdzZ0X0NkMG1QNVVSbmdiT19BeVB1S2ZuZFc3Zmd6bXVNTVJkaE5pZE1WR2F6UzMzWkVDN2tsREtxZDVLbFgwSmZVWTZDRW8zYkRqa1JrcjNKcjA5Tl8xa2hIcmc2OA?oc=5",
       "published_at": "Fri, 19 Jun 2026 07:00:00 GMT",
       "source_name": "The Guardian",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
+      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
+      "source_name": "The Independent",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
