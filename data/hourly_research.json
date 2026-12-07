@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-06T23:22:21.878675+00:00",
+  "collected_at": "2026-12-07T08:09:43.926120+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -177,10 +177,10 @@
       "fact_checked": false
     },
     {
-      "title": "It was a mouth-watering meat feast at Cheshire's first-ever 'Meat Up' Festival 🥩\n\nThe weekend fest was packed full with live-fire cooking, music, farming, butchery, and camping at the Ashley Showground in Altrincham\n\n#manchestereveningnews ",
-      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPbi0zU2lxbUVPU1V4SThtQ3BrNUJicFpuWlVTazFUcTI3QU5UY0R3MkRwY3hDamJjbGdDOVVaS3VNWGFwME5WYmVzSEM2YWpnUENhSUQzSnBoSVNoMWtMay1PY21YZE1FQm5qR1U5X3ppbUt1R1pnVTkyTmdPNmJOXzZUQXc5YlFYeGFUa1I5YzlTMmRLby00NmhyNlVwYUhmMFpkU0JZQ2Z3MnRpX25PaEJIcFBVenZFTWFhUl90NDNZN2VybFlNUVdiZThTY3JGNmdJaFI1NElpdU5YWWtmRTNOMEY5dw?oc=5",
-      "published_at": "Mon, 03 Aug 2026 07:00:00 GMT",
-      "source_name": "Facebook",
+      "title": "14 best pizza ovens for indoor and outdoor cooking - The Independent",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxON01fSkNYMVRIRUQyNTR4ZTJnYVk0RE5aQ0RyM3cwNEhicnV2YXJMOEs1OE92aUFZaE0yTlNTX1l4QXpIUDVsX3ZPa2dhOEJGMjZ3ZmNxVjB3ZDYwVHEwM1dnQW9HTkNiNnRjUzM0OTNnYWxERGplbGNiN3E3SFcybUV5Nmh3Z0RLUG80eWZHSkM4R21FZWZldDRJX1BJekIzX25TVnFPZzlZb2Ra?oc=5",
+      "published_at": "Fri, 07 Aug 2026 07:00:00 GMT",
+      "source_name": "The Independent",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
