@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-07T08:09:43.926120+00:00",
+  "collected_at": "2026-12-07T21:53:23.249456+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -114,7 +114,7 @@
       "fact_checked": false
     },
     {
-      "title": "Sumac’s last weekend: Sperryville’s renowned food trailer cl... - InsideNoVa",
+      "title": "Sumac’s last weekend: Sperryville’s renowned food trailer closes after 6 years - InsideNoVa",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU19fR1N2M0ZkdUNzRWFLQURId2xRMUliZC1DT2E1WmlOZlNLdTBVbmpXUkY4bWY1SWJTNG1YYXVUVko1aWFXZUtqWGNQakgwUjFMVkR4TXZKVnJScElTeTdGNjBHMDg1YTlMUTNLbHNwd0g3SWpaVm5pUHB1NVpnYnJHcWtGa1E2UFhGSnJoek1ybG5iVU43TTU2aWZvdFNGRzhmMERuYkdSb1JwcHpVN1h3cHc1SHc?oc=5",
       "published_at": "Sat, 05 Dec 2026 18:21:54 GMT",
       "source_name": "InsideNoVa",
@@ -141,15 +141,6 @@
       "fact_checked": false
     },
     {
-      "title": "Best Outdoor Pizza Ovens: Gas, Electric and Hybrid Options Tested for Ultimate Performance - Taste of Home",
-      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkRjlmTFN0b2pncHQ0dDJaYjFxRFlpZG5VT3hGdW5pOWh4akNLUE11clRmeG5tTkVCSm41cGFIUS1INEs3cGdHMXVzOXd2UjIwUnBnVVVDT3NjMDFoM2NpNTAwMS1YejRzZVhCWWpGRzV2Zw?oc=5",
-      "published_at": "Thu, 23 Jul 2026 07:00:00 GMT",
-      "source_name": "Taste of Home",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
       "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
       "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
@@ -159,10 +150,10 @@
       "fact_checked": false
     },
     {
-      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
-      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
+      "title": "Best Outdoor Pizza Ovens: Gas, Electric and Hybrid Options Tested for Ultimate Performance - Taste of Home",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkRjlmTFN0b2pncHQ0dDJaYjFxRFlpZG5VT3hGdW5pOWh4akNLUE11clRmeG5tTkVCSm41cGFIUS1INEs3cGdHMXVzOXd2UjIwUnBnVVVDT3NjMDFoM2NpNTAwMS1YejRzZVhCWWpGRzV2Zw?oc=5",
+      "published_at": "Thu, 23 Jul 2026 07:00:00 GMT",
+      "source_name": "Taste of Home",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -177,10 +168,19 @@
       "fact_checked": false
     },
     {
-      "title": "14 best pizza ovens for indoor and outdoor cooking - The Independent",
-      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxON01fSkNYMVRIRUQyNTR4ZTJnYVk0RE5aQ0RyM3cwNEhicnV2YXJMOEs1OE92aUFZaE0yTlNTX1l4QXpIUDVsX3ZPa2dhOEJGMjZ3ZmNxVjB3ZDYwVHEwM1dnQW9HTkNiNnRjUzM0OTNnYWxERGplbGNiN3E3SFcybUV5Nmh3Z0RLUG80eWZHSkM4R21FZWZldDRJX1BJekIzX25TVnFPZzlZb2Ra?oc=5",
-      "published_at": "Fri, 07 Aug 2026 07:00:00 GMT",
-      "source_name": "The Independent",
+      "title": "Long Weekend opening this week with live fire cooking and huge outdoor play area - Houston Chronicle",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUzhXYTNNUHhDVVN1U1ZIRHAzNzZGZVRjcmJaUHdvVGc3REU2NXNPVlRsZzdNVVpUaDBIb1p4WDNXaGhyZS16RDg1TVhaeEdHcHk5SnFLZkRoY2JIY3dOTDZRTmFrcXB1ZGJPdUZObDVsSzcyM3NQYnd2V3hxZFF3ZUZ4XzBHLUh5X1ZxUXAyZXBqUnZmamtmdndYRGFlejk3TUI0Wg?oc=5",
+      "published_at": "Mon, 02 Mar 2026 08:00:00 GMT",
+      "source_name": "Houston Chronicle",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
+      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
