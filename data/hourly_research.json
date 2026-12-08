@@ -1,24 +1,24 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-07T21:53:23.249456+00:00",
+  "collected_at": "2026-12-08T07:42:13.053784+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
   "items": [
     {
-      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
-      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
-      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
-      "source_name": "Delish",
+      "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
+      "published_at": "Wed, 22 Jul 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
-      "published_at": "Wed, 22 Jul 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
+      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
+      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
+      "source_name": "Delish",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -96,19 +96,19 @@
       "fact_checked": false
     },
     {
-      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
-      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
-      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
-      "source_name": "MeatEater",
+      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
+      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
+      "source_name": "RIOTUS",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
-      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
-      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
-      "source_name": "RIOTUS",
+      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
+      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
+      "source_name": "MeatEater",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -127,6 +127,15 @@
       "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE85OGlha3Q5NWtNX1NxQjZRcldGN0hyMERzODlhWWV6dlB4Z1FpazdjQkJ2VGpsMURiQy1VVjE1T19TV0hNeTJqc3hXV0MwMjZ4X1B5LWFYMERmR2R2enhwdA?oc=5",
       "published_at": "Mon, 31 Aug 2026 07:00:00 GMT",
       "source_name": "Serious Eats",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
+      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -168,19 +177,10 @@
       "fact_checked": false
     },
     {
-      "title": "Long Weekend opening this week with live fire cooking and huge outdoor play area - Houston Chronicle",
-      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUzhXYTNNUHhDVVN1U1ZIRHAzNzZGZVRjcmJaUHdvVGc3REU2NXNPVlRsZzdNVVpUaDBIb1p4WDNXaGhyZS16RDg1TVhaeEdHcHk5SnFLZkRoY2JIY3dOTDZRTmFrcXB1ZGJPdUZObDVsSzcyM3NQYnd2V3hxZFF3ZUZ4XzBHLUh5X1ZxUXAyZXBqUnZmamtmdndYRGFlejk3TUI0Wg?oc=5",
-      "published_at": "Mon, 02 Mar 2026 08:00:00 GMT",
-      "source_name": "Houston Chronicle",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
-      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
+      "title": "The Underrated Foods That Benefit Most From Wood-Fired Grilling - Tasting Table",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeTJpRzNEYi13eUNRV1V5MGo0aGRva09IMVhTN3Zjdy1DSGZhdktlclJ3RkduUTNPbzNuR3F0YWkwN25SUDZvMDJxSFBHOXhOX2JNSWlEOFVFS1VTYnhKVGVvdWFTUXhCZG9abEtMUXZESzV0TWpMY0tmaWtfTy1tRw?oc=5",
+      "published_at": "Wed, 13 May 2026 07:00:00 GMT",
+      "source_name": "Tasting Table",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
