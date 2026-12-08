@@ -1,24 +1,24 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-08T07:42:13.053784+00:00",
+  "collected_at": "2026-12-08T20:26:44.579892+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
   "items": [
     {
-      "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
-      "published_at": "Wed, 22 Jul 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
+      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
+      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
+      "source_name": "Delish",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
-      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
-      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
-      "source_name": "Delish",
+      "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
+      "published_at": "Wed, 22 Jul 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -46,15 +46,6 @@
       "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
       "published_at": "Thu, 14 May 2026 07:00:00 GMT",
       "source_name": "Outside Magazine",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "36 Easy Make-Ahead Camping Meals Worth Packing - Brit + Co",
-      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ITzF2dzVfbjk3TGhRZ3VPM1JBWEEwNmNZX1V3c1RUWFlGOE5BTGUxdHdUVmt4cG5YZ1pFREdqaGNZMlRwblFVUjJzZGRjejJuZGo3UFo0SzU?oc=5",
-      "published_at": "Sat, 15 Aug 2026 07:00:00 GMT",
-      "source_name": "Brit + Co",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -96,6 +87,15 @@
       "fact_checked": false
     },
     {
+      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
+      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
+      "source_name": "MeatEater",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
       "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
       "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
@@ -105,10 +105,10 @@
       "fact_checked": false
     },
     {
-      "title": "Announcing The MeatEater Outdoor Cookbook! - MeatEater",
-      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSWlla2F4RmNzdGtJOW1fWF9XRFpDeXJFcUtKY2RrTWw5YktBVnd0SmJhWXVUeklBOER0UG05M0NOZVVGbzhoa3Riek9jUDVLVmRGSENkRTRFYzBYclFsdHZIYnNnMXlvbUpjOFJKcEcwaVpIajByS1FtNkpiblpEYzdjUnYteTlpRmZOTS1SejdoTXlFRHFGaXZfUks5azE1MkxTRWwyQQ?oc=5",
-      "published_at": "Mon, 22 Apr 2024 07:00:00 GMT",
-      "source_name": "MeatEater",
+      "title": "Eating Well in the Great Outdoors (Published 2022) - The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
+      "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
+      "source_name": "The New York Times",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
