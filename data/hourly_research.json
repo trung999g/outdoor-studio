@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-08T20:26:44.579892+00:00",
+  "collected_at": "2026-12-09T05:45:05.761252+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -42,6 +42,15 @@
       "fact_checked": false
     },
     {
+      "title": "Is this Australia's most iconic camping recipe of all time? - Taste",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa2VvYi1wX1A4LVk0QVYzeTJ0ZFhJYVplWGFHTGE4eE1YZ3hFSXNzeS0tVEJuQ3RCVFRLdTJwb092aXp4R3dYTlJOS2hBN3JReXlCekFSTnV2TkViYjVkLTl0cTNTQ05wWkd2bWdEbXlZSFd6Z3pGRDVuaUw5SkU5LU9xVUFuUVdxbHczRjdQUk9ZdW1qQ3QzelV6UEpDaFlSY3ZmT05SYnI?oc=5",
+      "published_at": "Fri, 25 Sep 2026 07:00:00 GMT",
+      "source_name": "Taste",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
       "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
       "published_at": "Thu, 14 May 2026 07:00:00 GMT",
@@ -55,15 +64,6 @@
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QTW9nSVBVdzFBbDE1bHVyVTZ2WWNmdUZ6d00wdWNQOUV5cE4tNHloVjFDbjkzbzlWU1daUlVfc2pZeG5YQ0l0YUFLY3c3WXRiMTFzYUdVSzQ3cDVicUJvOWlIWjFySlNsZU82bWNvQ0lfSDd1YWc?oc=5",
       "published_at": "Mon, 02 Feb 2026 08:00:00 GMT",
       "source_name": "CleverHiker",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Is this Australia's most iconic camping recipe of all time? - Taste",
-      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa2VvYi1wX1A4LVk0QVYzeTJ0ZFhJYVplWGFHTGE4eE1YZ3hFSXNzeS0tVEJuQ3RCVFRLdTJwb092aXp4R3dYTlJOS2hBN3JReXlCekFSTnV2TkViYjVkLTl0cTNTQ05wWkd2bWdEbXlZSFd6Z3pGRDVuaUw5SkU5LU9xVUFuUVdxbHczRjdQUk9ZdW1qQ3QzelV6UEpDaFlSY3ZmT05SYnI?oc=5",
-      "published_at": "Fri, 25 Sep 2026 07:00:00 GMT",
-      "source_name": "Taste",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
