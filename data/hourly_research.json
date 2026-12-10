@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-09T20:57:11.778460+00:00",
+  "collected_at": "2026-12-10T09:37:09.555476+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -46,15 +46,6 @@
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QTW9nSVBVdzFBbDE1bHVyVTZ2WWNmdUZ6d00wdWNQOUV5cE4tNHloVjFDbjkzbzlWU1daUlVfc2pZeG5YQ0l0YUFLY3c3WXRiMTFzYUdVSzQ3cDVicUJvOWlIWjFySlNsZU82bWNvQ0lfSDd1YWc?oc=5",
       "published_at": "Mon, 02 Feb 2026 08:00:00 GMT",
       "source_name": "CleverHiker",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Is this Australia's most iconic camping recipe of all time? - Taste",
-      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa2VvYi1wX1A4LVk0QVYzeTJ0ZFhJYVplWGFHTGE4eE1YZ3hFSXNzeS0tVEJuQ3RCVFRLdTJwb092aXp4R3dYTlJOS2hBN3JReXlCekFSTnV2TkViYjVkLTl0cTNTQ05wWkd2bWdEbXlZSFd6Z3pGRDVuaUw5SkU5LU9xVUFuUVdxbHczRjdQUk9ZdW1qQ3QzelV6UEpDaFlSY3ZmT05SYnI?oc=5",
-      "published_at": "Fri, 25 Sep 2026 07:00:00 GMT",
-      "source_name": "Taste",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -114,6 +105,15 @@
       "fact_checked": false
     },
     {
+      "title": "Cook Better Camping Meals With Snowpeak’s Dutch Oven - Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
+      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE52cVc4VlUyZXRFRFdsMldxSWJmS1owa3RhNlJmYW1WVzlWeDUwOXg1Vjk4cmdKUFVRbVlfRk9fdGp5WjNvTEU2MXRxcS1nN1RIa2dtcG1jMUVqUENHeHY4NmxtVVk5QTlyRHlmTUxxdGMxMnc?oc=5",
+      "published_at": "Thu, 05 Sep 2024 07:00:00 GMT",
+      "source_name": "Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "Sumac’s last weekend: Sperryville’s renowned food trailer closes after 6 years - InsideNoVa",
       "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU19fR1N2M0ZkdUNzRWFLQURId2xRMUliZC1DT2E1WmlOZlNLdTBVbmpXUkY4bWY1SWJTNG1YYXVUVko1aWFXZUtqWGNQakgwUjFMVkR4TXZKVnJScElTeTdGNjBHMDg1YTlMUTNLbHNwd0g3SWpaVm5pUHB1NVpnYnJHcWtGa1E2UFhGSnJoek1ybG5iVU43TTU2aWZvdFNGRzhmMERuYkdSb1JwcHpVN1h3cHc1SHc?oc=5",
       "published_at": "Sat, 05 Dec 2026 18:21:54 GMT",
@@ -132,15 +132,6 @@
       "fact_checked": false
     },
     {
-      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
-      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
-      "matched_query": "wood fire cooking outdoor food",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "The Best Portable Grills of 2026 - GearLab",
       "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPXzU5NnRORXFlMlVhZXJmaEJlMTJ4V0RJazl1SnF6TURaaDc0cHU1dUVrcFNmWFB1MkVxanhNeWdBUjVYbmpmRXVSNEJVWDlXRm16emIxS2w3akhlVjRJWlZ3UldVdnZFU1JjbG5VWEZwVEs0bktHQ3lyMkEtZGNORVVR?oc=5",
       "published_at": "Thu, 01 Oct 2026 07:00:00 GMT",
@@ -150,10 +141,10 @@
       "fact_checked": false
     },
     {
-      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
-      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
-      "source_name": "The Independent",
+      "title": "We Tested 10 Smokeless Fire Pits, and This One Warmed Everyone Around It - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvSFc3LXMwSTVaT0t5MGhzUE1OeEkxMnZRdDBjWmtuX3pueUMyOVJocnQ0VVVWR3NicXJORU9WR3RsVS1zWkpMSHNjZ0VwRW5EdjViTC1SOTVjbFZIRDgtSmM0LTRORVhWR3luUA?oc=5",
+      "published_at": "Tue, 08 Sep 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -168,6 +159,15 @@
       "fact_checked": false
     },
     {
+      "title": "Ninja Woodfire Grill Review After Months of Testing - The Independent",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZWU0VkJiNGJpb2FGN1QxZjYzZ0MwQjgzOERTcmFORkdMRkRvZl9RZHhNZ25MMGlWN0JiMzUzWTViOGc2ZnFXaThfQ1hUeUxlTnBKSklrMVdLSVo5ZlBEbjFsMXJUS2UzY1Jra1pUV0VFX3hXZms4Q3VvdkpURGdlMHFKUDUxbFpsRjZVT1poOF9kdWVic3VZ?oc=5",
+      "published_at": "Tue, 30 Jun 2026 07:00:00 GMT",
+      "source_name": "The Independent",
+      "matched_query": "wood fire cooking outdoor food",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "The rise of the luxury barbecue: the UK’s new outdoor cooking obsession - The Guardian",
       "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM2VEYkFZTGIxcVpRU2V0X2E1bUwtRVNqUnNBWGtFYmZvcVQzUkY5dXpwdzZ0X0NkMG1QNVVSbmdiT19BeVB1S2ZuZFc3Zmd6bXVNTVJkaE5pZE1WR2F6UzMzWkVDN2tsREtxZDVLbFgwSmZVWTZDRW8zYkRqa1JrcjNKcjA5Tl8xa2hIcmc2OA?oc=5",
       "published_at": "Fri, 19 Jun 2026 07:00:00 GMT",
@@ -177,10 +177,10 @@
       "fact_checked": false
     },
     {
-      "title": "The Underrated Foods That Benefit Most From Wood-Fired Grilling - Tasting Table",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeTJpRzNEYi13eUNRV1V5MGo0aGRva09IMVhTN3Zjdy1DSGZhdktlclJ3RkduUTNPbzNuR3F0YWkwN25SUDZvMDJxSFBHOXhOX2JNSWlEOFVFS1VTYnhKVGVvdWFTUXhCZG9abEtMUXZESzV0TWpMY0tmaWtfTy1tRw?oc=5",
-      "published_at": "Wed, 13 May 2026 07:00:00 GMT",
-      "source_name": "Tasting Table",
+      "title": "It was a mouth-watering meat feast at Cheshire's first-ever 'Meat Up' Festival 🥩\n\nThe weekend fest was packed full with live-fire cooking, music, farming, butchery, and camping at the Ashley Showground in Altrincham\n\n#manchestereveningnews ",
+      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPbi0zU2lxbUVPU1V4SThtQ3BrNUJicFpuWlVTazFUcTI3QU5UY0R3MkRwY3hDamJjbGdDOVVaS3VNWGFwME5WYmVzSEM2YWpnUENhSUQzSnBoSVNoMWtMay1PY21YZE1FQm5qR1U5X3ppbUt1R1pnVTkyTmdPNmJOXzZUQXc5YlFYeGFUa1I5YzlTMmRLby00NmhyNlVwYUhmMFpkU0JZQ2Z3MnRpX25PaEJIcFBVenZFTWFhUl90NDNZN2VybFlNUVdiZThTY3JGNmdJaFI1NElpdU5YWWtmRTNOMEY5dw?oc=5",
+      "published_at": "Mon, 03 Aug 2026 07:00:00 GMT",
+      "source_name": "Facebook",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
