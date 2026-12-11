@@ -1,10 +1,19 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-11T03:27:11.894876+00:00",
+  "collected_at": "2026-12-11T20:52:05.906303+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
   "items": [
+    {
+      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
+      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
+      "source_name": "Delish",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
     {
       "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
       "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
@@ -100,15 +109,6 @@
       "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
       "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
       "source_name": "Advnture",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Cook Better Camping Meals With Snowpeak’s Dutch Oven - Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
-      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE52cVc4VlUyZXRFRFdsMldxSWJmS1owa3RhNlJmYW1WVzlWeDUwOXg1Vjk4cmdKUFVRbVlfRk9fdGp5WjNvTEU2MXRxcS1nN1RIa2dtcG1jMUVqUENHeHY4NmxtVVk5QTlyRHlmTUxxdGMxMnc?oc=5",
-      "published_at": "Thu, 05 Sep 2024 07:00:00 GMT",
-      "source_name": "Bon Appétit: Recipes, Cooking, Entertaining, Restaurants | Bon Appétit",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
