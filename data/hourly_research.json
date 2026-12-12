@@ -1,24 +1,24 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-11T20:52:05.906303+00:00",
+  "collected_at": "2026-12-12T11:06:13.642596+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
   "items": [
     {
-      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
-      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
-      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
-      "source_name": "Delish",
+      "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
+      "published_at": "Wed, 22 Jul 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "From Pancakes to Paella, 20 Camping Recipes for the Basics and Beyond - Food & Wine",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WbHRMNFpMcmRDb3dZdmNlWU1EMFlaTlVJaGhUVkJxMUdaaDZCLXZucDZfV2JRZFhwQjh0aTNUeTZpblFKOWo4aTdIa0RaZU5WTV9nMGV3YnNXTG90bTJTUE93?oc=5",
-      "published_at": "Wed, 22 Jul 2026 07:00:00 GMT",
-      "source_name": "Food & Wine",
+      "title": "15 Campfire Recipes That Prove S’mores Are Just The Beginning - Delish",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVdzkzdUw5aUtlWVpYa3pDNnZCUE93M2lVdDU2OXNXbUM0cmU3WFhZU2tJamRQOTVVMzNPcFFGV3pHOHp6UWZZWVBVUTZCcG55dUZhYS0wNVdPd3o1Y1R1aVU3Q3BsX2lLOVRiZHhNcHM0N0tLUFpNcWpB?oc=5",
+      "published_at": "Wed, 29 Jul 2026 07:00:00 GMT",
+      "source_name": "Delish",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -33,19 +33,19 @@
       "fact_checked": false
     },
     {
-      "title": "5 camping recipes you'll want to make all summer long - qz.com",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEJFenFFZnlqUDNScklkRHkwWVkxM0RodWFVMzl1QXhyU05EbjRKNjZfZTQxSk9iaTJYaGVhVGZ4LUJMZ2J1S0RTdUgta1hOTGp5bEtfRUlsU3hINXFtb2oxb3BXcnJZeXpDc1pQdUJHSW9talBVY21pQnJIVUJNYnlwV2J4a1k?oc=5",
-      "published_at": "Tue, 07 Jul 2026 07:00:00 GMT",
-      "source_name": "qz.com",
+      "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
+      "published_at": "Thu, 14 May 2026 07:00:00 GMT",
+      "source_name": "Outside Magazine",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
-      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
-      "published_at": "Thu, 14 May 2026 07:00:00 GMT",
-      "source_name": "Outside Magazine",
+      "title": "5 camping recipes you'll want to make all summer long - qz.com",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEJFenFFZnlqUDNScklkRHkwWVkxM0RodWFVMzl1QXhyU05EbjRKNjZfZTQxSk9iaTJYaGVhVGZ4LUJMZ2J1S0RTdUgta1hOTGp5bEtfRUlsU3hINXFtb2oxb3BXcnJZeXpDc1pQdUJHSW9talBVY21pQnJIVUJNYnlwV2J4a1k?oc=5",
+      "published_at": "Tue, 07 Jul 2026 07:00:00 GMT",
+      "source_name": "qz.com",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -105,10 +105,10 @@
       "fact_checked": false
     },
     {
-      "title": "Camp cooking: how to cook over a campfire - Advnture",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
-      "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
-      "source_name": "Advnture",
+      "title": "Camp Cooking 101: A Tasty Guide to Cooking While Camping - Reader's Digest",
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9uOUN4RUhDVGJhaTQtZ0RGRnBpa0s3cUNRUldRa283NkNITkZWbDNUYUFTcy05QTMzRVJTVzFTSGE5UEZWYmNPN2dtWnRXaVBQc3c?oc=5",
+      "published_at": "Wed, 13 Mar 2024 07:00:00 GMT",
+      "source_name": "Reader's Digest",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -168,19 +168,19 @@
       "fact_checked": false
     },
     {
-      "title": "The rise of the luxury barbecue: the UK’s new outdoor cooking obsession - The Guardian",
-      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM2VEYkFZTGIxcVpRU2V0X2E1bUwtRVNqUnNBWGtFYmZvcVQzUkY5dXpwdzZ0X0NkMG1QNVVSbmdiT19BeVB1S2ZuZFc3Zmd6bXVNTVJkaE5pZE1WR2F6UzMzWkVDN2tsREtxZDVLbFgwSmZVWTZDRW8zYkRqa1JrcjNKcjA5Tl8xa2hIcmc2OA?oc=5",
-      "published_at": "Fri, 19 Jun 2026 07:00:00 GMT",
-      "source_name": "The Guardian",
+      "title": "14 best pizza ovens for indoor and outdoor cooking - The Independent",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxON01fSkNYMVRIRUQyNTR4ZTJnYVk0RE5aQ0RyM3cwNEhicnV2YXJMOEs1OE92aUFZaE0yTlNTX1l4QXpIUDVsX3ZPa2dhOEJGMjZ3ZmNxVjB3ZDYwVHEwM1dnQW9HTkNiNnRjUzM0OTNnYWxERGplbGNiN3E3SFcybUV5Nmh3Z0RLUG80eWZHSkM4R21FZWZldDRJX1BJekIzX25TVnFPZzlZb2Ra?oc=5",
+      "published_at": "Fri, 07 Aug 2026 07:00:00 GMT",
+      "source_name": "The Independent",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
     },
     {
-      "title": "It was a mouth-watering meat feast at Cheshire's first-ever 'Meat Up' Festival 🥩\n\nThe weekend fest was packed full with live-fire cooking, music, farming, butchery, and camping at the Ashley Showground in Altrincham\n\n#manchestereveningnews ",
-      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPbi0zU2lxbUVPU1V4SThtQ3BrNUJicFpuWlVTazFUcTI3QU5UY0R3MkRwY3hDamJjbGdDOVVaS3VNWGFwME5WYmVzSEM2YWpnUENhSUQzSnBoSVNoMWtMay1PY21YZE1FQm5qR1U5X3ppbUt1R1pnVTkyTmdPNmJOXzZUQXc5YlFYeGFUa1I5YzlTMmRLby00NmhyNlVwYUhmMFpkU0JZQ2Z3MnRpX25PaEJIcFBVenZFTWFhUl90NDNZN2VybFlNUVdiZThTY3JGNmdJaFI1NElpdU5YWWtmRTNOMEY5dw?oc=5",
-      "published_at": "Mon, 03 Aug 2026 07:00:00 GMT",
-      "source_name": "Facebook",
+      "title": "Don’t Buy a Pellet Smoker Before Reading This — Here Are Our 8 Top Picks - Food & Wine",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE95Wk1lN2FoYVN4SUdxRXJ2TXBjUS1TUTNyYUZ6bmV1bWZCSkFlTVVSMnhrQ2doNW5oN3R2SUN5dWdZNVBEbERPWkUwVWVDeTVNbXlFQlRqdnI5NV9FM2hFRDNWM1hiaDBxYjNtU2VLS2s0UQ?oc=5",
+      "published_at": "Tue, 20 Oct 2026 07:00:00 GMT",
+      "source_name": "Food & Wine",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
