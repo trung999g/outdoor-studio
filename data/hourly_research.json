@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-13T17:40:51.814795+00:00",
+  "collected_at": "2026-12-14T07:53:41.108742+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -42,15 +42,6 @@
       "fact_checked": false
     },
     {
-      "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
-      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
-      "published_at": "Thu, 14 May 2026 07:00:00 GMT",
-      "source_name": "Outside Magazine",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "How to Make Tasty Foil Packet Camping Meals – Recipes & Tips - CleverHiker",
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1QTW9nSVBVdzFBbDE1bHVyVTZ2WWNmdUZ6d00wdWNQOUV5cE4tNHloVjFDbjkzbzlWU1daUlVfc2pZeG5YQ0l0YUFLY3c3WXRiMTFzYUdVSzQ3cDVicUJvOWlIWjFySlNsZU82bWNvQ0lfSDd1YWc?oc=5",
       "published_at": "Mon, 02 Feb 2026 08:00:00 GMT",
@@ -60,10 +51,28 @@
       "fact_checked": false
     },
     {
+      "title": "The New Era of Camp Kitchens Includes Chef-Approved Pizza Ovens and Smart Coolers - Outside Magazine",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXUwNUpURU5FSmhIYldfMG9PeVZjbURUMDBUcnRVXzVjRVN5OVBROUpNbmtJTE50OUFRU3NCNFZRYUVEUUhmeXdvaFRzRXUyc0tpdk5ORDlaZGI2cW5KNFlJWGtQSEQyY0xta0J4NXl5cmR6VUJoYUNhb0o0ZnU4ZzdjdlpONkst?oc=5",
+      "published_at": "Thu, 14 May 2026 07:00:00 GMT",
+      "source_name": "Outside Magazine",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
       "title": "Feast on 3 camping-friendly recipes in the great outdoors this summer - WBUR",
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1nbENjSTE2YVJYMFZyamZuVktLdm9weVhzVTBfV3NyRE5TTHliV2xVZlpmdU1PWTJiV0k3Z0dEWHpmTC1zY0NEckNnRTg4YUwxeG9uSjRDYVR5TXVtYzRvMkNXYVQ2Zmljc0RRMDhuQmxsVGZyWnc?oc=5",
       "published_at": "Tue, 08 Aug 2023 07:00:00 GMT",
       "source_name": "WBUR",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
+      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
+      "source_name": "RIOTUS",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -87,10 +96,10 @@
       "fact_checked": false
     },
     {
-      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
-      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
-      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
-      "source_name": "RIOTUS",
+      "title": "Camp cooking: how to cook over a campfire - Advnture",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
+      "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
+      "source_name": "Advnture",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -100,15 +109,6 @@
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
       "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
       "source_name": "The New York Times",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
-      "title": "Camp cooking: how to cook over a campfire - Advnture",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
-      "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
-      "source_name": "Advnture",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -177,10 +177,10 @@
       "fact_checked": false
     },
     {
-      "title": "Do you know your asado from your konro? How to barbecue in 2026 - The Times",
-      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMktzYjdncGxKRU9SX3YwTDVNNlRBaTRfOTlicDcwaVdDVVYwcjNsalBZQlIzeU15THozaVBtR25RM3lqTkVJdXF1elBwQlplN1RJNFRzY3JpM19tanZxSnEwX3gyTkNzOEtLZ1FjYTZMYUhBREpZZjhBWlhNMGtPNVBWTHRWc0JqMUhpMVJZX014SGU1eEpqaVNSR3lNUQ?oc=5",
-      "published_at": "Sat, 04 Apr 2026 07:00:00 GMT",
-      "source_name": "The Times",
+      "title": "Where There’s Smoke, There’s an Open-Fire Wedding Meal - The New York Times",
+      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE15SDRYYVJDOUl1TU9KakdmUjJWUFpDc0lBNHJnQ2pVRmw3cW1pTDlVNXJ4YWloaW1qQ01ZcGhUdHZwMWhGUzd3M1ZGVGJMQlRKTkM4bzVTMlNhQjlwNEpNTjQ4QXhiSHEteW01MGY5cHg2TU1Ld1U4?oc=5",
+      "published_at": "Mon, 19 Jan 2026 08:00:00 GMT",
+      "source_name": "The New York Times",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
