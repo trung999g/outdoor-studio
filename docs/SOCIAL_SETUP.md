@@ -46,13 +46,18 @@ The **dashboard Google login** is separate and uses:
 `https://seuechmkcchugdatufus.supabase.co/auth/v1/callback`.
 Both redirects must be configured for their respective OAuth clients.
 
-## 4. TikTok OAuth app
-1. In https://developers.tiktok.com register the app, activate Login Kit and Content Posting API; request the needed scopes.
-2. Redirect URI: `https://seuechmkcchugdatufus.supabase.co/functions/v1/social-oauth/callback`.
-3. Scopes requested by implementation: `user.info.basic`, `video.publish`, `video.list`.
-4. Save TikTok Client Key and Client Secret in Supabase Edge Functions. Visit Social Config → Save settings → Connect TikTok OAuth.
-5. **Direct Post remains disabled until TikTok app review, creator_info UI and explicit per-video privacy/consent are implemented and tested.** This is intentional: TikTok requires creator info, permission choices and approved `video.publish` scope. Do not assume a connected account means publishing is allowed.
-6. Analytics uses TikTok Display API with approved `video.list` scope and returns counts for user's public videos. It does not expose native retention metrics.
+## 4. TikTok connection and scheduling
+
+1. In [TikTok for Developers](https://developers.tiktok.com/), set up an app with Login Kit and Display API for profile and video statistics.
+2. Register this exact web redirect URI in Login Kit.
+   `https://seuechmkcchugdatufus.supabase.co/functions/v1/social-oauth/callback`
+3. Add the approved TikTok app's `TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET` in Supabase Edge Function Secrets. Keep the existing `SOCIAL_TOKEN_ENCRYPTION_KEY` used for connected accounts.
+4. In Outdoor Studio, sign in with Google, open Social Config, and choose **Kết nối OAuth TikTok**. Authorize `user.info.basic` and `video.list` in TikTok.
+5. Save two posting slots in Vietnam time. Upload an MP4 to a video project, then approve the current MP4 on the Dashboard.
+6. From the Studio queue, download the approved MP4 and open [TikTok Studio](https://www.tiktok.com/tiktokstudio/upload). In the eligible TikTok account, upload the MP4, set the caption and privacy, and confirm the schedule with the corresponding time zone.
+7. After TikTok confirms, choose **Ghi nhận đã hẹn lịch** on the queue row. This records your confirmation locally. TikTok Studio handles publication at the time you selected.
+
+TikTok documents its native Video Scheduler for eligible accounts. Its developer guidelines restrict Direct Post to applications intended for a wide audience. See the [native scheduler guide](https://ads.tiktok.com/business/en-US/blog/introducing-video-scheduler-now-you-can-plan-tiktoks-in-advance) and [Content Sharing Guidelines](https://developers.tiktok.com/docs/en/content-sharing-guidelines).
 
 ## 5. YouTube publishing and analytics workflow
 1. Create a studio and video project in the dashboard.
@@ -79,6 +84,6 @@ There is NO guarantee the GitHub scheduler runs at the exact configured minute. 
 - Publishing is disabled by default. All social tokens stay encrypted server-side; do not send secrets to browser.
 - Protect GitHub Actions workflow permissions; only trusted contributors should be able to change workflows/scripts.
 - The basic worker does not guarantee exactly-once delivery if YouTube acknowledges an upload but the database write fails. Do not retry blindly; reconcile YouTube channel upload list before restarting failed jobs.
-- TikTok Direct Post and its public status polling are NOT wired to the scheduled worker yet.
+- The TikTok queue records the owner’s scheduling confirmation. Check TikTok Studio for the actual schedule and outcome.
 - Small files (<50 MB) are feasible with current free-tier storage. Larger videos need a different storage path/provider and a tested resumable upload method.
 - Keep OAuth permissions limited to only what is required and rotate/revoke if compromised.

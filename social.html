@@ -4,7 +4,7 @@
 :root{font-family:Inter,system-ui,sans-serif;color:#eaf2fc;background:#0b1220}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:30px 20px}a{color:#7dd3fc}h1{font-size:30px}h2{font-size:21px;margin:0 0 12px}p{color:#a6b7cb;line-height:1.5}.panel{background:#142135;border:1px solid #2e3f57;border-radius:15px;padding:24px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.tag{display:inline-block;color:#86d4fb;background:#1c3850;padding:5px 9px;border-radius:30px;font-size:12px}.warning{background:#382d24;color:#f9daa2;padding:12px 16px;border-radius:10px}label{display:block;font-size:13px;margin:14px 0 5px;color:#c5d5e9}input,select,textarea{width:100%;padding:11px;border:1px solid #445873;background:#0d192a;color:white;border-radius:10px;font:inherit}textarea{min-height:85px}button{background:#38bdf8;color:#061625;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:750}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263a50;color:#edf5fc;border:1px solid #485f7e}.muted{font-size:12px;color:#93a9c3}.line{border-top:1px solid #36465a;margin:17px 0}.hide{display:none!important}.notice{padding:12px 16px;border-radius:10px;background:#23435a;margin:16px 0}.error{background:#512b36;color:#ffd2d7}@media(max-width:700px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <div class="flex"><a href="./">← Dashboard</a><div class="tag">ONE NICHE · SOCIAL CONFIG</div></div>
-<h1>Ngách duy nhất & Social Publishing</h1><p>Nghiên cứu ý tưởng riêng dựa trên một nguồn tham chiếu và chuẩn bị lịch đăng YouTube Shorts / TikTok. Chưa kích hoạt tự động tải lên hoặc đăng công khai.</p>
+<h1>Ngách duy nhất & Social Publishing</h1><p>Quản lý ngách và khung giờ đăng. Với TikTok, tải MP4 đã duyệt từ hàng đợi và đặt lịch trong TikTok Studio.</p>
 <div id="notice" class="notice hide" role="status"></div>
 <div id="login" class="panel"><h2>Cần đăng nhập</h2><p>Cấu hình và lịch đăng sẽ được lưu riêng theo tài khoản Supabase của bạn.</p><button id="loginButton">Đăng nhập Google</button></div>
 <div id="app" class="hide">
@@ -29,25 +29,24 @@
 <button type="submit">Lưu cấu hình YouTube</button><div class="flex" style="margin-top:14px"><button type="button" class="secondary" id="connectYoutube">Kết nối OAuth YouTube</button><button type="button" class="secondary" id="enableYoutube">Bật đăng công khai video đã duyệt</button></div><p class="muted" id="youtubeEnabled">Tự động đăng: Tắt</p>
 </form></section>
 <section class="panel"><div class="flex"><h2>TikTok</h2><span class="tag" id="tiktokStatus">Chưa kết nối</span></div>
-<p class="muted">Thử nghiệm thời gian theo múi giờ khán giả; điều chỉnh dựa trên TikTok Analytics thay vì các công thức viral chung.</p>
+<p id="tiktokProfile" class="muted" hidden></p><p class="muted">Kết nối OAuth để xác minh hồ sơ. TikTok Studio xử lý việc hẹn giờ đăng.</p>
 <form data-platform="tiktok">
-<div id="tiktokManualLabel"><label>Nhãn tài khoản TikTok (chỉ sử dụng trước khi kết nối)</label><input name="account" maxlength="120" placeholder="@tai-khoan-cua-ban"/></div>
-<label>Khung giờ thử nghiệm 1 · GMT+7</label><input name="slot1" type="time" value="11:30" required/>
-<label>Khung giờ thử nghiệm 2 · GMT+7</label><input name="slot2" type="time" value="20:00" required/>
-<label>Chế độ</label><input disabled value="Chuẩn bị lịch / chưa đăng tự động"/>
-<p class="muted">Direct Post đòi hỏi quyền video.publish, xác nhận của chủ tài khoản và kiểm duyệt ứng dụng để đăng công khai.</p>
-<button type="submit">Lưu cấu hình TikTok</button><div class="flex" style="margin-top:14px"><button type="button" class="secondary" id="connectTikTok">Kết nối OAuth TikTok</button></div><p class="muted">TikTok Direct Post chưa bật: cần kiểm duyệt app và xác nhận quyền riêng tư.</p>
+<div id="tiktokManualLabel"><label for="tiktokAccount">Nhãn tài khoản TikTok (chỉ sử dụng trước khi kết nối)</label><input id="tiktokAccount" name="account" maxlength="120" placeholder="@tai-khoan-cua-ban"/></div>
+<label for="tiktokSlot1">Khung giờ 1 · GMT+7</label><input id="tiktokSlot1" name="slot1" type="time" value="11:30" required/>
+<label for="tiktokSlot2">Khung giờ 2 · GMT+7</label><input id="tiktokSlot2" name="slot2" type="time" value="20:00" required/>
+<p class="muted">Khung giờ lưu theo giờ Việt Nam. Chọn cùng ngày, giờ và múi giờ khi hẹn lịch trong TikTok Studio.</p>
+<button type="submit">Lưu cấu hình TikTok</button><div class="flex" style="margin-top:14px"><button type="button" class="secondary" id="connectTikTok">Kết nối OAuth TikTok</button><a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener noreferrer">Mở TikTok Studio</a></div>
 </form></section>
 </div>
 <section class="panel">
 <h2>Lịch đăng cố định — tự xếp video sau khi duyệt</h2>
-<div class="warning">Bạn chỉ cấu hình giờ đăng một lần ở YouTube và TikTok bên trên. Khi video hoàn thành có bản MP4 và được duyệt xuất bản trên Dashboard, hệ thống tự xếp vào ô giờ còn trống theo thứ tự. Không cần chọn từng video hoặc ngày đăng.</div>
-<p class="muted">Mỗi slot tối đa một video cho mỗi nền tảng. Múi giờ Asia/Ho_Chi_Minh. Nếu chưa có video thì slot để trống; không đăng lại video cũ. Worker YouTube kiểm tra mỗi 30 phút, vì vậy thời gian thực tế có thể trễ so với giờ đặt. TikTok chưa có worker đăng công khai.</p>
+<div class="warning">Khi MP4 được duyệt xuất bản trên Dashboard, Outdoor Studio gợi ý ô giờ trống. Với mỗi video TikTok, tải MP4 bên dưới rồi hẹn giờ trong TikTok Studio.</div>
+<p class="muted">Mỗi slot tối đa một video cho mỗi nền tảng. Múi giờ Asia/Ho_Chi_Minh. Nếu chưa có video thì slot để trống; không đăng lại video cũ. Sau khi TikTok Studio xác nhận lịch, bấm Ghi nhận đã hẹn lịch để theo dõi trong Outdoor Studio.</p>
 <div id="queue" class="panel" style="background:#0d192a"><p class="muted">Đang tải lịch tự động…</p></div>
 <p class="muted"><a href="./analytics.html">Xem hiệu suất đăng bài</a> · <a href="./">Duyệt video ở Dashboard</a></p>
 </section>
 <section class="panel"><h2>Tài liệu kết nối chính thức</h2>
-<p><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud OAuth credentials</a> · <a href="https://developers.google.com/youtube/v3/docs/videos/insert" target="_blank" rel="noopener noreferrer">YouTube upload API</a> · <a href="https://developers.tiktok.com/products/content-posting-api/" target="_blank" rel="noopener noreferrer">TikTok Content Posting API</a></p>
+<p><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud OAuth credentials</a> · <a href="https://developers.google.com/youtube/v3/docs/videos/insert" target="_blank" rel="noopener noreferrer">YouTube upload API</a> · <a href="https://developers.tiktok.com/products/content-posting-api/" target="_blank" rel="noopener noreferrer">TikTok Content Posting API</a> · <a href="https://ads.tiktok.com/business/en-US/blog/introducing-video-scheduler-now-you-can-plan-tiktoks-in-advance" target="_blank" rel="noopener noreferrer">Hướng dẫn hẹn giờ TikTok</a></p>
 <p class="muted">Nên triển khai OAuth callback phía máy chủ, mã hóa refresh tokens và quản lý việc đồng ý xuất bản trước mỗi video. Không lưu tokens hoặc secrets trong browser hay bảng cấu hình công khai.</p>
 </section>
 </div></main>
@@ -75,10 +74,99 @@ async function reload(){
  if(n){$('nicheLabel').value=n.niche_label;$('nicheInstructions').value=n.instructions}
  const byPlatform=Object.fromEntries(settings.map(x=>[x.platform,x]));settingsByPlatform=byPlatform;showYoutubeProfile(byPlatform.youtube);$('youtubeManualLabel').classList.toggle('hide',byPlatform.youtube?.connection_status==='connected');$('tiktokManualLabel').classList.toggle('hide',byPlatform.tiktok?.connection_status==='connected');$('youtubeEnabled').textContent='Đăng công khai tự động sau khi duyệt: '+(byPlatform.youtube?.enabled?'Bật':'Tắt');$('enableYoutube').textContent=byPlatform.youtube?.enabled?'Tắt đăng tự động':'Bật đăng công khai video đã duyệt';
  for(const f of forms){const platform=f.dataset.platform,c=byPlatform[platform];if(!c)continue;f.elements.account.value=c.account_handle||'';f.elements.slot1.value=c.posting_times?.[0]||'12:00';f.elements.slot2.value=c.posting_times?.[1]||'19:00';showText($(platform+'Status'),c.connection_status==='connected'?'Kết nối tài khoản':'Chưa kết nối')}
+ const tiktok=byPlatform.tiktok;
+ const profile=$('tiktokProfile');
+ profile.hidden=tiktok?.connection_status!=='connected';
+ profile.textContent=tiktok?.channel_title?'Hồ sơ TikTok đã xác minh · '+tiktok.channel_title:'OAuth TikTok đã kết nối.';
  const lookup=Object.fromEntries(v.map(x=>[x.id,x.title]));const area=$('queue');area.replaceChildren();
- if(!s.length){area.textContent='Chưa có video được duyệt để xếp lịch. Khi duyệt bản MP4 hoàn thành, lịch sẽ tự xuất hiện tại đây.';return}for(const row of s){const p=document.createElement('p');const date=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'medium',timeStyle:'short'}).format(new Date(row.scheduled_for));p.textContent=(lookup[row.video_id]||'Video')+' · '+row.platform+' · '+date+' · '+row.status;area.append(p)}
+ if(!s.length){
+  area.textContent='Chưa có video được duyệt để xếp lịch. Khi duyệt bản MP4 hoàn thành, lịch sẽ tự xuất hiện tại đây.';
+  return;
+ }
+ const dateFormat=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'medium',timeStyle:'short'});
+ for(const row of s){
+  const panel=document.createElement('div');
+  const label=document.createElement('p');
+  const date=new Date(row.scheduled_for);
+  let status=row.status;
+  if(row.platform==='tiktok'&&row.status==='draft')status='Chờ đặt lịch trên TikTok';
+  if(row.platform==='tiktok'&&row.status==='queued')status='Đã ghi nhận hẹn lịch trên TikTok';
+  label.textContent=(lookup[row.video_id]||'Video')+' · '+row.platform+' · '+dateFormat.format(date)+' · '+status;
+  panel.append(label);
+  if(row.platform==='tiktok'&&row.status==='draft'){
+   const actions=document.createElement('div');
+   actions.className='flex';
+   const download=document.createElement('button');
+   download.type='button';
+   download.className='secondary';
+   download.textContent='Tải MP4 đã duyệt';
+   download.onclick=()=>downloadTikTokRender(row.video_id,download);
+   const launch=document.createElement('a');
+   launch.href='https://www.tiktok.com/tiktokstudio/upload';
+   launch.target='_blank';
+   launch.rel='noopener noreferrer';
+   launch.textContent='Mở trình hẹn giờ TikTok';
+   const record=document.createElement('button');
+   record.type='button';
+   record.className='secondary';
+   record.textContent='Ghi nhận đã hẹn lịch';
+   record.onclick=()=>recordTikTokSchedule(row,record);
+   actions.append(download,launch,record);
+   panel.append(actions);
+  }
+  area.append(panel);
+ }
 }
-async function save(task){try{await task();await reload();alertText('Đã lưu cấu hình. Video đã duyệt sẽ tự xếp lịch; chỉ đăng khi OAuth đã kết nối và bật xuất bản.')}catch(e){alertText('Không lưu được: '+e.message,true)}}
+async function approvedRender(videoId){
+ const [approval,asset]=await Promise.all([
+  ensure(db.from('approvals').select('decision,decided_at,created_at').eq('owner_id',user.id).eq('video_id',videoId)
+   .eq('stage','publish').order('created_at',{ascending:false}).limit(1).maybeSingle()),
+  ensure(db.from('video_assets').select('storage_path,created_at').eq('owner_id',user.id).eq('video_id',videoId)
+   .eq('asset_type','render').order('created_at',{ascending:false}).limit(1).maybeSingle()),
+ ]);
+ if(approval?.decision!=='approved')throw Error('Video cần được duyệt xuất bản trên Dashboard.');
+ const prefix='video-renders/'+user.id+'/'+videoId+'/';
+ const storagePath=asset?.storage_path;
+ if(typeof storagePath!=='string'||!storagePath.startsWith(prefix)||!storagePath.endsWith('.mp4')){
+  throw Error('Chưa có bản MP4 hợp lệ trong kho video của Studio.');
+ }
+ const decidedAt=Date.parse(approval.decided_at||approval.created_at);
+ const renderedAt=Date.parse(asset.created_at);
+ if(!Number.isFinite(decidedAt)||!Number.isFinite(renderedAt)||decidedAt<renderedAt){
+  throw Error('Bản MP4 mới nhất cần được duyệt trên Dashboard.');
+ }
+ return storagePath.slice('video-renders/'.length);
+}
+async function downloadTikTokRender(videoId,button){
+ button.disabled=true;
+ try{
+  const path=await approvedRender(videoId);
+  const blob=await ensure(db.storage.from('video-renders').download(path));
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='outdoor-studio-'+videoId+'.mp4';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(error){alertText(error.message,true)}
+ finally{button.disabled=false}
+}
+async function recordTikTokSchedule(row,button){
+ if(!confirm('Bạn đã xác nhận lịch của video này trong TikTok Studio với thời gian hiển thị?'))return;
+ button.disabled=true;
+ try{
+  await approvedRender(row.video_id);
+  const saved=await ensure(db.from('scheduled_posts').update({status:'queued'}).eq('id',row.id)
+   .eq('owner_id',user.id).eq('platform','tiktok').eq('status','draft').select('id').maybeSingle());
+  if(!saved)throw Error('Lịch đã thay đổi. Làm mới và kiểm tra lại.');
+  await reload();
+  alertText('Đã ghi nhận lịch TikTok do bạn xác nhận.');
+ }catch(error){alertText(error.message,true)}
+ finally{button.disabled=false}
+}
+async function save(task){try{await task();await reload();alertText('Đã lưu cấu hình Studio.')}catch(e){alertText('Không lưu được: '+e.message,true)}}
 $('nicheForm').onsubmit=e=>{e.preventDefault();save(()=>ensure(db.from('niche_profile').upsert({owner_id:user.id,reference_url:'https://www.tiktok.com/@mikema.onl',niche_label:$('nicheLabel').value.trim(),instructions:$('nicheInstructions').value.trim()},{onConflict:'owner_id'})))};
 for(const f of forms)f.onsubmit=e=>{e.preventDefault();const platform=f.dataset.platform;save(()=>edgeCall('social-control',{platform,action:'save',account_handle:f.elements.account.value.trim(),posting_times:[f.elements.slot1.value,f.elements.slot2.value]}))};
 async function edgeCall(functionName,payload){const {data:{session}}=await db.auth.getSession();if(!session)throw Error('Phiên đăng nhập đã hết hạn');const response=await fetch('https://seuechmkcchugdatufus.supabase.co/functions/v1/'+functionName,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':'sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw Error(data.error==='setup_required'?'OAuth chưa được cấu hình trên máy chủ: '+(data.missing||[]).join(', '):data.error||'Lỗi backend');return data}
