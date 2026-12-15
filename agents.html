@@ -87,7 +87,7 @@ async function researchSnapshot(){
    $('flowStamp').textContent=when;
  }catch{
    const current=liveJobs.some(j=>findNode(j.stage)==='research'&&isRunning(j));setNode('research',current?'Đang thu thập · job đã ghi nhận':'Chưa có snapshot thực tế',current,false,false,!current);
-   $('hourly').textContent='Chưa có bản ghi thu thập thành công. Kiểm tra GitHub Actions.';
+   $('hourly').textContent='Chưa có bản ghi thu thập thành công. Đang chờ xác định ngách mới.';
  }
  try{const r=await fetch('./data/pipeline_status.json',{cache:'no-store'});if(r.ok)creative=await r.json()}catch{}
  const trace=$('flowTrace');trace.replaceChildren();
@@ -100,7 +100,7 @@ async function researchSnapshot(){
  }
  add('01 · DISCOVER',research?'COMPLETED':'NOT VERIFIED',research?(research.items||[]).length+' tín hiệu RSS từ nguồn công khai':'chưa có lượt chạy thành công','./research-feed.html');
  const creativeState=creative?.status||'not_started';
- const scriptJobs=liveJobs.filter(j=>findNode(j.stage)==='creative');const running=scriptJobs.some(isRunning);add('02 · CHATGPT TASK',running?'RUNNING':scriptJobs[0]?.status?.toUpperCase()||'SCHEDULED',scriptJobs.length?'Job gần nhất · '+new Date(scriptJobs[0].updated_at).toLocaleString('vi-VN'):'Lịch mỗi giờ · chưa có telemetry xác minh','./creative-library.html');
+ const scriptJobs=liveJobs.filter(j=>findNode(j.stage)==='creative');const running=scriptJobs.some(isRunning);add('02 · CHATGPT TASK',running?'RUNNING':scriptJobs[0]?.status?.toUpperCase()||'PAUSED',scriptJobs.length?'Job gần nhất · '+new Date(scriptJobs[0].updated_at).toLocaleString('vi-VN'):'Đang chờ phân tích clip mẫu','./creative-library.html');
  function actualStage(label,id,defaultMessage){
    const jobs=liveJobs.filter(j=>findNode(j.stage)===id);
    const recent=jobs[0];

@@ -12,7 +12,7 @@ Reviewed on 2026-12-01. This file preserves project knowledge for future chats. 
 **ychoi-kr/claude-ffmpeg-skill** is a practical FFmpeg command cookbook (FFmpeg >=4): MP4/WebM/MOV conversion, H.264/AAC, crop/padding to portrait 9:16, CRF compression, concatenation via demuxer/filter, thumbnails, subtitles, GIF palette, audio extraction/mixing and social export. Prefer stream copy only where streams are compatible; for web MP4 use faststart when appropriate. Platform length/size examples are not current authoritative platform limits.
 
 ## Outdoor Studio architecture decision
-Single niche reference: https://www.youtube.com/@ashkan.a.k.1/shorts . Research format only; create original content and do not copy others' footage.
+Single niche reference: https://www.tiktok.com/@mikema.onl . Research format only; create original content and do not copy others' footage.
 
 Story/script -> scene clips and narration -> isolated FFmpeg render worker -> private MP4 -> technical/visual QC -> human approval -> automatically allocated daily publishing slot -> authorized YouTube/TikTok worker -> first-party analytics.
 

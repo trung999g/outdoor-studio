@@ -10,22 +10,15 @@
 <section class="panel"><h2>1. Nguồn và ý tưởng câu chuyện mới</h2>
 <form id="form">
 <div class="grid">
-<div><label for="sourceUrl">URL video tham chiếu</label><input id="sourceUrl" type="url" maxlength="2048" required value="https://www.tiktok.com/@tftk007/video/7619192848109276430"/></div>
-<div><label for="sourceTitle">Tên tham chiếu</label><input id="sourceTitle" maxlength="180" value="Outdoor Cooking / Forest ASMR"/></div>
-<div><label for="niche">Ngách nội dung</label><input id="niche" maxlength="160" required value="Outdoor Cooking ASMR"/></div>
-<div><label for="storyTitle">Tên câu chuyện mới</label><input id="storyTitle" maxlength="180" required value="Nướng sườn bò bằng bếp củi giữa thiên nhiên"/></div>
+<div><label for="sourceUrl">URL video tham chiếu</label><input id="sourceUrl" type="url" maxlength="2048" required placeholder="https://www.tiktok.com/@mikema.onl/video/…"/></div>
+<div><label for="sourceTitle">Tên tham chiếu</label><input id="sourceTitle" maxlength="180" placeholder="@mikema.onl"/></div>
+<div><label for="niche">Ngách nội dung</label><input id="niche" maxlength="160" required/></div>
+<div><label for="storyTitle">Tên câu chuyện mới</label><input id="storyTitle" maxlength="180" required/></div>
 </div>
-<label for="premise">Mục tiêu và diễn biến câu chuyện mới</label><textarea id="premise" maxlength="2000" required>Người đầu bếp chuẩn bị món sườn bò từ nguyên liệu thô, dựng bếp có kiểm soát, sơ chế, nướng, hoàn thiện món ăn rồi thưởng thức.</textarea>
-<label for="actions">Các bước hành động theo trình tự (mỗi dòng một bước)</label><textarea id="actions" rows="7" maxlength="6000" required>Chuẩn bị thịt, rau, gia vị và dụng cụ trên bàn gỗ
-Sơ chế rau và thấm khô thịt
-Ướp sườn bò với gia vị đã chuẩn bị
-Chuẩn bị bếp củi có kiểm soát, chờ than phù hợp
-Đặt sườn bò lên vỉ, nướng và trở theo diễn biến
-Kiểm tra nhiệt độ thích hợp, cho thịt nghỉ
-Cắt và bày món ăn cùng rau
-Thưởng thức và dập tắt bếp an toàn</textarea>
-<label for="observations">Quan sát có timestamp từ video gốc (tùy chọn, mỗi dòng: 00:10 | mô tả đã trực tiếp nhìn/nghe)</label><textarea id="observations" rows="4" maxlength="6000" placeholder="00:12 | cận cảnh tay đặt nguyên liệu; ghi chỉ khi thực sự quan sát được"></textarea>
-<label for="environment">Character / Environment Bible</label><textarea id="environment" maxlength="1800">Một đầu bếp duy nhất, áo khoác màu nâu, bàn gỗ mộc, bếp củi cố định ngoài trời, ánh sáng ban ngày. Giữ nguyên vỉ, dao, kẹp và nguyên liệu qua các cảnh.</textarea>
+<label for="premise">Mục tiêu và diễn biến câu chuyện mới</label><textarea id="premise" maxlength="2000" required></textarea>
+<label for="actions">Các bước hành động theo trình tự (mỗi dòng một bước)</label><textarea id="actions" rows="7" maxlength="6000" required></textarea>
+<label for="observations">Quan sát có timestamp từ video gốc (tùy chọn, mỗi dòng: 00:10 | mô tả đã trực tiếp nhìn/nghe)</label><textarea id="observations" rows="4" maxlength="6000" placeholder="00:12 | mô tả khung hình hoặc âm thanh quan sát được"></textarea>
+<label for="environment">Character / Environment Bible</label><textarea id="environment" maxlength="1800"></textarea>
 <div class="row" style="margin-top:16px"><button type="button" id="generate">Tạo Story Blueprint + Shot Prompts</button><button type="submit" class="secondary" id="save" disabled>Lưu vào Outdoor Studio</button></div>
 </form></section>
 <section class="panel"><div class="row"><h2>2. Production-ready Blueprint</h2><button type="button" class="secondary" id="copy" disabled>Sao chép JSON</button></div>
@@ -47,7 +40,7 @@ function makeBlueprint(){
  const observations=$('observations').value.split('\n').map(clean).filter(Boolean).map((line,i)=>{const m=/^(\d{1,2}:\d{2}(?::\d{2})?)\s*\|\s*(.+)$/.exec(line);if(!m)throw Error('Sai định dạng quan sát dòng '+(i+1)+'. Hãy dùng 00:10 | mô tả.');return {timestamp:m[1],description:m[2],origin:'user_supplied_unverified'}});
  const bible=clean($('environment').value);let previous='Nguyên liệu thô, đầu bếp và dụng cụ sẵn sàng';
  const storyboard=actions.map((action,i)=>{const beatId='B'+String(i+1).padStart(2,'0'),shotId=beatId+'-S01';const stateAfter='Hoàn thành: '+action;const camera=i===0?'Wide establishing shot':i===actions.length-1?'Medium closing shot':i%2===0?'Tight detail close-up':'Over-the-shoulder medium close-up';
- const shot={shot_id:shotId,story_beat_id:beatId,estimated_seconds:8,story_action:action,camera,subject_consistency:bible,state_before:previous,state_after:stateAfter,audio_cues:['ambient outdoor sound','realistic diegetic action audio'],prompt:'Original cinematic photorealistic outdoor cooking, vertical 9:16, '+camera+'. '+action+'. '+bible+'. Maintain continuity from previous shot. Single clear action. No text, logos, or source video imitation.',reference_evidence:'not_verified',requires_visual_review:true};previous=stateAfter;return {story_beat_id:beatId,story_goal:action,shots:[shot]}})
+ const shot={shot_id:shotId,story_beat_id:beatId,estimated_seconds:8,story_action:action,camera,subject_consistency:bible,state_before:previous,state_after:stateAfter,audio_cues:['scene ambience','realistic diegetic action audio'],prompt:'Original scene, vertical 9:16, '+camera+'. '+action+'. '+bible+'. Maintain continuity from previous shot. Single clear action. No text, logos, or source video imitation.',reference_evidence:'not_verified',requires_visual_review:true};previous=stateAfter;return {story_beat_id:beatId,story_goal:action,shots:[shot]}})
  const warnings=[];storyboard.forEach((beat,i)=>{if(!beat.shots?.length)warnings.push(beat.story_beat_id+' thiếu shot');if(i&&beat.shots[0].state_before!==storyboard[i-1].shots.at(-1).state_after)warnings.push(beat.story_beat_id+' continuity mismatch')});
  sourceMeta={source_url:url.href,source_title:clean($('sourceTitle').value),niche,evidence_level:observations.length?'user_observations':'metadata_only',observations};
  blueprint={schema_version:'outdoor-storyboard-v1',original_content:true,reference:{url:url.href,analysis_verified:false,evidence_level:sourceMeta.evidence_level,observations},story:{title,premise,niche,character_environment_bible:bible},storyboard,continuity_report:{structural_validation:warnings.length===0?'pass':'needs_revision',warnings,visual_validation:'pending',audio_validation:'pending',reference_frame_analysis:'not_performed'},production:{aspect_ratio:'9:16',render_status:'not_started',estimated_duration_seconds:storyboard.length*8,shot_count:storyboard.length}};
