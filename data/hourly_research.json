@@ -1,6 +1,6 @@
 {
   "schema_version": "outdoor-hourly-research-v1",
-  "collected_at": "2026-12-14T07:53:41.108742+00:00",
+  "collected_at": "2026-12-15T05:06:59.403946+00:00",
   "niche": "Outdoor Cooking ASMR",
   "status": "signals_collected",
   "production_fit_status": "needs_editorial_review",
@@ -69,15 +69,6 @@
       "fact_checked": false
     },
     {
-      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
-      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
-      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
-      "source_name": "RIOTUS",
-      "matched_query": "outdoor cooking campfire recipe",
-      "evidence_level": "rss_metadata_only",
-      "fact_checked": false
-    },
-    {
       "title": "Here’s Why the Dutch Oven Is Still the Single Greatest Tool in Outdoor Cooking - Outdoor Life",
       "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MOUdIY1pGckdPTHBXMldTdXotT1BQUVA5c3BOQ1lBdVktX0lESHBDdXB2cTdBN3VGLVU5ZkM4aWtiRVFFdzdMMWx4WmlLaGNjcTVuSnFwY1FBbmtRV3NockJ3ekNJYkNVSGxGNWd0WlV1Zw?oc=5",
       "published_at": "Mon, 05 Oct 2026 07:00:00 GMT",
@@ -96,10 +87,10 @@
       "fact_checked": false
     },
     {
-      "title": "Camp cooking: how to cook over a campfire - Advnture",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE00QXFZeU55XzRWVWFudW9ya0xRQ2ZFMG41YVkwLW12bDVxbF9XMmFhRW5BU21tMkZKSHFsWEpaaGMySndVdEU3eDFkTXVXc2k4TXRYelZ2bGhlUEgxWlNKU0JR?oc=5",
-      "published_at": "Wed, 03 Apr 2024 07:00:00 GMT",
-      "source_name": "Advnture",
+      "title": "Let’s Eat! Here are All the Recipes from ‘Laid-Back Camp’ (aka ‘Yuru Camp’) - RIOTUS",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR29SRFctekIxUHpCVTBoQ3o0MDZINjhyNnliLXZCU3Q5UjYtaFdZY0JhU3R5QzdIT1paTmlDTnhHalBqUFlOLVN2RWg3N0xfSkZzN0xGalNtQTBoMVdpRHZLcXgzMnMwZTFjTDN1eHZuamhuQXMtd0paYWZ3NEotR3lxendGZV8wTmVRc0FldU1MOVJIQ0gtV3lHbWIyMkJE?oc=5",
+      "published_at": "Fri, 20 Sep 2024 07:00:00 GMT",
+      "source_name": "RIOTUS",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -109,6 +100,15 @@
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2ZjVE9LQXg3azc3Qm52Tk1XMEJXalBuOUhKcU1KQTRVblNEWm1uVHlvVnpMWUplQmY0dUo5TzhOLVpfajRJSlVSbVE1UFJTOEppUlRubXUzV2FYT0ZxMmtpVUd2cGFqQTlxVUdvaDUwUXdKUkRvOFBvOWg4U1ZrcEpoNVF4NkE?oc=5",
       "published_at": "Thu, 07 Jul 2022 07:00:00 GMT",
       "source_name": "The New York Times",
+      "matched_query": "outdoor cooking campfire recipe",
+      "evidence_level": "rss_metadata_only",
+      "fact_checked": false
+    },
+    {
+      "title": "Campfire Book Review: Chris Nuttall-Smith Teaches Us To Cook It Wild - Paddling Magazine",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPeGlyZUZTRE1udkZuRnpQdmtfMlJ0SDZjVDhQaERQajAtc29yNWNJWFNuNnIzNXJGdjZIZ0tHNTdVRXVJN2xJSFlEemNfM3FRWFo2Q2o1Y3NCVndTVlJqX0NDS0RoMF83TW04NmdhNDg?oc=5",
+      "published_at": "Thu, 22 Jun 2023 07:00:00 GMT",
+      "source_name": "Paddling Magazine",
       "matched_query": "outdoor cooking campfire recipe",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
@@ -177,10 +177,10 @@
       "fact_checked": false
     },
     {
-      "title": "Where There’s Smoke, There’s an Open-Fire Wedding Meal - The New York Times",
-      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE15SDRYYVJDOUl1TU9KakdmUjJWUFpDc0lBNHJnQ2pVRmw3cW1pTDlVNXJ4YWloaW1qQ01ZcGhUdHZwMWhGUzd3M1ZGVGJMQlRKTkM4bzVTMlNhQjlwNEpNTjQ4QXhiSHEteW01MGY5cHg2TU1Ld1U4?oc=5",
-      "published_at": "Mon, 19 Jan 2026 08:00:00 GMT",
-      "source_name": "The New York Times",
+      "title": "Long Weekend opening this week with live fire cooking and huge outdoor play area - Houston Chronicle",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUzhXYTNNUHhDVVN1U1ZIRHAzNzZGZVRjcmJaUHdvVGc3REU2NXNPVlRsZzdNVVpUaDBIb1p4WDNXaGhyZS16RDg1TVhaeEdHcHk5SnFLZkRoY2JIY3dOTDZRTmFrcXB1ZGJPdUZObDVsSzcyM3NQYnd2V3hxZFF3ZUZ4XzBHLUh5X1ZxUXAyZXBqUnZmamtmdndYRGFlejk3TUI0Wg?oc=5",
+      "published_at": "Mon, 02 Mar 2026 08:00:00 GMT",
+      "source_name": "Houston Chronicle",
       "matched_query": "wood fire cooking outdoor food",
       "evidence_level": "rss_metadata_only",
       "fact_checked": false
