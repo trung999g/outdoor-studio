@@ -1,4 +1,49 @@
 {
-  "items": [],
-  "status": "awaiting_reference"
+  "schema_version": "outdoor-hourly-research-v1",
+  "collected_at": "2026-12-15T08:03:30Z",
+  "niche": "Truyện kinh dị Việt kể bằng ảnh",
+  "status": "editorial_curated",
+  "items": [
+    {
+      "title": "Hắc Bạch Vô Thường · Phần 1",
+      "source_url": "https://www.tiktok.com/@mikema.onl/photo/7717418558954769682",
+      "source_name": "Mị Kể Ma · TikTok",
+      "source_type": "public_web",
+      "observed_at": "2026-12-15T08:03:30Z",
+      "observed_metadata": "Đã xem bộ 16 ảnh dọc 4:5. Hook đẩy nhân vật vào hiểm cảnh trước khi giải thích. Bài ghim hiển thị 585,6 nghìn lượt xem trên hồ sơ lúc quan sát."
+    },
+    {
+      "title": "Chung cư cũ · Phần 1",
+      "source_url": "https://www.tiktok.com/@mikema.onl/photo/7718209466457459986",
+      "source_name": "Mị Kể Ma · TikTok",
+      "source_type": "public_web",
+      "observed_at": "2026-12-15T08:03:30Z",
+      "observed_metadata": "Đã đối chiếu tiêu đề, định dạng ảnh và 41 nghìn lượt xem hiển thị trên hồ sơ. Tín hiệu cho hướng kinh dị đô thị với một đạo cụ bất thường."
+    },
+    {
+      "title": "Đường đê làng Vĩnh · Phần 1",
+      "source_url": "https://www.tiktok.com/@mikema.onl/photo/7718205973353090311",
+      "source_name": "Mị Kể Ma · TikTok",
+      "source_type": "public_web",
+      "observed_at": "2026-12-15T08:03:30Z",
+      "observed_metadata": "Đã đối chiếu tiêu đề, định dạng ảnh và 10,2 nghìn lượt xem hiển thị trên hồ sơ. Tín hiệu cho hướng chuyện làng quê gắn với giờ cấm."
+    },
+    {
+      "title": "Bến Thủy Khẩu · Phần 1",
+      "source_url": "https://www.tiktok.com/@mikema.onl/photo/7717768585753677064",
+      "source_name": "Mị Kể Ma · TikTok",
+      "source_type": "public_web",
+      "observed_at": "2026-12-15T08:03:30Z",
+      "observed_metadata": "Đã đối chiếu tiêu đề, định dạng ảnh và 20,3 nghìn lượt xem hiển thị trên hồ sơ. Tín hiệu cho hướng truyện dân gian có địa điểm đặc trưng."
+    },
+    {
+      "title": "Ma giấu · Hoạt hình kinh dị",
+      "source_url": "https://www.tiktok.com/@chuyenmadungke/video/7694812316805729556",
+      "source_name": "Chuyện Ma Đừng Kể · TikTok",
+      "source_type": "public_web",
+      "observed_at": "2026-12-15T08:03:30Z",
+      "observed_metadata": "Hồ sơ xác nhận video hoạt hình truyện kinh dị có hook dạng điều cấm. Đây là một ví dụ cùng đề tài ở định dạng video."
+    }
+  ],
+  "source_limitations": "Lượt xem là số công khai của từng bài tại thời điểm quan sát. Chưa có dữ liệu để ước lượng quy mô ngách hoặc tỷ lệ giữ chân."
 }

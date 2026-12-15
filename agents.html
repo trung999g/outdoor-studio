@@ -17,12 +17,12 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 .node.active{overflow:hidden}.node.active:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#35d6ae18 48%,transparent 72%);transform:translateX(-100%);animation:agentSweep 2.4s ease-in-out infinite}.node.active .state:before,.log.running .job-label:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#50efc4;margin-right:8px;vertical-align:middle;animation:agentPulse 1.5s ease-out infinite}.node.active strong:after{content:" · LIVE";font-size:10px;color:#67e9c4;letter-spacing:.08em}.log.running{border-left:2px solid #35d6ae;padding-left:10px}.log.running .job-label{color:#67e9c4}.node.stale{border-color:#c59a51}.node.stale .state{color:#e7bd78}.node.completed{border-color:#477a70}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a2b7cf;margin:12px 0 0}.legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--dot)}@keyframes agentSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}@keyframes agentPulse{0%{box-shadow:0 0 0 0 #50efc477}100%{box-shadow:0 0 0 8px #50efc400}}@media(prefers-reduced-motion:reduce){.node.active:before,.node.active .state:before,.log.running .job-label:before{animation:none}.node.active:before{display:none}}
 </style></head><body><main>
 <div class="top"><a href="./">← Outdoor Studio</a><span class="tag">WORKFLOW SYSTEM</span></div>
-<h1>Cloud Research & Creative Pipeline</h1><p>Lịch nghiên cứu và viết kịch bản đang tạm dừng trong lúc chờ phân tích clip mẫu.</p>
+<h1>Cloud Research & Creative Pipeline</h1><p>Lịch tự động đang tạm dừng. Studio có nguồn đã đối chiếu và kịch bản thử.</p>
 <div class="tools"><span id="schedule" class="tag">Nghiên cứu và viết kịch bản · Tạm dừng</span><button id="refresh">↻ Làm mới</button></div>
 <div class="panel"><div class="legend"><span style="--dot:#50efc4">Đang chạy (job xác nhận)</span><span style="--dot:#477a70">Đã hoàn thành</span><span style="--dot:#c59a51">Chậm / chưa xác minh</span><span style="--dot:#ff8b93">Lỗi</span><span style="--dot:#587998">Chờ / tạm hoãn</span></div><div class="diagram">
-<div class="node" id="research"><strong>01 · DISCOVER</strong><small>Tín hiệu nghiên cứu</small><span class="state">Đang chờ xác định ngách mới</span></div>
+<div class="node" id="research"><strong>01 · DISCOVER</strong><small>Tín hiệu nghiên cứu</small><span class="state">Xem nguồn đã đối chiếu</span></div>
 <div class="connector"></div>
-<div class="node" id="creative"><strong>02 · CHATGPT CLOUD SCRIPT WRITER</strong><small>Kịch bản &amp; storyboard</small><span class="state">Đang chờ phân tích clip mẫu</span></div>
+<div class="node" id="creative"><strong>02 · CHATGPT CLOUD SCRIPT WRITER</strong><small>Kịch bản &amp; storyboard</small><span class="state">Xem các bản nháp trong thư viện</span></div>
 <div class="connector"></div>
 <div class="stage">ĐÃ TẠM HOÃN: SẢN XUẤT VIDEO / VOICE</div><div class="split">
 <div class="node" id="visual"><strong>03 · VISUAL · PAUSED</strong><small>Chưa chọn nền tảng cloud</small><span class="state">Chưa có job / cần GPU local</span></div>
@@ -43,7 +43,7 @@ button{background:#24415c;color:white;border:1px solid #53708b;border-radius:9px
 <div class="stats" id="metrics"></div>
 <div class="panel"><div class="tools"><h2 style="font-size:17px">Job activity</h2><span class="tag" id="sync">Chưa cập nhật</span></div><div id="events"></div></div>
 </div>
-<div class="panel"><div class="tools"><strong>Nguồn nghiên cứu</strong><a href="./research-feed.html">Xem các nguồn RSS →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Các worker video và voice được tạm hoãn.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không cần duyệt kịch bản. Kết quả xuất hiện sau khi được lưu vào Supabase.</p></div><div class="panel"><div class="tools"><strong>Nhật ký Cloud Workflow</strong><span class="tag" id="flowStamp">Chưa có lượt chạy</span></div><p class="sub">Trạng thái RSS lấy từ GitHub. Trạng thái job lấy từ Supabase khi đăng nhập. Lịch chạy không đồng nghĩa với job đang thực thi.</p><div id="flowTrace"></div></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
+<div class="panel"><div class="tools"><strong>Nguồn nghiên cứu</strong><a href="./research-feed.html">Xem nguồn nghiên cứu →</a></div><p>Mỗi nguồn có tiêu đề, thời gian và liên kết; đây là tín hiệu nghiên cứu, không phải video đã xem. Các worker video và voice được tạm hoãn.</p></div><div class="panel"><div class="tools"><strong>Thư viện kịch bản &amp; storyboard</strong><a href="./creative-library.html">Mở thư viện →</a></div><p>Chỉ xem đầu ra Creative Agent khi có dữ liệu thực. Không cần duyệt kịch bản. Kết quả xuất hiện sau khi được lưu vào Supabase.</p></div><div class="panel"><div class="tools"><strong>Nhật ký Cloud Workflow</strong><span class="tag" id="flowStamp">Chưa có lượt chạy</span></div><p class="sub">Trạng thái RSS lấy từ GitHub. Trạng thái job lấy từ Supabase khi đăng nhập. Lịch chạy không đồng nghĩa với job đang thực thi.</p><div id="flowTrace"></div></div><div class="panel"><strong>Hourly Research Monitor</strong><p id="hourly">Chưa có bản ghi kết quả từ collector.</p><a href="https://github.com/trung999g/outdoor-studio/actions/workflows/hourly-niche-monitor.yml" target="_blank" rel="noopener noreferrer">Xem lịch chạy GitHub Actions</a></div>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
 const sb=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
@@ -64,7 +64,7 @@ async function refresh(){if(!user)return;
  liveJobs=all;
  for(const id of ['creative','visual','audio','render','quality','publish']){
  const rel=all.filter(x=>findNode(x.stage)===id),active=rel.some(isRunning),bad=!active&&rel[0]?.status==='failed';
- const fallback={creative:'Đang chờ phân tích clip mẫu',visual:'Tạm hoãn',audio:'Tạm hoãn',render:'Tạm hoãn',quality:'Tạm hoãn',publish:'Tạm hoãn'};
+ const fallback={creative:'Xem các bản nháp trong thư viện',visual:'Tạm hoãn',audio:'Tạm hoãn',render:'Tạm hoãn',quality:'Tạm hoãn',publish:'Tạm hoãn'};
  const stale=!active&&['running','processing'].includes(rel[0]?.status);setNode(id,active?'Đang thực thi · job đã ghi nhận':bad?'Job gần nhất lỗi':stale?'Job running cũ · cần xác minh':rel.length?'Job gần nhất: '+rel[0].status:fallback[id],active,bad,!active&&['completed','succeeded','success'].includes(rel[0]?.status),stale);}
  const videos=vids.data||[],pending=videos.filter(x=>['review','ready'].includes(x.status)).length;
  setNode('approval',pending?pending+' dự án ở bước review/ready (chưa xác nhận đủ MP4)':'Chưa có video xác minh chờ duyệt');
@@ -89,7 +89,7 @@ async function researchSnapshot(){
    $('flowStamp').textContent=when;
  }catch{
    const current=liveJobs.some(j=>findNode(j.stage)==='research'&&isRunning(j));setNode('research',current?'Đang thu thập · job đã ghi nhận':'Chưa có snapshot thực tế',current,false,false,!current);
-   $('hourly').textContent='Chưa có bản ghi thu thập thành công. Đang chờ xác định ngách mới.';
+   $('hourly').textContent='Chưa có bản ghi thu thập thành công. Xem nguồn đã đối chiếu.';
  }
  try{const r=await fetch('./data/pipeline_status.json',{cache:'no-store'});if(r.ok)creative=await r.json()}catch{}
  const trace=$('flowTrace');trace.replaceChildren();
@@ -102,7 +102,7 @@ async function researchSnapshot(){
  }
  add('01 · DISCOVER',research?'COMPLETED':'NOT VERIFIED',research?(research.items||[]).length+' tín hiệu RSS từ nguồn công khai':'chưa có lượt chạy thành công','./research-feed.html');
  const creativeState=creative?.status||'not_started';
- const scriptJobs=liveJobs.filter(j=>findNode(j.stage)==='creative');const running=scriptJobs.some(isRunning);add('02 · CHATGPT TASK',running?'RUNNING':scriptJobs[0]?.status?.toUpperCase()||'PAUSED',scriptJobs.length?'Job gần nhất · '+new Date(scriptJobs[0].updated_at).toLocaleString('vi-VN'):'Đang chờ phân tích clip mẫu','./creative-library.html');
+ const scriptJobs=liveJobs.filter(j=>findNode(j.stage)==='creative');const running=scriptJobs.some(isRunning);add('02 · CHATGPT TASK',running?'RUNNING':scriptJobs[0]?.status?.toUpperCase()||'PAUSED',scriptJobs.length?'Job gần nhất · '+new Date(scriptJobs[0].updated_at).toLocaleString('vi-VN'):'Xem các bản nháp trong thư viện','./creative-library.html');
  function actualStage(label,id,defaultMessage){
    const jobs=liveJobs.filter(j=>findNode(j.stage)===id);
    const recent=jobs[0];
