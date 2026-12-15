@@ -1,0 +1,57 @@
+"""Command line: python -m studio <command>"""
+import argparse
+import json
+import sys
+
+import requests
+
+from . import jobs, research, review, short, story
+from .common import STORIES, StudioError, log
+
+
+def show(value):
+    log(json.dumps(value, ensure_ascii=False, indent=1))
+
+
+def check(name):
+    story.load(name)
+    log("Truyện đạt")
+
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    parser = argparse.ArgumentParser(prog="studio", description="Dây chuyền nội dung Outdoor Studio")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    def add(name, function, text, *fields):
+        command = commands.add_parser(name, help=text)
+        for field in fields:
+            command.add_argument(field)
+        command.set_defaults(run=lambda args: function(*(getattr(args, field) for field in fields)))
+
+    add("review", review.serve, "mở trang duyệt bài")
+    add("research", research.run, "tìm và chấm điểm ngách")
+    add("slots", lambda: show(jobs.overview()["slots"]), "xem giờ đăng gợi ý")
+    add("next", lambda: show(jobs.next_job()), "Claude: lấy việc tiếp theo")
+    add("check", check, "Claude: kiểm tra tệp truyện", "story")
+    add("draw", jobs.draw, "Codex: vẽ song song mọi ảnh đang chờ")
+    add("ok", jobs.approve, "Claude: ảnh đạt", "story", "file")
+    add("redo", jobs.redo, "Claude: ảnh lỗi, Codex vẽ lại", "story", "file", "note")
+    add("flag", jobs.flag, "Claude: hết lượt vẽ lại, cho qua kèm cảnh báo", "story", "file", "note")
+    add("release", jobs.release, "Claude: bài đạt kiểm cuối, chuyển chủ kênh duyệt", "story", "index")
+    add("short", short.make, "Claude: tạo bản YouTube Short có nhạc nền", "story", "index")
+    add("posted", jobs.posted, "Claude: đã đăng sau khi chủ kênh đồng ý trong chat", "story", "index", "url")
+    add("stuck", lambda reason: jobs.report(reason, True), "Claude: báo chủ kênh việc đang kẹt", "reason")
+    args = parser.parse_args()
+    STORIES.mkdir(exist_ok=True)
+    args.run(args)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (StudioError, requests.RequestException) as error:
+        # A request error can contain a signed link, so print only its type.
+        print("Dừng: " + (str(error) if isinstance(error, StudioError) else type(error).__name__), file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,14 @@
+{
+  "name": "outdoor-studio-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dựng video 9:16 cho từng bài bằng Remotion. Python chuẩn bị ảnh và props, xem studio/story.py.",
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2"
+  }
+}

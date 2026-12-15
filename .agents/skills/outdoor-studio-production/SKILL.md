@@ -1,25 +1,50 @@
 ---
 name: outdoor-studio-production
-description: Tuyển chọn ngách từ Research Feed và biến ý tưởng của Outdoor Studio thành kịch bản, prompt ảnh, prompt video, phân cảnh và kế hoạch âm thanh có thể dựng. Dùng khi nghiên cứu nội dung, phân tích clip mẫu, cập nhật Creative Library hoặc sửa cảnh quay cho Outdoor Studio.
+description: Chạy dây chuyền tự động của Outdoor Studio (tìm ngách, viết truyện dài, cho Codex vẽ nhân vật, bối cảnh, cảnh và khung video, kiểm duyệt từng ảnh, xuất bài chờ duyệt) hoặc viết, sửa một truyện trong stories/. Dùng cho lần chạy theo lịch và khi chủ kênh nhờ làm truyện mới.
 ---
 
-# Outdoor Studio
+# Vòng chạy
 
-## Chọn nội dung có thể dựng
+Claude viết và kiểm duyệt. Codex vẽ. Hai bên chạy song song: Codex vẽ ở nền trong lúc Claude soát ảnh đã xong.
 
-- Bắt đầu từ Research Feed, nguồn công khai đã thu thập và Creative Library. Loại trùng ý tưởng. Phân biệt nguồn dữ kiện, clip tham khảo cách dựng và chi tiết sáng tạo. RSS là nguồn phát hiện đề tài. Chỉ mô tả khung hình hoặc âm thanh tham chiếu đã trực tiếp kiểm tra.
-- Với mỗi ý tưởng muốn phát triển, ghi một hình ảnh mở cụ thể, chủ thể và bối cảnh có thể giữ đồng nhất, chuyển động quan sát được, kết quả nhìn thấy và điểm cắt hợp lý. Ý tưởng thiếu một mắt xích được giữ ở bước nghiên cứu hoặc đổi góc kể để tạo cảnh có thể sản xuất. Đừng chọn chỉ vì tiêu đề hấp dẫn.
-- Ưu tiên cách thể hiện có căn cứ. Dùng cảnh hành động khi quá trình nhìn thấy được. Nếu câu chuyện dựa vào số liệu, hồ sơ hay sự kiện quá khứ, dùng đồ họa, vật thể minh họa hoặc thẻ tư liệu có ghi nhãn. Không dựng chi tiết phỏng đoán như footage thật.
-- Khi có clip mẫu, ghi mốc, cỡ cảnh, điểm nét, vị trí chủ thể, chuyển động, nhịp cắt, vị trí chữ và âm thanh đã quan sát. Dùng các mốc đó để so bản xuất và sửa đúng đoạn lệch. So đặc điểm cụ thể của từng đoạn thay vì áp một bố cục hoặc bảng màu cho cả video.
+Lặp lại: chạy `python -m studio next`, làm đúng việc nó trả về, rồi gọi lại. Dừng khi nhận `dung`. Không hỏi chủ kênh giữa chừng; việc chỉ họ làm được thì báo bằng `python -m studio stuck "<lý do>"`.
 
-## Viết kịch bản, thiết kế ảnh và video
+| `do` | Việc phải làm |
+|---|---|
+| `viet` | Viết một truyện mới theo phần "Viết truyện", lưu vào `save_as`, chạy `python -m studio check <series>` và sửa đến khi "Truyện đạt". |
+| `ve` | Chạy `command` **ở chế độ nền**. Lệnh này tự vẽ liên tục và nhận thêm ảnh khi Claude soát xong. Không mở ứng dụng Codex, không tạo chat. |
+| `cho` | Codex đang vẽ, chưa có gì để soát. Chờ khoảng 2 phút rồi gọi `next`. |
+| `soat` | Mở mọi ảnh trong `pictures` và soát theo phần "Kiểm duyệt". |
+| `kiem-cuoi` | Mở `picture`, xem vài khung của `video`, đối chiếu `checks`. Đạt thì `python -m studio release <story> <index>`. Chưa đạt thì `redo` đúng ảnh lỗi. |
+| `dung` | Kết thúc. Báo chủ kênh một câu: làm được gì, có bài nào chờ duyệt, có gì cần họ xử lý. |
 
-- Viết tiếng Việt. Mở bằng hành động, kết quả hoặc câu hỏi có hình ảnh trong khoảng ba giây đầu. Mỗi cảnh có một việc chính và một kết quả. Dùng toàn cảnh để đặt không gian, cận cảnh để đọc thao tác, và giữ hình sau tiếp xúc đủ để thấy kết quả.
-- Tách `image_prompt` và `visual_prompt`. Prompt ảnh mô tả một khung gốc gồm vị trí chủ thể, bối cảnh, đạo cụ, trạng thái ban đầu, góc máy, ánh sáng và vùng lấy nét. Khi việc biến đổi khó sinh đúng, chuẩn bị thêm khung kết quả cùng trục. Prompt video mô tả từ chính khung đó theo thứ tự trước → hành động → tiếp xúc → kết quả → dừng. Ghi công cụ vào từ phía nào, vật thay đổi ra sao và máy giữ hay di chuyển thế nào. Tránh dùng zoom ảnh để thay cho chuyển động của chủ thể. Với montage, tách thành các insert có điểm vào và ra.
-- Giữ các trường của Studio gồm `shot_id`, `story_beat_id`, `seconds`, `start_seconds`, `end_seconds`, `action`, `camera`, `state_before`, `state_after`, hai prompt hình, `sound_prompt`, `voiceover` và `transition`. Các trạng thái liền nhau phải khớp. Đặt điểm cắt theo động tác, hướng nhìn, hình dạng chung hoặc tiếng tiếp xúc. Khi nén thời gian thật, ghi mốc time jump. Thêm chữ tiếng Việt lúc dựng.
-- Với nấu ngoài trời, giữ rừng hoặc ven suối, cùng tay thuận, hướng dao, nguyên liệu, dụng cụ và ánh sáng. Ví dụ, tay phải cầm dao và tay trái giữ bí nếu brief dùng người thuận tay phải. Dựng đủ để thấy miếng bí tách ra, hạt vào cốc, hành tỏi rơi chạm dầu rồi mới đảo, ngò nằm lại và nước chanh nhỏ vào bát. Nếu clip mẫu làm hành động theo cách khác, giữ công thức và trình tự trong kịch bản Studio.
+Codex dùng hạn mức gói ChatGPT của chủ kênh. Dây chuyền tự dừng ở ngưỡng trong `studio.config.json`; không tìm cách vượt.
 
-## Âm thanh và kiểm tra thành phẩm
+Có bài `cho-duyet` và chủ kênh nhờ đăng: làm theo [DANG-BAI.md](DANG-BAI.md).
 
-- Mặc định lời dẫn là Voicebox nam tiếng Việt, một profile phù hợp xuyên video. Nghe thử profile và xác nhận ngôn ngữ trước khi xuất. Nếu chưa có profile phù hợp, lưu lời ở trạng thái chờ xác minh. Chế độ không lời dùng khi brief yêu cầu. Tách lời, tiếng hiện trường và hiệu ứng. Căn tiếng vào điểm chạm hình, rồi kiểm tra phát âm và độ dài của lời từng cảnh.
-- Kiểm tra đoạn chuyển động và kết quả trong bản video, gồm hướng tay, vật thể có bị biến dạng, điểm lấy nét, đạo cụ có xuất hiện đột ngột, nhịp chuyển, âm thanh và chữ. So lại các mốc clip mẫu đã xem. Sửa riêng cảnh lỗi, xem lại điểm nối rồi xuất và kiểm tra MP4. Giữ nghiên cứu và kịch bản cloud độc lập với tiến trình render hoặc Voicebox. Bản xuất vào duyệt thành phẩm trước khi đăng.
+# Kiểm duyệt
+
+Claude là chốt chặn cuối trước chủ kênh. Soát từng tệp trong `files`, theo đủ mọi dòng của `checks` và `must_show`. Ảnh thứ hai trong `pictures` là thiết kế đã khóa để so. Chi tiết nhỏ (lắc tay, sẹo, nốt ruồi, số ngón) mà bảng ghép không đủ rõ thì mở ảnh gốc `stories/<story>/images/<file>.png`.
+
+Soát thêm bốn lỗi hay gặp: đếm số tay và số ngón; vật đeo đúng bên trái/phải; chi tiết lời kể nhắc tới có nằm trên vạch cam không; đồ vật đã rơi hay đã trao đi có còn xuất hiện ở chỗ cũ không.
+
+- **Đạt:** `python -m studio ok <story> <file>`. Chỉ dùng khi không thấy lỗi nào.
+- **Lỗi:** `python -m studio redo <story> <file> "<cần sửa gì, tiếng Anh, một câu cụ thể>"`.
+- **Lỗi mà `redo_left` bằng 0:** lỗi nhẹ thì `python -m studio flag <story> <file> "<lỗi gì, tiếng Việt>"`; chủ kênh sẽ thấy lời này trên trang duyệt. Thiết kế nhân vật hoặc bối cảnh, máu me, trẻ em bị hại, chép nhân vật kênh mẫu: không cho qua, dùng `stuck`.
+
+Thiết kế nhân vật và bối cảnh phải đúng ngay từ đầu: soát xong là khóa, mọi cảnh sau vẽ theo đó và không đổi được nữa.
+
+# Viết truyện
+
+Lấy `stories/ben-pha.json` làm mẫu định dạng. Dùng `niche`, `ideas` trong việc được giao; tránh mọi tên trong `avoid_titles`. Cốt truyện, nhân vật, thực thể phải mới hoàn toàn.
+
+1. 2-4 bài, mỗi bài 15 cảnh. Số cảnh chạy liên tục, mọi bài chung tên và bìa. `series` là tên ngắn không dấu.
+2. Bài 1: suýt chết trong quá khứ và gặp thực thể → lời dặn kèm một vật → nghề hay cuộc sống hiện tại → một người hiền lành → phá lời dặn → thực thể hóa ra giữ luật → kỳ hạn → manh mối lật ngược.
+3. Bài giữa, hoặc nửa đầu bài cuối: mở bằng bằng chứng (camera, dấu, tên) → bí mật gia đình → người thân đã đánh đổi → cái giá tăng lên.
+4. Bài cuối: thắng bằng luật đã cài từ bài 1 và việc chỉ người sống làm được → chia tay → cảnh cuối mở vụ mới.
+5. Mỗi cảnh một hành động vẽ được. `voiceover` 2-3 câu ngắn, tối đa 34 từ, xen thoại, nghe như người Việt kể chuyện. `label` chỉ dùng cho địa điểm, giờ, tên.
+6. `camera`, `action`, `motion`, `look` và mô tả nhân vật viết tiếng Anh. `action` không tả lại mặt, tóc, áo. Chi tiết khóa cần đổi trong một cảnh thì ghi ở `changes`.
+7. `mood`: `dem`, `am-phu`, `hoi-tuong`, `am-ap`. Mỗi bài có đúng 3 cảnh `motion`, chọn cảnh rùng rợn nhất. `motion` là một thay đổi nhỏ nhìn thấy được sau một giây (mở mắt, chìa tay, quay đầu), vì Codex vẽ thêm khung thứ hai và video chuyển từ khung đầu sang khung đó.
+8. Nhân vật mô tả bằng chi tiết vẽ được, một vật luôn mang theo và có vai trò trong truyện. Vật chỉ đeo một bên tay rất dễ bị vẽ sai bên; nên chọn vật đeo ở cổ, ngực hoặc tóc. Tối đa 7 nhân vật, 7 bối cảnh, mỗi cảnh tối đa 4 người. Không tả nhân vật giống người trong ảnh mẫu.
+9. Đồ vật quan trọng xuất hiện nhiều lần (con tàu, chiếc xe, cái hộp) phải tả bằng đúng một cụm từ đầy đủ ở mọi cảnh, gồm chất liệu và điều không được có. Tả chung chung thì mỗi cảnh sẽ ra một kiểu.
+10. Bối cảnh (`look`) tả đủ để vẽ lại y hệt: vật gì, ở bên nào, nguồn sáng nào. Cảnh nào cũng phải dùng một bối cảnh đã khai báo.

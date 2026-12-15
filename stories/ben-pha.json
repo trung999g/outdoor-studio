@@ -1,0 +1,869 @@
+{
+  "series": "ben-pha",
+  "name": "Bến phà Vàm Trăng",
+  "title": "Đừng xé vé cho khách không có bóng",
+  "title_highlight": "khách không có bóng",
+  "niche": "Kinh dị nghề nghiệp ca đêm",
+  "summary": "Hạ bán vé ca đêm ở bến phà nơi cô từng chết hụt. Có người đang dùng tay cô bán vé cho chuyến phà của người chết.",
+  "rules": [
+    "Khách không có bóng: đừng xé vé, đừng hỏi tên, đừng nhận tiền.",
+    "Biết tên thì mới bán được vé. Đây là lý do thật của lời cấm, chỉ lộ ở bài 4.",
+    "Vé chưa xuống phà thì được trả lại.",
+    "Vé thường màu trắng. Vé của chuyến phà kia màu vàng."
+  ],
+  "cover": {
+    "characters": [
+      "ha",
+      "soatve",
+      "camden"
+    ],
+    "location": "benpha",
+    "action": "Ha stands in front, facing the viewer, gripping a yellow paper ticket against her chest; the Ticket Inspector looms behind her left shoulder and the Lantern Woman behind her right shoulder, the blue flame lighting one side of Ha's face",
+    "mood": "am-phu"
+  },
+  "characters": [
+    {
+      "id": "ha",
+      "name": "Ha",
+      "age": 26,
+      "role": "Nhân vật chính, bán vé ca đêm",
+      "face": "soft oval face, large tired dark-brown eyes, one small beauty mark under the left eye, straight thin eyebrows, pale lips",
+      "hair": "long black hair in a low loose ponytail over the right shoulder, thin see-through bangs, a few loose strands",
+      "outfit": "a moss-green short-sleeved ferry uniform shirt with a small white collar and a blank metal name badge, plain black trousers",
+      "signature_prop": "a tarnished silver bracelet with one tiny round bell on her left wrist"
+    },
+    {
+      "id": "ha19",
+      "name": "Ha at nineteen",
+      "age": 19,
+      "role": "Hạ bảy năm trước, chỉ dùng cho hồi tưởng",
+      "same_face_as": "ha",
+      "face": "soft oval face, large frightened dark-brown eyes, one small beauty mark under the left eye, straight thin eyebrows, slightly fuller cheeks",
+      "hair": "long black hair worn loose, wet, thin see-through bangs",
+      "outfit": "a plain cream long-sleeved blouse and dark trousers, soaked with river water",
+      "signature_prop": "bare wrists with no bracelet"
+    },
+    {
+      "id": "ong",
+      "name": "Grandfather Sau",
+      "age": 72,
+      "role": "Ông ngoại của Hạ, lái phà cũ",
+      "face": "narrow weathered sun-browned face, deep smile lines, kind narrow eyes, short white goatee",
+      "hair": "cropped white hair, receding at the temples",
+      "outfit": "a faded brown Southern Vietnamese ba ba shirt, black trousers rolled at the ankles, a checkered black-and-white khan ran scarf around his neck",
+      "signature_prop": "a dark wooden ferry whistle hanging on a cord at his chest"
+    },
+    {
+      "id": "tuan",
+      "name": "Tuan",
+      "age": 30,
+      "role": "Thợ máy phà, không tin ma",
+      "face": "square jaw, warm tanned skin, thick straight eyebrows, a thin scar across the bridge of the nose",
+      "hair": "short black hair pushed back, slightly messy",
+      "outfit": "a grey mechanic coverall with sleeves rolled to the elbow and an oil stain on the left chest, white T-shirt underneath",
+      "signature_prop": "a small red-handled wrench in his chest pocket"
+    },
+    {
+      "id": "ditu",
+      "name": "Aunt Tu",
+      "age": 64,
+      "role": "Dì Tư, bán bánh lá dừa trên phà",
+      "face": "round gentle face, rosy wrinkled cheeks, crescent-shaped eyes, one dimple on the right cheek",
+      "hair": "grey hair in a small bun at the nape",
+      "outfit": "a purple flowered ba ba blouse and black trousers",
+      "signature_prop": "a round bamboo basket covered with a banana leaf on her arm"
+    },
+    {
+      "id": "soatve",
+      "name": "The Ticket Inspector",
+      "age": 50,
+      "role": "Người soát vé của chuyến phà kia",
+      "face": "very long gaunt porcelain-white face, eyes always closed, thin grey lips, high sharp cheekbones",
+      "hair": "hair fully hidden under a black turban headdress (khan dong)",
+      "outfit": "a floor-length faded black Vietnamese ao dai with water-stained hems, extremely tall and thin figure",
+      "signature_prop": "an old brass ticket punch in his long right hand"
+    },
+    {
+      "id": "camden",
+      "name": "The Lantern Woman",
+      "age": 40,
+      "role": "Người đàn bà cầm đèn, kẻ giấu tên",
+      "face": "pale grey face almost hidden behind hair, one visible dark eye, a faint fixed smile",
+      "hair": "very long wet black hair hanging over her face and down to the waist",
+      "outfit": "a worn ivory four-panel ao tu than with long trailing sleeves and a dark red sash, bare feet",
+      "signature_prop": "a small old glass lantern burning with a cold blue flame"
+    }
+  ],
+  "locations": [
+    {
+      "id": "duoinuoc",
+      "name": "Dưới lòng sông",
+      "look": "deep underwater in a murky green river at night, drifting silt and bubbles, faint moonlight from the surface, a long old wooden ferry resting upright on the riverbed with rows of dim seats"
+    },
+    {
+      "id": "bosong",
+      "name": "Bờ sông",
+      "look": "muddy Mekong river bank at night, nipa palm fronds, a small wooden sampan, thin fog on the water, one hurricane lamp with amber light"
+    },
+    {
+      "id": "quayve",
+      "name": "Quầy vé",
+      "look": "a small old ticket booth painted flaking teal, glass window with a round speaking hole, wooden counter, a steel safe on the left, a round wall clock on the back wall, one amber desk lamp"
+    },
+    {
+      "id": "benpha",
+      "name": "Bến phà",
+      "look": "a concrete ferry ramp at night sloping into a black river, wet ground with puddles, one tall sodium lamp on the right, rusty yellow railings, thick low fog, the teal ticket booth at the top of the ramp"
+    },
+    {
+      "id": "boongpha",
+      "name": "Boong phà ma",
+      "look": "the deck of an old black wooden ferry in fog, long benches, hanging unlit lamps, dark water, silhouettes of silent seated passengers far in the background"
+    },
+    {
+      "id": "buongmay",
+      "name": "Buồng máy",
+      "look": "a cramped ferry engine room, green-painted pipes, tool wall, one caged work lamp, a small old security monitor on a metal desk"
+    },
+    {
+      "id": "choi",
+      "name": "Chòi của ông",
+      "look": "the inside of an old stilt hut with nipa-leaf walls, a small wooden ancestor altar with incense and an oil lamp, fishing nets, moonlight through gaps in the wall"
+    }
+  ],
+  "posts": [
+    {
+      "arc": "Bài 1: Tờ vé vàng",
+      "scenes": [
+        {
+          "title": "Dưới đáy sông",
+          "voiceover": "Năm mười chín tuổi, tôi rơi khỏi chuyến phà cuối. Dưới nước, tôi thấy một chiếc phà khác.",
+          "camera": "Wide underwater shot from below",
+          "action": "Ha sinks slowly with one arm reaching up toward the surface, hair floating, the sunken ferry dim beneath her",
+          "characters": [
+            "ha19"
+          ],
+          "location": "duoinuoc",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Vé của cô đâu",
+          "voiceover": "Trên phà đầy người ngồi im. Một người áo dài đen chìa tay về phía tôi: “Vé của cô đâu?”",
+          "camera": "Over-the-shoulder shot from behind Ha",
+          "action": "The Ticket Inspector stands on the sunken deck with his long palm open toward Ha, silent passengers seated in rows behind him",
+          "characters": [
+            "ha19",
+            "soatve"
+          ],
+          "location": "duoinuoc",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Câu hỏi của ông ngoại",
+          "voiceover": "Ông ngoại lặn xuống kéo tôi lên. Ông không mừng. Ông chỉ hỏi: “Con đưa vé cho họ chưa?”",
+          "camera": "Medium two shot, low angle",
+          "action": "Grandfather Sau, dripping wet, holds Ha by both shoulders on the mud and stares at her with fear, she coughs and shakes her head",
+          "characters": [
+            "ong",
+            "ha19"
+          ],
+          "location": "bosong"
+        },
+        {
+          "title": "Lời dặn",
+          "voiceover": "“Sau này gặp khách không có bóng, đừng xé vé. Đừng hỏi tên. Đừng nhận tiền.”",
+          "camera": "Close-up on hands and faces",
+          "action": "Grandfather Sau fastens a tarnished silver bracelet with one tiny bell around Ha's left wrist, his face grave in the amber lamplight",
+          "characters": [
+            "ong",
+            "ha19"
+          ],
+          "location": "choi",
+          "changes": {
+            "ha19": [
+              "bare wrists with no bracelet",
+              "a tarnished silver bracelet with one tiny round bell on her left wrist"
+            ]
+          }
+        },
+        {
+          "title": "Quầy vé ca đêm",
+          "label": "Bến phà Vàm Trăng",
+          "voiceover": "Bảy năm sau, tôi bán vé ca đêm ở đúng bến phà đó. Chuyến cuối chạy lúc mười một giờ rưỡi.",
+          "camera": "Frontal medium shot through the booth window",
+          "action": "Ha sits alone behind the counter under the amber lamp, looking out at the empty foggy ramp",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Hai người cuối bến",
+          "voiceover": "Có những đêm, hai người ấy đứng ở cuối bến. Một người cầm đèn xanh. Một người bấm vé.",
+          "camera": "Wide shot from the booth, looking down the ramp",
+          "action": "The Ticket Inspector and the Lantern Woman stand side by side at the waterline in fog, Ha's silhouette watches from the near foreground",
+          "characters": [
+            "ha",
+            "soatve",
+            "camden"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Những người không có bóng",
+          "voiceover": "Ai đi qua họ, dưới chân không còn bóng nữa. Sáng hôm sau, trong xóm có tang.",
+          "camera": "Low angle near the wet ground",
+          "action": "An anonymous old man seen from behind walks past the two figures, the lamp lights the ground but he casts no shadow, while the railing posts cast long clear shadows",
+          "characters": [
+            "soatve",
+            "camden"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Dì Tư bán bánh",
+          "voiceover": "Dì Tư bán bánh lá dừa, tối nào cũng để dành tôi một cái. “Ăn đi con, ca đêm lạnh lắm.”",
+          "camera": "Warm medium two shot",
+          "action": "Aunt Tu leans on the counter and hands Ha a small cake wrapped in coconut leaf, both smiling, the warmest light of the story",
+          "characters": [
+            "ditu",
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-ap"
+        },
+        {
+          "title": "Dưới chân dì trống trơn",
+          "voiceover": "Đêm đó dì xuống phà muộn. Đèn rọi thẳng vào lưng dì. Dưới chân dì không có gì cả.",
+          "camera": "High wide shot",
+          "action": "Aunt Tu walks down the ramp with her basket directly under the sodium lamp, casting no shadow at all while railings and puddles show clear shadows; Ha stands frozen at the booth door",
+          "characters": [
+            "ditu",
+            "ha"
+          ],
+          "location": "benpha"
+        },
+        {
+          "title": "Chiếc vé vàng",
+          "voiceover": "Dì chìa cho tôi một chiếc vé vàng. Quầy của tôi chưa từng bán vé màu đó.",
+          "camera": "Close-up from Ha's point of view",
+          "action": "Aunt Tu's hand holds out an old yellow paper ticket through the booth window, her face blank and dreamy behind the glass",
+          "characters": [
+            "ditu"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Tôi cãi lời ông",
+          "voiceover": "Lần đầu tiên sau bảy năm, tôi nắm tay một người không có bóng. “Ai bán vé này cho dì?”",
+          "camera": "Tight two shot in profile",
+          "action": "Ha reaches through the window and grips Aunt Tu's wrist, alarmed, the silver bell on her bracelet swinging",
+          "characters": [
+            "ha",
+            "ditu"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Tiếng bấm vé sau gáy",
+          "voiceover": "Tách. “Bảy năm rồi, cô vẫn nợ chuyến phà đó một chiếc vé.”",
+          "camera": "Extreme close-up, Ha's face in front, entity behind",
+          "action": "The Ticket Inspector bends down behind Ha until his closed-eyed white face is beside her ear, the brass ticket punch beside her cheek, Ha holds her breath with wet eyes",
+          "characters": [
+            "ha",
+            "soatve"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Vé phải có người bán",
+          "voiceover": "Ông ta lật mặt sau chiếc vé. “Vé này không phải của chúng tôi phát ra. Có người sống đã bán nó.”",
+          "camera": "Close-up on long white fingers and the ticket",
+          "action": "The Ticket Inspector turns over the yellow ticket under the lamp, a dark round stamp on its back, his brow furrowed above closed eyes",
+          "characters": [
+            "soatve"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Ba chuyến phà",
+          "voiceover": "“Còn ba chuyến nữa. Tìm ra người bán, bà ấy được ở lại. Không tìm ra, bà ấy phải đi.”",
+          "camera": "Three-figure medium shot",
+          "action": "The Ticket Inspector raises three long fingers, the Lantern Woman smiles faintly behind her hair, Ha shields Aunt Tu behind her",
+          "characters": [
+            "soatve",
+            "camden",
+            "ha",
+            "ditu"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Mã số người bán",
+          "voiceover": "Tôi đưa chiếc vé cho Tuấn, thợ máy, soi dưới đèn. Anh nhìn tôi rất lâu. “Hạ, đây là mã của em mà.”",
+          "camera": "Medium two shot across a metal desk",
+          "action": "Tuan holds the yellow ticket up to the caged lamp and slowly looks at Ha in disbelief, Ha's hand covers her mouth",
+          "characters": [
+            "tuan",
+            "ha"
+          ],
+          "location": "buongmay"
+        }
+      ]
+    },
+    {
+      "arc": "Bài 2: Người ngồi trong quầy vé",
+      "scenes": [
+        {
+          "title": "Mã số 07",
+          "label": "Mã nhân viên 07",
+          "voiceover": "Ở bến phà này, mã 07 chỉ một người dùng. Người đó là tôi.",
+          "camera": "Close-up at counter level",
+          "action": "Ha stares at her own rubber stamp in her palm, a yellow ticket beside it on the counter",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Mực còn ướt",
+          "voiceover": "Tuấn không tin ma. Anh chỉ quệt ngón tay lên con dấu. “Mực còn ướt. Vé này mới bán tối nay.”",
+          "camera": "Close-up on Tuan's hand, his face behind",
+          "action": "Tuan shows a smear of dark purple ink on his fingertip, frowning",
+          "characters": [
+            "tuan",
+            "ha"
+          ],
+          "location": "buongmay"
+        },
+        {
+          "title": "Cuộn vé trong két",
+          "voiceover": "Trong két của tôi có một cuộn vé vàng. Tôi chưa từng đặt nó ở đó. Nó thiếu mất chín tờ.",
+          "camera": "Shot from inside the safe looking out",
+          "action": "Ha and Tuan peer into the open steel safe, a thick roll of old yellow tickets in the foreground",
+          "characters": [
+            "ha",
+            "tuan"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Đoạn camera lúc nửa đêm",
+          "label": "02:13",
+          "voiceover": "Chúng tôi mở camera. Hai giờ mười ba sáng, tôi ngồi dậy trong quầy và bắt đầu bán vé.",
+          "camera": "Over-the-shoulder shot toward the small monitor",
+          "action": "Ha and Tuan watch a grainy monitor showing Ha herself sitting upright in the booth with closed eyes",
+          "characters": [
+            "ha",
+            "tuan"
+          ],
+          "location": "buongmay"
+        },
+        {
+          "title": "Không có ai trước quầy",
+          "voiceover": "Trước quầy không có ai. Vậy mà tôi vẫn nhận tiền, vẫn mỉm cười, vẫn nói cảm ơn.",
+          "camera": "High-corner security camera angle, grainy cold tint",
+          "action": "Ha with closed eyes and an unnatural polite smile hands a yellow ticket out to empty fog in front of the booth window",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Chín người trong xóm",
+          "voiceover": "Chín tờ vé, chín người trong xóm. Tám người đã mất. Người thứ chín là dì Tư.",
+          "camera": "Top-down shot of the counter",
+          "action": "Ha's trembling hands lay nine torn yellow stubs in a row under the lamp, her bracelet catching the light",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Buộc tay vào ghế",
+          "label": "Chuyến thứ nhất",
+          "voiceover": "Đêm đầu tiên, tôi nhờ Tuấn khóa quầy, buộc tay tôi vào ghế. “Dù em nói gì, đừng mở.”",
+          "camera": "Medium shot",
+          "action": "Tuan kneels and ties Ha's wrists to the chair arms with a soft checkered scarf, both tense and worried",
+          "characters": [
+            "tuan",
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Chiếc chuông tự kêu",
+          "label": "02:13",
+          "voiceover": "Hai giờ mười ba. Chiếc chuông bạc trên tay tôi kêu lên, dù tay tôi không hề động.",
+          "camera": "Extreme close-up on the bracelet",
+          "action": "The tiny silver bell vibrates on Ha's tied still wrist, cold blue light creeping across the counter",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Giọng của người khác",
+          "voiceover": "Tôi nghe chính miệng mình nói bằng giọng một ông già: “Vé đi một chiều, cô nhé.”",
+          "camera": "Frontal close-up",
+          "action": "Ha sits rigid with closed eyes and a gentle old-man smile that does not belong to her, a single tear on her cheek, blue light from the window",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Tuấn nhận ra giọng đó",
+          "voiceover": "Tuấn đánh rơi chiếc cờ lê. Anh từng theo người đó học nghề. “Là ông ngoại em.”",
+          "camera": "Low angle from the floor",
+          "action": "The red-handled wrench lies on the floor in the foreground, Tuan backs against the wall, pale, looking at Ha in the chair",
+          "characters": [
+            "tuan",
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Ngôi mộ chỉ có áo",
+          "voiceover": "Ông mất một năm sau đêm tôi rơi xuống sông. Người ta không tìm thấy ông. Trong mộ chỉ có chiếc áo.",
+          "camera": "Wide shot at grey dawn",
+          "action": "Ha stands before a small simple riverside grave with a folded brown shirt and burning incense, river mist behind her",
+          "characters": [
+            "ha"
+          ],
+          "location": "bosong"
+        },
+        {
+          "title": "Sau bàn thờ",
+          "voiceover": "Tôi về căn chòi cũ của ông. Sau bàn thờ có một hộp thiếc, buộc bằng dây còi phà.",
+          "camera": "Medium shot lit by the oil lamp",
+          "action": "Ha pulls a rusty tin box from behind the altar, dust in the moonlight",
+          "characters": [
+            "ha"
+          ],
+          "location": "choi"
+        },
+        {
+          "title": "Cuống vé của tôi",
+          "voiceover": "Bên trong là một cuống vé vàng, ngày tôi rơi xuống sông. Ở chỗ người trả tiền, ông đã ký tên mình.",
+          "camera": "Close-up over Ha's shoulder",
+          "action": "Ha holds an old yellow ticket stub with a handwritten signature scrawl, her tears falling on the tin box",
+          "characters": [
+            "ha"
+          ],
+          "location": "choi"
+        },
+        {
+          "title": "Dì Tư bước xuống bến",
+          "label": "Chuyến thứ hai",
+          "voiceover": "Tiếng còi phà vang lên. Dì Tư đang đi xuống bến, chân trần, mắt nhắm nghiền.",
+          "camera": "Wide tracking shot from behind",
+          "action": "Aunt Tu walks barefoot and asleep down the ramp without a shadow toward a black ferry emerging from fog, Ha runs after her",
+          "characters": [
+            "ditu",
+            "ha"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Người đưa tay đón dì",
+          "voiceover": "Trên mũi phà có người đưa tay đón dì. Không phải người soát vé. Là ông ngoại tôi.",
+          "camera": "Low angle toward the ferry bow",
+          "action": "Grandfather Sau stands on the bow of the black ferry, soaked, expressionless, hand extended to Aunt Tu, blue lantern light behind him",
+          "characters": [
+            "ong",
+            "ditu"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        }
+      ]
+    },
+    {
+      "arc": "Bài 3: Ông ngoại trên chuyến phà",
+      "scenes": [
+        {
+          "title": "Sáu năm không gặp",
+          "voiceover": "Sáu năm rồi tôi mới thấy lại ông. Áo ông còn nhỏ nước. Dưới chân ông không có bóng.",
+          "camera": "Medium shot from Ha's point of view",
+          "action": "Grandfather Sau stands at the ferry bow, water dripping from his sleeves, casting no shadow on the lit planks",
+          "characters": [
+            "ong"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Giữ dì lại",
+          "voiceover": "Tôi ôm chặt dì Tư. Người dì lạnh như vừa vớt dưới sông lên.",
+          "camera": "Tight medium shot",
+          "action": "Ha hugs Aunt Tu from behind at the edge of the ramp, pulling her back, Aunt Tu's eyes closed",
+          "characters": [
+            "ha",
+            "ditu"
+          ],
+          "location": "benpha"
+        },
+        {
+          "title": "Ông không nhận ra tôi",
+          "voiceover": "“Ông ơi, con Hạ đây.” Ông nhìn xuyên qua tôi, chỉ lặp lại: “Vé của cô đâu?”",
+          "camera": "Close two shot in profile",
+          "action": "Ha, crying, looks up at Grandfather Sau whose empty gaze passes over her, his palm open between them",
+          "characters": [
+            "ha",
+            "ong"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Tuấn giật cần",
+          "voiceover": "Tuấn lao tới giật cần, nâng cầu dẫn lên. Chiếc phà không người lái lùi dần vào sương.",
+          "camera": "Dynamic low angle",
+          "action": "Tuan pulls a heavy rusty lever with both hands, the steel ramp lifting, the black ferry sliding back into fog",
+          "characters": [
+            "tuan"
+          ],
+          "location": "benpha"
+        },
+        {
+          "title": "Còn một chuyến",
+          "voiceover": "Tách. Người soát vé bấm một lỗ vào khoảng không. “Hai chuyến đã qua. Còn một.”",
+          "camera": "Frontal medium shot",
+          "action": "The Ticket Inspector stands in the fog clicking his brass punch at empty air, a small round hole of pale light appears",
+          "characters": [
+            "soatve"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Điều dì Tư giấu",
+          "voiceover": "Dì Tư tỉnh lại, khóc. “Đêm con rơi xuống sông, dì có ở đó. Dì đã hứa với ông con sẽ không nói.”",
+          "camera": "Warm close two shot",
+          "action": "Aunt Tu wrapped in a blanket on the booth chair holds Ha's hands and cries, the amber lamp beside them",
+          "characters": [
+            "ditu",
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-ap"
+        },
+        {
+          "title": "Ông xuống tận đáy sông",
+          "label": "Bảy năm trước",
+          "voiceover": "“Ông con xuống tới tận chiếc phà kia. Ông xin ngồi thay chỗ của con.”",
+          "camera": "Wide underwater shot",
+          "action": "Grandfather Sau stands on the sunken deck with bowed head before the Lantern Woman, Ha floats unconscious behind him in pale moonlight",
+          "characters": [
+            "ong",
+            "camden",
+            "ha19"
+          ],
+          "location": "duoinuoc",
+          "mood": "hoi-tuong"
+        },
+        {
+          "title": "Giá của một chỗ ngồi",
+          "voiceover": "Họ cho ông một năm để từ biệt. Sau đó, ông phải bán đủ mười vé mới được yên nghỉ.",
+          "camera": "Medium shot, backlit",
+          "action": "Grandfather Sau receives a thick roll of yellow tickets from the Lantern Woman's long sleeve, his shoulders sunken",
+          "characters": [
+            "ong",
+            "camden"
+          ],
+          "location": "boongpha",
+          "mood": "hoi-tuong"
+        },
+        {
+          "title": "Họ mượn tay tôi",
+          "voiceover": "Người chết không đóng được dấu. Vậy nên mỗi đêm, họ mượn tay tôi.",
+          "camera": "Close-up on hands",
+          "action": "Ha's hand holds the rubber stamp while a translucent old hand rests over hers guiding it, blue light at the edge",
+          "characters": [
+            "ha",
+            "ong"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Tờ vé thứ mười",
+          "voiceover": "Chín tờ đã bán. Tờ thứ mười nằm trên quầy, mực còn ướt. Trên đó là tên Tuấn.",
+          "camera": "Top-down close-up",
+          "action": "Ha's hand hovers in shock over a single fresh yellow ticket with wet purple ink on the counter",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Bức tường trống",
+          "voiceover": "Tuấn đứng dưới đèn, cười: “Có gì đâu mà sợ.” Sau lưng anh, bức tường trống trơn.",
+          "camera": "Frontal medium shot",
+          "action": "Tuan smiles under the caged lamp while tools beside him cast hard shadows on the wall but he casts none, Ha looks past him in horror",
+          "characters": [
+            "tuan",
+            "ha"
+          ],
+          "location": "buongmay"
+        },
+        {
+          "title": "Lời mời của người cầm đèn",
+          "voiceover": "Người đàn bà ghé sát tai tôi. “Cô xuống phà đi. Hai người kia sẽ được về.”",
+          "camera": "Extreme close two shot",
+          "action": "The Lantern Woman leans in from behind, wet hair brushing Ha's shoulder, the blue flame reflected in Ha's eyes",
+          "characters": [
+            "camden",
+            "ha"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Cái lắc đầu",
+          "voiceover": "Phía sau bà ta, người soát vé đứng im. Rồi ông ta chậm rãi lắc đầu với tôi.",
+          "camera": "Deep focus shot past the Lantern Woman's hair",
+          "action": "In the background the Ticket Inspector secretly turns his closed-eyed face in a slow warning, one finger on the brass punch; Ha notices him",
+          "characters": [
+            "soatve",
+            "camden",
+            "ha"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Tới tận lõi cuộn vé",
+          "voiceover": "Tôi tháo cuộn vé vàng ra tới tận lõi. Tờ đầu tiên, số 0001, chưa từng có ai xé.",
+          "camera": "High angle over the booth floor",
+          "action": "Ha sits on the floor surrounded by long curls of unrolled yellow tickets, holding the last darkest one from the core",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Cái tên trên vé 0001",
+          "label": "Vé số 0001",
+          "voiceover": "Trên đó không phải tên ông tôi. Đó là tên của người đàn bà cầm đèn.",
+          "camera": "Close-up on Ha's face with the booth window behind",
+          "action": "Ha raises her eyes from the old ticket with sudden understanding; behind the glass the Lantern Woman stands very close, no longer smiling",
+          "characters": [
+            "ha",
+            "camden"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        }
+      ]
+    },
+    {
+      "arc": "Bài cuối: Tờ vé số 0001",
+      "scenes": [
+        {
+          "title": "Mặt sông đứng im",
+          "label": "Chuyến cuối cùng",
+          "voiceover": "Đêm thứ ba, nước sông đứng im. Chiếc phà cập bến mà không gợn một con sóng.",
+          "camera": "Very wide symmetrical shot",
+          "action": "The black ferry arrives at the ramp over mirror-still water, a small Ha stands alone at the top of the ramp",
+          "characters": [
+            "ha"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Hai người đi trong mơ",
+          "voiceover": "Dì Tư và Tuấn cùng bước xuống cầu dẫn. Mắt nhắm. Không ai có bóng.",
+          "camera": "Side-on medium wide shot",
+          "action": "Aunt Tu and Tuan walk side by side in their sleep toward the ferry, railings cast shadows, they cast none",
+          "characters": [
+            "ditu",
+            "tuan"
+          ],
+          "location": "benpha",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Tôi bật đèn quầy",
+          "voiceover": "Tôi không chạy theo. Tôi bật đèn quầy, ngồi xuống ghế, đặt con dấu 07 lên bàn.",
+          "camera": "Frontal shot through the booth window",
+          "action": "Ha sits upright, switches on the amber lamp, the stamp and the roll of yellow tickets ready in front of her, determined",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Nội quy bến phà",
+          "voiceover": "“Vé chưa xuống phà thì được trả lại. Nội quy bến ghi như vậy.”",
+          "camera": "Medium shot over the counter",
+          "action": "Ha points firmly to an old framed notice with unreadable faded lines beside the window, the Ticket Inspector bends to the glass",
+          "characters": [
+            "ha",
+            "soatve"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Đúng luật",
+          "voiceover": "Người soát vé đứng im rất lâu. Rồi ông ta mở mắt, lần đầu tiên. “Đúng luật.”",
+          "camera": "Extreme close-up",
+          "action": "For the first and only time the Ticket Inspector's eyes are open, calm pale-gold eyes in his porcelain face, amber light on one side",
+          "characters": [
+            "soatve"
+          ],
+          "location": "quayve",
+          "mood": "am-phu",
+          "changes": {
+            "soatve": [
+              "eyes always closed",
+              "calm pale-gold eyes open"
+            ]
+          }
+        },
+        {
+          "title": "Trả vé cho dì Tư",
+          "voiceover": "Tôi đóng dấu hủy vé của dì Tư. Cái bóng chảy về dưới chân dì như nước.",
+          "camera": "Low angle near the ground",
+          "action": "A dark shadow flows like water across the wet concrete and joins Aunt Tu's bare feet, her eyes opening",
+          "characters": [
+            "ditu"
+          ],
+          "location": "benpha"
+        },
+        {
+          "title": "Trả vé cho Tuấn",
+          "voiceover": "Đến vé của Tuấn, con dấu nóng rực. Tôi vẫn ấn xuống. Ngoài kia, anh gọi tên tôi.",
+          "camera": "Close-up on the stamp, figure blurred behind",
+          "action": "Ha presses the glowing hot stamp down with both hands through gritted teeth; beyond the window Tuan turns around, awake",
+          "characters": [
+            "ha",
+            "tuan"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Ngọn đèn nổi giận",
+          "voiceover": "Lửa xanh bùng lên kín cửa kính. “Thiếu người thì phà không rời bến!”",
+          "camera": "Wide shot from inside the booth",
+          "action": "The Lantern Woman fills the window, hair spreading as if underwater, blue flames licking the glass, Ha stays seated",
+          "characters": [
+            "camden",
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Vì sao ông cấm hỏi tên",
+          "voiceover": "Ông cấm tôi hỏi tên họ. Giờ tôi mới hiểu. Biết tên thì mới bán được vé.",
+          "camera": "Close-up",
+          "action": "Ha looks down at ticket 0001 and the silver bell bracelet, calm realization, blue light on one cheek and amber on the other",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "“Bà tên gì?”",
+          "voiceover": "Tôi nhìn thẳng vào bà ta. “Bà tên gì?” Lần đầu tiên, người đàn bà ấy lùi lại.",
+          "camera": "Profile two shot through the glass",
+          "action": "Ha stands face to face with the Lantern Woman, only the glass between them, the spirit leaning back in fear",
+          "characters": [
+            "ha",
+            "camden"
+          ],
+          "location": "quayve",
+          "mood": "am-phu"
+        },
+        {
+          "title": "Một vé, một chiều",
+          "voiceover": "“Trần Thị Nguyệt. Một vé. Một chiều.” Tôi xé tờ số 0001.",
+          "camera": "Extreme close-up on the hands",
+          "action": "Ha's hands tear the old yellow ticket in half, glowing paper fibres and dust in the air, the silver bell ringing",
+          "characters": [
+            "ha"
+          ],
+          "location": "quayve"
+        },
+        {
+          "title": "Sau mái tóc ướt",
+          "voiceover": "Ngọn đèn xanh tắt. Sau mái tóc ướt là gương mặt một người đàn bà đã quá mệt.",
+          "camera": "Soft close-up",
+          "action": "The Lantern Woman's hair falls aside revealing a tired, sad, ordinary human face, the lantern dark in her hands, smoke curling",
+          "characters": [
+            "camden"
+          ],
+          "location": "benpha",
+          "mood": "am-phu",
+          "changes": {
+            "camden": [
+              "pale grey face almost hidden behind hair, one visible dark eye, a faint fixed smile",
+              "pale tired human face fully visible, sad dark eyes, no smile"
+            ]
+          }
+        },
+        {
+          "title": "Ông nhận ra tôi",
+          "voiceover": "Ông ngoại quay lại. Lần này ông nhìn thấy tôi. “Con bán vé giỏi lắm, Hạ.”",
+          "camera": "Warm medium two shot",
+          "action": "Grandfather Sau smiles with recognition and touches Ha's cheek, first hint of golden dawn behind them, both tearful",
+          "characters": [
+            "ong",
+            "ha"
+          ],
+          "location": "benpha",
+          "mood": "am-ap"
+        },
+        {
+          "title": "Chuyến phà rời bến",
+          "voiceover": "Chiếc phà tan vào sương sớm. Trên tay tôi, chuông bạc nứt làm đôi.",
+          "camera": "Wide shot from behind Ha",
+          "action": "The ferry fades into golden mist with Grandfather Sau and the Ticket Inspector at the rail, Ha raises her hand, the tiny bell split in two on her bracelet",
+          "characters": [
+            "ha",
+            "ong",
+            "soatve"
+          ],
+          "location": "benpha",
+          "mood": "am-ap",
+          "changes": {
+            "ha": [
+              "one tiny round bell on",
+              "one tiny round bell split in two on"
+            ]
+          }
+        },
+        {
+          "title": "Người mới nhận ca",
+          "label": "Ba tháng sau",
+          "voiceover": "Ba tháng sau, có cô gái tới nhận ca đêm. Tôi dặn xong, cô khẽ hỏi: “Chị ơi, sao chị không có bóng?”",
+          "camera": "Wide shot of the booth doorway",
+          "action": "Ha smiles gently at an anonymous young woman in a grey jacket seen from behind; the newcomer casts a long clear shadow under the lamp, Ha casts none",
+          "characters": [
+            "ha"
+          ],
+          "location": "benpha",
+          "changes": {
+            "ha": [
+              "always with a tarnished silver bracelet with one tiny round bell on her left wrist",
+              "with a bare left wrist"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duyệt bài</title>
+<style>
+:root{--bg:#0f1319;--card:#181d26;--line:#2b323e;--text:#e9eaee;--dim:#a3abb8;--coral:#f0927e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 20px 80px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px}h3{margin:0 0 6px;font-size:18px}p{margin:0 0 10px;max-width:75ch}.dim{color:var(--dim)}
+.post{background:var(--card);border-radius:10px;padding:18px;margin-bottom:16px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button,input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px}button{cursor:pointer}button:hover{border-color:var(--coral)}button.main{background:var(--coral);border-color:var(--coral);color:#1a0f0c;font-weight:600}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}.strip{display:flex;gap:10px;overflow-x:auto;padding:12px 0;scrollbar-color:var(--line) transparent}summary{cursor:pointer;padding:6px 0}
+figure{margin:0;flex:0 0 250px}figure img{width:100%;aspect-ratio:4/5;border-radius:6px;display:block;background:#0b0e16}figure button{width:100%;margin-top:6px;padding:5px;font-size:14px}
+video{height:420px;max-width:100%;border-radius:6px;background:#000}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:12px;margin:12px 0 0;font:15px/1.5 "Segoe UI",sans-serif}
+.stuck{color:var(--coral)}#say{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px}#say:empty{display:none}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;width:min(480px,92vw)}dialog input{width:100%}dialog::backdrop{background:#000a}label{display:block;margin-bottom:6px}
+</style></head><body><main><h1>Duyệt bài</h1><p id="status" class="dim"></p><div id="list"></div></main><div id="say" role="status"></div>
+<dialog id="ask"><form method="dialog"><label for="note"></label><input id="note" autocomplete="off"><div class="bar"><button class="main" value="ok">Gửi</button><button value="" formnovalidate>Thôi</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when=t=>new Date(t).toLocaleString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+let D,timer;
+const say=t=>{$('#say').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#say').textContent='',3500)};
+const box=(p,inner)=>`<article class="post" data-i="${D.posts.indexOf(p)}"><h3>${E(p.name)} · ${E(p.arc)}</h3>${inner}</article>`;
+const full=p=>{
+  const base=`/files/${p.story}/bai-${p.index}/`,v='?'+encodeURIComponent(p.version);
+  const strip=p.files.map((f,i)=>`<figure><img loading="lazy" alt="Slide ${i+1}" src="${base}${String(i+1).padStart(2,'0')}.jpg${v}"><button data-a="ve-lai" data-f="${f}">Vẽ lại</button></figure>`).join('');
+  const buttons=p.status==='cho-duyet'?'<button class="main" data-a="duyet">Duyệt bài này</button>'
+    :'<button data-a="chep">Chép caption</button><button data-a="mo-thu-muc">Mở thư mục slide</button><button class="main" data-a="da-dang">Tôi đã đăng</button><button data-a="bo-duyet">Bỏ duyệt</button>';
+  return box(p,`${p.slot?`<p>Giờ đăng gợi ý: <b>${E(when(p.slot))}</b></p>`:''}${p.flags.map(([f,n])=>`<p class="stuck">Claude lưu ý ${E(f)}: ${E(n)}</p>`).join('')}<div class="strip">${strip}</div>
+<details><summary>Xem bản video (không có tiếng)</summary><video controls preload="none" src="${base}video.mp4${v}"></video></details><pre>${E(p.caption)}</pre><div class="bar">${buttons}</div>`)};
+const part=(title,items,draw)=>items.length?`<h2>${title}</h2>${items.map(draw).join('')}`:'';
+async function load(){
+  D=await(await fetch('/api/posts')).json();
+  const by=s=>D.posts.filter(p=>p.status===s),s=$('#status');
+  s.textContent=D.status.text?`${D.status.text}. Cập nhật ${when(D.status.at)}`:'Claude chưa chạy lần nào.';
+  s.className=D.status.stuck?'stuck':'dim';
+  const making=[...new Set(by('dang-lam').map(p=>p.story))].map(n=>by('dang-lam').filter(p=>p.story===n));
+  $('#list').innerHTML=part('Cần bạn duyệt',by('cho-duyet'),full)+part('Đã duyệt, chờ bạn đăng',by('da-duyet'),full)
+    +part('Nhập lượt xem để học giờ đăng',D.posts.filter(p=>p.ask_views),p=>box(p,`<p class="dim">Đăng ${E(when(p.posted_at))}</p><button data-a="luot-xem">Nhập lượt xem</button>`))
+    +part('Codex vẽ, Claude kiểm duyệt',making,g=>`<p>${E(g[0].name)}: còn ${g.length} bài chưa xong, đã có ${g[0].drawn}/${g[0].total} ảnh.${D.drawing.length?` Codex đang vẽ: ${E(D.drawing.join(', '))}.`:''}</p>`)
+    +part('Truyện có lỗi',D.posts.filter(p=>p.error),p=>`<p class="stuck">${E(p.error)}</p>`)
+    +`<h2>Giờ đăng</h2><p>${D.slots.chosen.join(' và ')}. ${D.slots.own_posts?`Đã học từ ${D.slots.own_posts} bài của kênh.`:'Đây là giờ thử, vì kênh chưa có lượt xem nào được nhập.'}</p>`}
+const ask=text=>new Promise(done=>{const d=$('#ask');$('#ask label').textContent=text;$('#note').value='';d.returnValue='';d.onclose=()=>done(d.returnValue==='ok'?$('#note').value.trim():'');d.showModal()});
+const DONE={duyet:'Đã duyệt','da-dang':'Đã ghi nhận bài đăng','ve-lai':'Đã đưa vào hàng vẽ lại','bo-duyet':'Đã bỏ duyệt','mo-thu-muc':'Đã mở thư mục','luot-xem':'Đã lưu lượt xem'};
+document.onclick=async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const p=D.posts[b.closest('.post').dataset.i],action=b.dataset.a,body={story:p.story,index:p.index,action};
+  if(action==='chep'){await navigator.clipboard.writeText(p.caption);return say('Đã chép caption')}
+  if(action==='ve-lai'){body.file=b.dataset.f;body.note=await ask('Cần sửa gì ở ảnh này? Bài sẽ quay lại cho Codex vẽ.');if(!body.note)return}
+  if(action==='luot-xem'){body.views=await ask('Lượt xem hiện tại của bài trên TikTok');if(!/^\d+$/.test(body.views))return body.views&&say('Chỉ nhập số')}
+  b.disabled=true;
+  const r=await fetch('/api/do',{method:'POST',headers:{'X-Studio':'__TOKEN__'},body:JSON.stringify(body)}),a=await r.json();
+  b.disabled=false;say(a.error||DONE[action]);if(r.ok&&action!=='mo-thu-muc')load()};
+load();
+</script></body></html>

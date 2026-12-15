@@ -63,7 +63,9 @@ async function getOwner(req:Request){
 }
 const params={
  youtube:{id:'GOOGLE_YOUTUBE_CLIENT_ID',secret:'GOOGLE_YOUTUBE_CLIENT_SECRET',authorize:'https://accounts.google.com/o/oauth2/v2/auth',token:'https://oauth2.googleapis.com/token',scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly'},
- tiktok:{id:'TIKTOK_CLIENT_KEY',secret:'TIKTOK_CLIENT_SECRET',authorize:'https://www.tiktok.com/v2/auth/authorize/',token:'https://open.tiktokapis.com/v2/oauth/token/',scope:'user.info.basic,video.list'}
+ tiktok:{id:'TIKTOK_CLIENT_KEY',secret:'TIKTOK_CLIENT_SECRET',authorize:'https://www.tiktok.com/v2/auth/authorize/',token:'https://open.tiktokapis.com/v2/oauth/token/',// Request only scopes approved for the app: TikTok rejects the whole login otherwise.
+  // Direct posting also needs video.publish; set TIKTOK_SCOPES once the app has it.
+  scope:Deno.env.get('TIKTOK_SCOPES')||'user.info.basic,video.list,video.upload'}
 } as const;
 const callback=SUPABASE_URL+'/functions/v1/social-oauth/callback';
 Deno.serve(async(req:Request)=>{

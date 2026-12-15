@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+stories/*/
+stories/tinh-trang.json
+*.lock
+data/mau/
+stories/dang-ve.json
+video/node_modules/
+video/out/

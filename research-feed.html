@@ -1,35 +1,46 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outdoor Studio | Niche Research Feed</title><style>
-:root{font:15px system-ui,sans-serif;color:#edf4ff;background:#0b1220}*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:30px auto;padding:0 20px}a{color:#79d9ff}h1{font-size:28px}h2{font-size:19px}p{color:#a1b4cb;line-height:1.55}.card{background:#142235;border:1px solid #2b405d;padding:18px;border-radius:12px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.small{color:#9aafc7;font-size:12px}.tag{background:#25415c;padding:5px 10px;border-radius:35px;color:#c8e1f5;font-size:12px}button{background:#38bdf8;color:#051a2a;padding:10px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}.list{display:grid;gap:10px}.item{background:#0e1c2e;padding:15px;border:1px solid #29405b;border-radius:10px}.item a{font-weight:650}.muted{color:#9fb2ca;font-size:13px}code{font-size:12px;overflow-wrap:anywhere}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outdoor Studio | Nguồn ngách</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:#edf4ff;background:#0b1220}*{box-sizing:border-box}body{margin:0}
+main{max-width:960px;margin:30px auto;padding:0 20px}a{color:#79d9ff}h1{font-size:28px}h2{font-size:19px;margin:0}
+p{color:#a1b4cb;line-height:1.55}.card{background:#142235;border:1px solid #2b405d;padding:18px;border-radius:12px;margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{background:#25415c;padding:5px 10px;border-radius:35px;color:#c8e1f5;font-size:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #2b405d;font-size:13px}
 </style></head><body><main>
-<div class="row"><a href="./agents.html">← Sơ đồ hệ thống</a><span class="tag">RESEARCH FEED · NGUỒN CÔNG KHAI</span></div>
-<h1>Nguồn nghiên cứu</h1>
-<p>Nguồn tham chiếu hiện tại là <a href="https://www.tiktok.com/@mikema.onl" target="_blank" rel="noopener noreferrer">@mikema.onl</a>. Ngách tập trung vào truyện hư cấu tiếng Việt kể bằng ảnh vuốt. Ba hướng thử gồm kinh dị dân gian, bí ẩn đô thị và luật cấm trong sinh hoạt.</p>
-<div class="grid">
-<div class="card"><div class="small">Ngách đang nghiên cứu</div><h2 id="niche">Đang tải</h2><div class="small" id="collected"></div></div>
-<div class="card"><div class="small">Kịch bản</div><h2 id="stage">Chưa có dữ liệu</h2><div class="small" id="detail"></div></div>
-</div>
-<div class="card row"><div><b>Thư viện kịch bản và storyboard</b><p class="muted">Các bản AI tạo thành công lưu riêng tại Supabase và yêu cầu đăng nhập Google.</p><a href="./creative-library.html">Xem kịch bản / phân cảnh →</a></div><button id="reload">Làm mới</button></div>
-<div class="card"><div class="row"><h2>Kết quả RSS gần nhất</h2><span class="tag" id="count">0 nguồn</span></div><div id="items" class="list"></div></div>
-<div class="card"><div class="row"><h2>Nguồn công khai đã đối chiếu</h2><span class="tag" id="webCount">Chưa có dữ liệu</span></div><p class="muted" id="webStamp">Danh sách ghi rõ phần đã quan sát ở từng nguồn.</p><div id="webItems" class="list"></div></div>
-<script>
-const $=s=>document.getElementById(s);
-function node(tag,text,cl){let e=document.createElement(tag);e.textContent=text;if(cl)e.className=cl;return e}
-async function json(path){const r=await fetch(path+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Chưa có lượt chạy thành công");return r.json()}
-async function load(){
-try{const d=await json("./data/hourly_research.json");if(d.status==="awaiting_reference")throw Error("Đang chờ phân tích clip mẫu");$('collected').textContent="Thu thập: "+new Date(d.collected_at).toLocaleString("vi-VN");let items=d.items||[];$('count').textContent=items.length+" tín hiệu";$('items').replaceChildren();for(const i of items){const div=node("div","","item"),a=node("a",i.title||"Không có tiêu đề"),meta=node("p",(i.source_name||"RSS")+" · "+(i.published_at||"không rõ thời gian")+" · RSS metadata, chưa xác minh","small");try{const u=new URL(i.source_url);if(u.protocol!=="https:")throw Error();a.href=u.href;a.target="_blank";a.rel="noopener noreferrer"}catch{a.textContent="Nguồn không hợp lệ"}div.append(a,meta);$('items').append(div)}if(!items.length)$('items').append(node("p","Chưa có tín hiệu.","muted"))}catch(e){$('collected').textContent="Lịch RSS đang tạm dừng.";$('items').replaceChildren(node("p","Chưa có tín hiệu RSS.","muted"))}
-try{const d=await json("./data/pipeline_status.json");if(d.status==="awaiting_reference")throw Error("awaiting reference");$('stage').textContent=(d.stage||"creative")+" · "+(d.status||"unknown");$('detail').textContent=(d.reason||"")+" · "+new Date(d.checked_at).toLocaleString("vi-VN")}catch{$('stage').textContent="Chưa có trạng thái";$('detail').textContent="Chưa có lượt nghiên cứu công khai."}
+<a href="./">← Tổng quan</a>
+<h1>Nguồn ngách</h1><p id="stamp">Đang tải</p>
+<div id="niches"></div>
+<section class="card"><h2>Bài tham chiếu</h2><p id="note"></p><div style="overflow:auto"><table>
+<thead><tr><th>Bài</th><th>Lượt xem</th><th>Tạo lúc (giờ Việt Nam)</th></tr></thead><tbody id="posts"></tbody></table></div></section>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const db=createClient('https://seuechmkcchugdatufus.supabase.co','sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe',{auth:{flowType:'pkce',detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const when=value=>new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+const json=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path);return r.json()};
+function link(title,url){const a=node('a',title);try{const u=new URL(url);if(u.protocol==='https:'){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a}
+async function latest(){
+ const {data:{user}}=await db.auth.getUser();
+ if(user){const {data}=await db.from('agent_runs').select('output').eq('owner_id',user.id).eq('agent_key','research').order('created_at',{ascending:false}).limit(1).maybeSingle();if(data?.output?.niches)return data.output}
+ return json('./data/research.json');
 }
-async function webResearch(){const root=$('webItems');try{const d=await json("./data/hourly_web_research.json");if(d.status==="awaiting_reference"){$('webCount').textContent="0 nguồn web";$('webStamp').textContent="Chưa có lượt nghiên cứu công khai.";root.replaceChildren(node("p","Chưa có nguồn công khai.","muted"));return}const stamp=Date.parse(d.collected_at);if(!Number.isFinite(stamp)||stamp>Date.now()+60000)throw Error("Thời điểm thu thập không hợp lệ");const rows=[];for(const i of d.items||[]){if(i.source_type!=="public_web")continue;try{const u=new URL(i.source_url);const observed=Date.parse(i.observed_at);if(u.protocol!=="https:"||!Number.isFinite(observed)||observed>Date.now()+60000)continue;const card=node("div","","item"),link=node("a",i.title||"Nguồn web");link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";card.append(link,node("p",(i.source_name||"Nguồn công khai")+" · quan sát "+new Date(observed).toLocaleString("vi-VN")+(d.status!=="editorial_curated"&&Date.now()-observed>48*3600000?" · quá 48 giờ":""),"small"));if(i.concept)card.append(node("p",i.concept));if(i.hook)card.append(node("p","Hook: "+i.hook,"muted"));if(i.observed_metadata)card.append(node("p",i.observed_metadata,"small"));rows.push(card)}catch{}}root.replaceChildren(...rows);$('webCount').textContent=rows.length+" nguồn web";$('webStamp').textContent=d.status==="editorial_curated"
-      ? "Đối chiếu: "+new Date(stamp).toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})+". "+(d.source_limitations||"")
-      : "Thu thập: "+new Date(stamp).toLocaleString("vi-VN")+(Date.now()-stamp>48*3600000?" · quá 48 giờ":"");if(!rows.length)root.append(node("p","Chưa có nguồn web hợp lệ.","muted"))}catch(e){$('webCount').textContent="Chưa xác minh";$('webStamp').textContent="Chưa đọc được snapshot web thực tế.";root.replaceChildren(node("p","Chưa có nguồn công khai.","muted"))}}
-async function loadNiche(){
-  try {
-    const config=await json("./data/research_config.json");
-    $('niche').textContent=config.niche||"Chưa xác định";
-  } catch {
-    $('niche').textContent="Chưa đọc được cấu hình";
-  }
-}
-let loading=false;async function syncFeed(){if(loading)return;loading=true;try{await Promise.all([loadNiche(),load(),webResearch()])}finally{loading=false}}
-$('reload').onclick=syncFeed;syncFeed();setInterval(()=>{if(document.visibilityState==="visible")syncFeed()},60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncFeed()});
+try{
+ const result=await latest();
+ $('stamp').textContent='Cập nhật '+when(result.collected_at)+'. '+result.limitations;
+ $('niches').replaceChildren(...result.niches.map((niche,index)=>{
+  const card=node('section','','card'),row=node('div','','row'),s=niche.signals;
+  row.append(node('h2',(index+1)+'. '+niche.label),node('span',niche.score+' điểm · tin cậy '+niche.confidence,'tag'));
+  card.append(row,node('p',(s.youtube?'YouTube trung vị '+Math.round(s.youtube).toLocaleString('vi-VN')+' lượt xem/ngày · ':'')+'Bài tham chiếu trung vị '+Math.round(s.reference).toLocaleString('vi-VN')+' lượt xem ('+niche.reference_posts+' bài) · '+s.suggest+' gợi ý tìm kiếm'));
+  if(niche.ideas.length)card.append(node('p','Đang được tìm: '+niche.ideas.join(', ')));
+  for(const item of niche.videos){const p=node('p','');p.append(link(item.title,item.url));card.append(p)}
+  return card}));
+}catch{$('stamp').textContent='Chưa có lượt nghiên cứu. Chạy: python -m studio research'}
+try{
+ const data=await json('./data/reference_posts.json');$('note').textContent=data.note;
+ $('posts').replaceChildren(...data.posts.map(post=>{const tr=document.createElement('tr'),td=node('td','');
+  td.append(link(post.title+(post.pinned?' (ghim)':''),data.channel+'/photo/'+post.id));
+  tr.append(td,node('td',post.views.toLocaleString('vi-VN')),node('td',when(post.created_at)));return tr}));
+}catch{$('note').textContent='Chưa đọc được danh sách.'}
 </script></main></body></html>

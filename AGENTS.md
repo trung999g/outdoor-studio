@@ -1,14 +1,39 @@
 # Outdoor Studio
 
-## Chọn ngách cho khâu tạo hình
+Dây chuyền tự động làm truyện kinh dị Việt kể bằng ảnh cho TikTok. **Claude viết và kiểm duyệt, Codex vẽ, chủ kênh duyệt và đăng.**
 
-Đọc [skill Outdoor Studio](.agents/skills/outdoor-studio-production/SKILL.md) khi tuyển ý tưởng, viết prompt hoặc kiểm tra bản dựng. Chỉ chuyển ý tưởng sang Creative Library khi đã xác định được khung mở, chuyển động, kết quả quan sát được và điểm cắt. Ghi các thông tin này trong `production_notes.visual_fit`. Tín hiệu RSS và nguồn web được giữ trong Research Feed để biên tập tiếp khi chưa đủ chi tiết dựng.
+Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-studio-production/SKILL.md` và làm đúng theo đó.
 
-## Quy trình biên kịch và dựng
+| Tệp | Việc |
+|---|---|
+| `studio/research.py` | chấm điểm ngách, luân phiên |
+| `studio/story.py` | kiểm tra truyện, khóa thiết kế, dựng prompt, ghép slide và video |
+| `studio/codex.py` | gọi Codex chạy ngầm, đính kèm ảnh mẫu phong cách |
+| `studio/jobs.py` | hàng việc: vẽ song song, soát ảnh, khóa, kiểm cuối |
+| `video/` | dự án Remotion (`Story`, 1080×1920, 30 fps): Codex vẽ ảnh, Remotion chỉ lo chuyển động và chuyển cảnh. Cần `npm install` trong thư mục này |
+| `studio/review.py`, `review.html` | trang duyệt trên máy, `http://127.0.0.1:8790` |
+| `studio/short.py` | bản YouTube Short có nhạc nền tự tổng hợp |
+| `studio/schedule.py` | giờ đăng gợi ý từ lượt xem của kênh |
+| `data/mau/` | 16 slide mẫu để Codex học nét vẽ. Chỉ để trong máy, không đăng lại, không đưa vào Git |
+| `stories/<tên>.json` | nội dung truyện. `stories/<tên>/` là ảnh, slide, trạng thái; không đưa vào Git |
 
-1. Đọc Research Feed và các bản nháp hiện có. Dùng nguồn nhà xuất bản đã đọc làm bằng chứng cho dữ kiện, và RSS như tín hiệu để tìm bài. Đánh dấu rõ nguồn kiểu dựng, nguồn dữ kiện và phần sáng tạo riêng. Chỉ nhận xét hình hoặc tiếng của clip tham khảo khi đã kiểm tra trực tiếp phần đó.
-2. Viết bản kể nguyên bản bằng tiếng Việt. Mở ngay bằng hành động, kết quả hoặc câu hỏi có hình ảnh trong ba giây đầu. Mỗi đoạn trả lời một ý. Xếp theo trình tự nguyên nhân, hành động và kết quả; kết ở một hình ảnh hoặc âm thanh liên hệ với mở đầu. “Hồ sơ 246 lượng vàng” là ví dụ về nhịp dựng, luân phiên toàn cảnh, cận vật thể, chi tiết kết quả và thẻ mốc thời gian. Chọn ngôn ngữ hình phù hợp với từng ngách.
-3. Ghi các trường storyboard `story_beat_id`, `shot_id`, `seconds`, `start_seconds`, `end_seconds`, `action`, `camera`, `state_before`, `state_after`, `image_prompt`, `visual_prompt`, `sound_prompt`, `voiceover` và `transition`. Các mốc phải nối nhau và có tổng đúng thời lượng. Prompt ảnh khóa khung gốc, bối cảnh, chủ thể và điểm nét. Prompt video bắt đầu từ khung đó, nêu hướng chuyển động, điểm tiếp xúc và trạng thái cuối nhìn được. Với montage, mô tả từng insert và vị trí cắt. Chữ tiếng Việt được thêm khi dựng.
-4. Dùng cắt thẳng theo hành động, theo tiếng tiếp xúc hoặc theo chi tiết chung. Dành đủ thời gian để thấy kết quả. Dùng thẻ thời gian khi nén quá trình dài. Giữ cùng trục máy, tay cầm dụng cụ, trang phục, món, đạo cụ, địa điểm và ánh sáng. Cảnh nấu ngoài trời giữ nền rừng hoặc ven suối. Ví dụ, miếng bí rời khỏi thanh bí, hạt nằm trong cốc, hành tỏi chạm dầu trước cú đảo, ngò nằm lại trên mặt món và chanh nhỏ vào bát.
-5. Lời dẫn mặc định dùng Voicebox với giọng nam tiếng Việt, cùng một profile cho cả video. Viết một câu ngắn mỗi cảnh, nhập ngày và số ở dạng dễ đọc. Đo độ dài từng đoạn trước khi ghép. Nếu vượt thời lượng đáng kể, rút câu hoặc điều chỉnh dựng trong storyboard. Giữ lời, âm hiện trường và hiệu ứng thành các lớp riêng. Căn tiếng dao, rót, xèo, nắp và nước khi hành động xuất hiện. Chỉ dùng chế độ ASMR thuần khi brief yêu cầu. Profile Voicebox phải công bố ngôn ngữ tiếng Việt và được nghe thử để xác nhận giọng nam trước khi đặt `VOICEBOX_VOICE`. Nếu chưa có profile phù hợp, lưu kịch bản với giọng chờ xác minh, báo rõ bước âm thanh và không tự đổi sang nhà cung cấp khác.
-6. Kiểm tra bản xuất theo cảnh. Rà hình trước và sau thao tác, hướng tay, liên tục đạo cụ, câu đọc bị cắt, tiếng động lệch hình, phụ đề và tổng thời lượng. Sửa riêng đoạn lỗi. Giữ quy trình nghiên cứu và kịch bản cloud độc lập với máy dựng. Bản xuất vào duyệt thành phẩm trước khi đăng.
+## Thứ tự bắt buộc cho mỗi truyện
+
+1. Viết truyện, mô tả đủ mọi nhân vật và bối cảnh.
+2. Codex vẽ thiết kế từng nhân vật, từng bối cảnh.
+3. Claude soát. Đạt hết thì **khóa** cả lời mô tả lẫn ảnh (`khoa.json`). Chưa khóa thì chưa vẽ cảnh nào.
+4. Codex vẽ bìa, các cảnh và khung chuyển động, luôn kèm ảnh mẫu phong cách và ảnh thiết kế đã khóa.
+5. Claude soát từng ảnh, rồi kiểm cuối slide và video.
+6. Chỉ bài đã qua kiểm cuối mới tới chủ kênh.
+
+## Quy tắc
+
+- Ảnh theo sát phong cách kênh mẫu: nét vẽ, mắt, tóc, màu, ánh sáng, khung chữ. Nhân vật, thực thể, trang phục, cốt truyện, lời kể phải là của mình.
+- Truyện hư cấu. Không máu me, không trẻ em bị hại, không người thật.
+- Codex chạy ngầm bằng `python -m studio draw`, không mở chat mới trong ứng dụng Codex. Không dùng Kling.
+- Đã khóa thì không sửa. Mọi prompt do code ghép, không viết lại bằng tay.
+- Đăng bài theo `DANG-BAI.md` trong thư mục skill. TikTok đăng ảnh slide để người xem tự vuốt, không đăng video; YouTube Shorts mới đăng video. Bìa nào cũng phải có số tập. Chỉ bấm Post hoặc Publish khi chủ kênh đồng ý trong khung chat cho đúng bài đó; lần chạy theo lịch chỉ báo bài sẵn sàng. Không bấm duyệt thay chủ kênh, không sửa `state.json` hay `khoa.json` bằng tay.
+- Không cào TikTok tự động. Bài tham chiếu ghi tay vào `data/reference_posts.json`.
+- Không đổi giới hạn trong `studio.config.json` khi chủ kênh chưa yêu cầu.
+
+Chạy `python -m unittest discover -s tests` trước khi commit.

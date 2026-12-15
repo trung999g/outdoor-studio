@@ -1,0 +1,105 @@
+{
+  "collected_at": "2026-12-15T22:57:05+07:00",
+  "niches": [
+    {
+      "id": "do-thi",
+      "label": "Bí ẩn đô thị",
+      "reference_posts": 2,
+      "signals": {
+        "youtube": 0,
+        "reference": 33100.0,
+        "suggest": 16
+      },
+      "ideas": [
+        "truyện ma chung cư thuận kiều",
+        "truyện ma chung cư 727",
+        "truyện ma chung cư itc",
+        "truyện ma chung cư 727 trần hưng đạo",
+        "truyện ma chung cư thanh đa",
+        "truyện ma vũ mập chung cư",
+        "truyện ma đình soạn chung cư",
+        "truyện ma bệnh viện chợ rẫy",
+        "truyện ma bệnh viện bạch mai",
+        "truyện ma bệnh viện đồng nai",
+        "truyện ma bệnh viện từ dũ",
+        "truyện ma bệnh viện bỏ hoang"
+      ],
+      "videos": [],
+      "score": 98.6,
+      "confidence": "thấp"
+    },
+    {
+      "id": "dan-gian",
+      "label": "Kinh dị dân gian Việt Nam",
+      "reference_posts": 8,
+      "signals": {
+        "youtube": 0,
+        "reference": 12300.0,
+        "suggest": 18
+      },
+      "ideas": [
+        "truyện ma dân gian việt nam",
+        "truyện ma dân gian miền tây",
+        "truyện ma dân gian nguyễn huy",
+        "truyện ma dân gian có thật",
+        "truyện ma dân gian trung quốc",
+        "truyện ma dân gian kỳ truyện",
+        "truyện ma dân gian làng quê",
+        "truyện ma dân gian và tâm linh",
+        "truyện ma dân gian hoạt hình",
+        "truyện ma làng quê quàng a tũn",
+        "truyện ma làng quê đình soạn",
+        "truyện ma làng quê phong kiến"
+      ],
+      "videos": [],
+      "score": 94.1,
+      "confidence": "thấp"
+    },
+    {
+      "id": "luat-cam",
+      "label": "Luật cấm trong sinh hoạt",
+      "reference_posts": 1,
+      "signals": {
+        "youtube": 0,
+        "reference": 8267,
+        "suggest": 16
+      },
+      "ideas": [
+        "điều cấm kỵ vào ban đêm",
+        "những điều cấm kỵ ban đêm",
+        "điều cấm kỵ khi lái xe ban đêm",
+        "10 điều cấm kỵ vào ban đêm",
+        "những điều cấm kỵ trong ban đêm",
+        "5 điều cấm kỵ vào ban đêm",
+        "những điều cấm kỵ khi ban đêm",
+        "những điều cấm kỵ không nên làm vào ban đêm",
+        "những điều cấm kỵ khi lái xe vào ban đêm",
+        "truyện ma quy tắc kinh dị",
+        "truyện ma reddit quy tắc",
+        "truyện ma những quy tắc"
+      ],
+      "videos": [],
+      "score": 90.3,
+      "confidence": "thấp"
+    },
+    {
+      "id": "ca-dem",
+      "label": "Kinh dị nghề nghiệp ca đêm",
+      "reference_posts": 0,
+      "signals": {
+        "youtube": 0,
+        "reference": 0,
+        "suggest": 2
+      },
+      "ideas": [
+        "truyện ma trực đêm ở bệnh viện",
+        "truyện ma bảo vệ trực đêm"
+      ],
+      "videos": [],
+      "score": 70.5,
+      "confidence": "thấp"
+    }
+  ],
+  "errors": [],
+  "limitations": "Điểm so sánh tương đối giữa các ngách trong cấu hình. Khi chưa có YOUTUBE_API_KEY, hệ thống chưa đo được lượt xem nên độ tin cậy thấp."
+}

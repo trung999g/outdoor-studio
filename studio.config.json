@@ -1,0 +1,82 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "channel": {
+    "brand": "CHUYẾN THUYỀN ÂM PHỦ"
+  },
+  "research": {
+    "niches": [
+      {
+        "id": "ca-dem",
+        "label": "Kinh dị nghề nghiệp ca đêm",
+        "seeds": [
+          "truyện ma bảo vệ ca đêm",
+          "truyện ma trực đêm"
+        ]
+      },
+      {
+        "id": "dan-gian",
+        "label": "Kinh dị dân gian Việt Nam",
+        "seeds": [
+          "truyện ma dân gian",
+          "truyện ma làng quê"
+        ]
+      },
+      {
+        "id": "do-thi",
+        "label": "Bí ẩn đô thị",
+        "seeds": [
+          "truyện ma chung cư",
+          "truyện ma bệnh viện"
+        ]
+      },
+      {
+        "id": "luat-cam",
+        "label": "Luật cấm trong sinh hoạt",
+        "seeds": [
+          "điều cấm kỵ ban đêm",
+          "truyện ma quy tắc"
+        ]
+      }
+    ]
+  },
+  "story": {
+    "posts_min": 2,
+    "posts_max": 4,
+    "scenes_min": 12,
+    "scenes_max": 16,
+    "style": "dark semi-realistic East Asian graphic novel illustration, clearly drawn and not a photograph: crisp dark ink contours on faces, hands and clothes, smooth painted shading, large glossy expressive eyes, small fine nose and lips, hair drawn strand by strand with loose wisps over the face, detailed cloth folds, richly detailed real-life background, low-saturation teal and charcoal palette with one small warm or red accent",
+    "negative": "see-through or clinging wet clothes, revealing clothes, photograph, 3D render, chibi, flat vector art, readable text, letters, watermark, logo, gore, blood, extra fingers, deformed hands, duplicated person, different face, different outfit",
+    "hashtags": [
+      "#truyenma",
+      "#kinhdi",
+      "#truyenmaviet",
+      "#kechuyen"
+    ],
+    "moving_scenes": 3
+  },
+  "schedule": {
+    "candidates": [
+      "20:00",
+      "11:30",
+      "21:30",
+      "17:30",
+      "23:00",
+      "06:30"
+    ],
+    "min_own_posts": 10,
+    "min_gap_hours": 3
+  },
+  "limits": {
+    "images_per_day": 120,
+    "auto_redo_per_image": 2,
+    "posts_waiting": 4
+  },
+  "review_port": 8790,
+  "codex": {
+    "parallel": 3,
+    "effort": "low",
+    "timeout_minutes": 12,
+    "weekly_stop_percent": 80,
+    "style_slides": [4, 5, 7, 8, 9, 16]
+  }
+}
