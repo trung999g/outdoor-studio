@@ -57,7 +57,8 @@ def analyse(own, reference=()):
         raise StudioError("schedule.candidates cần ít nhất hai giờ cách nhau đủ min_gap_hours")
     learning = len(own) < RULES["min_own_posts"]
     second = min(others, key=lambda slot: slot["evidence"]) if learning else max(others, key=lambda slot: slot["score"])
-    return {"slots": slots, "chosen": sorted([best["time"], second["time"]]), "own_posts": len(own),
+    chosen = RULES.get("daily_times") or sorted([best["time"], second["time"]])  # fixed daily times win when set
+    return {"slots": slots, "chosen": chosen, "own_posts": len(own),
             "status": "đang thử nghiệm" if learning else "dựa trên dữ liệu kênh",
             "analysed_at": now().isoformat()}
 

@@ -5,6 +5,7 @@ write or inspect. No picture reaches the owner before Claude has passed it, and 
 before the designs of every character and place are approved and locked.
 """
 import concurrent.futures as futures
+import datetime as dt
 import os
 import re
 import shutil
@@ -259,6 +260,50 @@ def waiting_posts():
     return sum(post.get("status") in ("cho-duyet", "da-duyet") for name in names() for post in state(name)["posts"].values())
 
 
+def scheduled_posts():
+    """Posts whose platform will publish them later: they no longer wait for the owner, but they pile up."""
+    return sum(post.get("status") == "da-hen" for name in names() for post in state(name)["posts"].values())
+
+
+def plan():
+    """Hand out the next free posting slots to finished posts, taking turns between stories.
+
+    Posts with a warning are held for the owner. A story's episodes keep their order, so a later
+    episode is only planned once every episode before it is posted, scheduled or planned.
+    """
+    every = {name: state(name)["posts"] for name in names()}
+    taken = {moment for posts in every.values() for post in posts.values()
+             for moment in [post.get("scheduled", {}).get("tiktok")] if moment}
+    queues, held = {}, []
+    for name, posts in every.items():
+        files = state(name)["files"]
+        made, blocked = story.load(name), False
+        for index in range(1, len(made["posts"]) + 1):
+            post = posts.get(str(index), {})
+            if post.get("status") in ("da-dang", "da-hen"):
+                continue
+            if blocked or post.get("status") not in ("cho-duyet", "da-duyet"):
+                blocked = True
+                continue
+            if any(files.get(file, {}).get("flag") for file in post_files(made, index)):
+                held.append({"story": name, "index": index, "why": "có cảnh báo, chờ chủ kênh xem"})
+                blocked = True
+                continue
+            queues.setdefault(name, []).append(index)
+    last = {name: max([post.get("scheduled", {}).get("tiktok", "") for post in posts.values()] or [""])
+            for name, posts in every.items()}
+    order, total = [], sum(map(len, queues.values()))
+    while len(order) < total:
+        for name in sorted((name for name in queues if queues[name]), key=lambda name: (last[name], name)):
+            order.append((name, queues[name].pop(0)))
+            last[name] = "~"  # whoever just went to the back of the line
+    plan_ = []
+    for (name, index), moment in zip(order, schedule.next_slots(schedule.RULES["daily_times"], len(order), taken)):
+        youtube = parse_time(moment) + dt.timedelta(minutes=schedule.RULES["youtube_after_minutes"])
+        plan_.append({"story": name, "index": index, "tiktok": moment, "youtube": youtube.isoformat()})
+    return {"plan": plan_, "held": held}
+
+
 def next_job():
     """Return the next job. Joining slides and video needs no judgement, so it happens here at once."""
     while True:
@@ -272,7 +317,10 @@ def next_job():
                 break
         if not job:
             count = waiting_posts()
-            if count >= LIMITS["posts_waiting"]:
+            backlog = scheduled_posts()
+            if backlog >= LIMITS["posts_scheduled"]:
+                job = {"do": "dung", "reason": f"Đã hẹn sẵn {backlog} bài chờ đăng; chưa viết truyện mới"}
+            elif count >= LIMITS["posts_waiting"]:
                 job = {"do": "dung", "reason": f"Có {count} bài đang chờ bạn duyệt hoặc đăng; chưa viết truyện mới"}
             else:
                 recent = [read_json(STORIES / f"{name}.json")["niche"] for name in names()[-3:]]
@@ -348,7 +396,7 @@ def redo(name, file, note, by_owner=False):
             raise StudioError(f"{file} đã hết lượt tự vẽ lại; dùng flag để chủ kênh quyết định")
         if data.get("locked") and file in designs(made):
             raise StudioError("Nhân vật và bối cảnh đã khóa, không vẽ lại được")
-        if file != "bia" and any(posts.get(index, {}).get("status") == "da-dang" for index in touched):
+        if file != "bia" and any(posts.get(index, {}).get("status") in ("da-dang", "da-hen") for index in touched):
             raise StudioError("Bài đã đăng, không vẽ lại được")
         old = STORIES / name / "images" / "cu"
         old.mkdir(parents=True, exist_ok=True)
@@ -361,7 +409,7 @@ def redo(name, file, note, by_owner=False):
         item["note"] = note[:400]
         item["redone"] = 0 if by_owner else item.get("redone", 0) + 1
         for index in touched:
-            if posts.get(index, {}).get("status") != "da-dang":
+            if posts.get(index, {}).get("status") not in ("da-dang", "da-hen"):
                 posts.pop(index, None)
 
 
@@ -389,6 +437,24 @@ LINKS = {"url": ("TikTok", r"https://(www\.)?tiktok\.com/@[\w.]+/(photo|video)/\
          "youtube_url": ("YouTube", r"https://((www\.)?youtube\.com/shorts/|youtu\.be/)[\w-]{11}([?/].*)?")}
 
 
+def scheduled(name, index, platform, when):
+    """The owner approved this post and the platform itself will publish it at `when` (ISO time)."""
+    names_, moment = {label.lower(): label for label, _ in LINKS.values()}, parse_time(when)
+    if platform not in names_:
+        raise StudioError("Nơi đăng phải là tiktok hoặc youtube")
+    if moment <= now():
+        raise StudioError("Giờ hẹn đã qua")
+    with edit_json(state_path(name)) as data:
+        post = data.get("posts", {}).get(str(index), {})
+        if post.get("status") not in ("cho-duyet", "da-duyet", "da-hen"):
+            raise StudioError("Bài chưa qua kiểm cuối hoặc đã đăng rồi")
+        if platform in post.get("scheduled", {}):
+            raise StudioError(f"Bài đã hẹn giờ trên {names_[platform]} rồi")
+        post.setdefault("scheduled", {})[platform] = moment.isoformat()
+        post["status"] = "da-hen"
+    report(f"Đã hẹn bài {index} của {story.load(name)['name']} lên {names_[platform]} lúc {moment:%H:%M %d/%m}")
+
+
 def posted(name, index, url):
     """Claude published this post after the owner said yes in chat. Each platform is recorded once.
 
@@ -399,13 +465,14 @@ def posted(name, index, url):
         raise StudioError("Liên kết phải là một bài trên TikTok hoặc YouTube Shorts")
     with edit_json(state_path(name)) as data:
         post = data.get("posts", {}).get(str(index), {})
-        if post.get("status") not in ("cho-duyet", "da-duyet", "da-dang"):
+        if post.get("status") not in ("cho-duyet", "da-duyet", "da-hen", "da-dang"):
             raise StudioError("Bài chưa qua kiểm cuối")
         if post.get(field) or (field == "url" and post["status"] == "da-dang"):
             raise StudioError(f"Bài đã đăng trên {LINKS[field][0]} rồi")
         post[field] = url
         if field == "url":
-            post.update(status="da-dang", posted_at=now().isoformat())
+            planned = post.get("scheduled", {}).get("tiktok")  # a scheduled post went live then, not now
+            post.update(status="da-dang", posted_at=planned if planned and parse_time(planned) <= now() else now().isoformat())
     report(f"Đã đăng bài {index} của {story.load(name)['name']} lên {LINKS[field][0]}")
 
 
@@ -426,7 +493,7 @@ def overview():
                           "status": progress["status"] if progress.get("status", "kiem-cuoi") != "kiem-cuoi" else "dang-lam",
                           "flags": [[file, data["files"][file]["flag"]] for file in post_files(made, index)
                                     if data["files"].get(file, {}).get("flag")], "version": progress.get("ready_at"),
-                          "posted_at": progress.get("posted_at"), "views": progress.get("views"),
+                          "posted_at": progress.get("posted_at"), "scheduled": progress.get("scheduled"), "views": progress.get("views"),
                           "files": ["bia"] + [scene["file"] for scene in post["scenes"]],
                           "drawn": drawn, "total": len(shots(made))})
     posted = [post for post in posts if post.get("status") == "da-dang"]

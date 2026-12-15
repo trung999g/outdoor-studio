@@ -42,6 +42,8 @@ def main():
     add("release", jobs.release, "Claude: bài đạt kiểm cuối, chuyển chủ kênh duyệt", "story", "index")
     add("short", short.make, "Claude: tạo bản YouTube Short có nhạc nền", "story", "index")
     add("posted", jobs.posted, "Claude: đã đăng sau khi chủ kênh đồng ý trong chat", "story", "index", "url")
+    add("scheduled", jobs.scheduled, "Claude: TikTok hoặc YouTube sẽ tự đăng vào giờ đã hẹn", "story", "index", "platform", "when")
+    add("plan", lambda: show(jobs.plan()), "Claude: chia giờ đăng xen kẽ cho các bài đã xong")
     add("stuck", lambda reason: jobs.report(reason, True), "Claude: báo chủ kênh việc đang kẹt", "reason")
     args = parser.parse_args()
     STORIES.mkdir(exist_ok=True)

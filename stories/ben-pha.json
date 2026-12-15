@@ -144,7 +144,8 @@
             "ha19"
           ],
           "location": "duoinuoc",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "She sinks slowly, hair and bubbles drift upward, faint light ripples"
         },
         {
           "title": "Vé của cô đâu",
@@ -208,7 +209,8 @@
             "camden"
           ],
           "location": "benpha",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "Fog drifts across the ramp, the blue flame flickers, nobody moves"
         },
         {
           "title": "Những người không có bóng",
@@ -276,7 +278,8 @@
             "soatve"
           ],
           "location": "quayve",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "The white face leans a little closer, her eyes widen, her breath trembles"
         },
         {
           "title": "Vé phải có người bán",
@@ -314,7 +317,11 @@
           ],
           "location": "buongmay"
         }
-      ]
+      ],
+      "youtube": {
+        "title": "Đừng xé vé cho khách không có bóng | Tập 1",
+        "text": "“Sau này gặp khách không có bóng, đừng xé vé. Đừng hỏi tên. Đừng nhận tiền.”\n\nHạ bán vé ca đêm ở bến phà Vàm Trăng. Một đêm, người quen nhất trong xóm chìa cho cô một chiếc vé vàng. Dưới chân dì không có gì cả.\n\nNếu là bạn, bạn có nhận chiếc vé đó không?"
+      }
     },
     {
       "arc": "Bài 2: Người ngồi trong quầy vé",
@@ -372,7 +379,8 @@
           "characters": [
             "ha"
           ],
-          "location": "quayve"
+          "location": "quayve",
+          "motion": "Her closed-eyed smile stays still while her hand slowly pushes out the ticket"
         },
         {
           "title": "Chín người trong xóm",
@@ -406,7 +414,8 @@
             "ha"
           ],
           "location": "quayve",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "The tiny bell trembles, blue light creeps across the counter"
         },
         {
           "title": "Giọng của người khác",
@@ -466,7 +475,7 @@
           "label": "Chuyến thứ hai",
           "voiceover": "Tiếng còi phà vang lên. Dì Tư đang đi xuống bến, chân trần, mắt nhắm nghiền.",
           "camera": "Wide tracking shot from behind",
-          "action": "Aunt Tu walks barefoot and asleep down the ramp without a shadow toward a black ferry emerging from fog, Ha runs after her",
+          "action": "Aunt Tu walks barefoot and asleep down the ramp without a shadow toward an old black wooden ferry (low flat hull of rotten blackened planks, open deck under a small thatched roof, no lights, no metal, no wheelhouse) emerging from fog, Ha runs after her",
           "characters": [
             "ditu",
             "ha"
@@ -478,15 +487,20 @@
           "title": "Người đưa tay đón dì",
           "voiceover": "Trên mũi phà có người đưa tay đón dì. Không phải người soát vé. Là ông ngoại tôi.",
           "camera": "Low angle toward the ferry bow",
-          "action": "Grandfather Sau stands on the bow of the black ferry, soaked, expressionless, hand extended to Aunt Tu, blue lantern light behind him",
+          "action": "Grandfather Sau stands on the bow of the old black wooden ferry (low flat hull of rotten blackened planks, open deck under a small thatched roof, no lights, no metal, no wheelhouse), soaked, expressionless, hand extended to Aunt Tu, blue lantern light behind him",
           "characters": [
             "ong",
             "ditu"
           ],
           "location": "benpha",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "He slowly extends his hand, water drips from his sleeve, fog rolls"
         }
-      ]
+      ],
+      "youtube": {
+        "title": "Hai giờ sáng, ai ngồi trong quầy vé? | Tập 2",
+        "text": "Camera quay rõ: hai giờ mười ba sáng, tôi vẫn mỉm cười bán vé. Trước quầy không có ai.\n\nChín tờ vé vàng, chín người trong xóm. Hạ phải tìm ra ai đang mượn tay mình.\n\nBạn có dám xem lại camera nhà mình lúc nửa đêm không?"
+      }
     },
     {
       "arc": "Bài 3: Ông ngoại trên chuyến phà",
@@ -500,7 +514,8 @@
             "ong"
           ],
           "location": "benpha",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "Water drips from his sleeves, he stares without blinking, fog drifts"
         },
         {
           "title": "Giữ dì lại",
@@ -529,7 +544,7 @@
           "title": "Tuấn giật cần",
           "voiceover": "Tuấn lao tới giật cần, nâng cầu dẫn lên. Chiếc phà không người lái lùi dần vào sương.",
           "camera": "Dynamic low angle",
-          "action": "Tuan pulls a heavy rusty lever with both hands, the steel ramp lifting, the black ferry sliding back into fog",
+          "action": "Tuan pulls a heavy rusty lever with both hands, the steel ramp lifting, the old black wooden ferry (low flat hull of rotten blackened planks, open deck under a small thatched roof, no lights, no metal, no wheelhouse) sliding back into fog",
           "characters": [
             "tuan"
           ],
@@ -627,7 +642,8 @@
             "ha"
           ],
           "location": "benpha",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "Wet hair sways, the blue flame flickers in her eyes"
         },
         {
           "title": "Cái lắc đầu",
@@ -663,9 +679,14 @@
             "camden"
           ],
           "location": "quayve",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "The figure behind the glass slowly leans closer"
         }
-      ]
+      ],
+      "youtube": {
+        "title": "Tờ vé thứ mười ghi tên anh ấy | Tập 3",
+        "text": "Sáu năm rồi tôi mới gặp lại ông. Áo ông còn nhỏ nước, và dưới chân ông không có bóng.\n\nChín tờ vé đã bán. Tờ thứ mười nằm trên quầy, mực còn ướt.\n\nMột người đổi lấy hai người, bạn có xuống phà không?"
+      }
     },
     {
       "arc": "Bài cuối: Tờ vé số 0001",
@@ -675,12 +696,13 @@
           "label": "Chuyến cuối cùng",
           "voiceover": "Đêm thứ ba, nước sông đứng im. Chiếc phà cập bến mà không gợn một con sóng.",
           "camera": "Very wide symmetrical shot",
-          "action": "The black ferry arrives at the ramp over mirror-still water, a small Ha stands alone at the top of the ramp",
+          "action": "the old black wooden ferry (low flat hull of rotten blackened planks, open deck under a small thatched roof, no lights, no metal, no wheelhouse) arrives at the ramp over mirror-still water, a small Ha stands alone at the top of the ramp",
           "characters": [
             "ha"
           ],
           "location": "benpha",
-          "mood": "am-phu"
+          "mood": "am-phu",
+          "motion": "The ferry glides in slowly without a ripple"
         },
         {
           "title": "Hai người đi trong mơ",
@@ -740,7 +762,8 @@
           "characters": [
             "ditu"
           ],
-          "location": "benpha"
+          "location": "benpha",
+          "motion": "The shadow flows like water to her feet"
         },
         {
           "title": "Trả vé cho Tuấn",
@@ -831,7 +854,7 @@
           "title": "Chuyến phà rời bến",
           "voiceover": "Chiếc phà tan vào sương sớm. Trên tay tôi, chuông bạc nứt làm đôi.",
           "camera": "Wide shot from behind Ha",
-          "action": "The ferry fades into golden mist with Grandfather Sau and the Ticket Inspector at the rail, Ha raises her hand, the tiny bell split in two on her bracelet",
+          "action": "The old black wooden ferry (low flat hull of rotten blackened planks, open deck under a small thatched roof, no lights, no metal, no wheelhouse) fades into golden mist with Grandfather Sau and the Ticket Inspector at the rail, Ha raises her hand, the tiny bell split in two on her bracelet",
           "characters": [
             "ha",
             "ong",
@@ -861,9 +884,14 @@
               "always with a tarnished silver bracelet with one tiny round bell on her left wrist",
               "with a bare left wrist"
             ]
-          }
+          },
+          "motion": "The lamp flickers once, her smile stays, fog drifts behind her"
         }
-      ]
+      ],
+      "youtube": {
+        "title": "Đừng hỏi tên người cầm đèn xanh | Tập 4 (Cuối)",
+        "text": "Đêm thứ ba, nước sông đứng im. Chiếc phà cập bến mà không gợn một con sóng.\n\nHạ chỉ còn một con dấu, một cuộn vé và một câu mà ông ngoại cấm cô hỏi.\n\nXem hết rồi, bạn thử nhìn lại xem dưới chân Hạ có gì."
+      }
     }
   ]
 }

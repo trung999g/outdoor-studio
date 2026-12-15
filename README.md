@@ -24,4 +24,4 @@ Trang web cũ (`*.html` ở thư mục gốc) và Supabase không tham gia quy t
 
 ## Đăng TikTok và YouTube Shorts
 
-Nhắn Claude "đăng bài 1". Claude chuẩn bị cả hai trang rồi hỏi bạn một lần; bạn đồng ý thì mới đăng. Bản Short tự có nhạc nền do studio tạo. Muốn dùng nhạc khác thì đặt tệp mà kênh có quyền sử dụng vào `stories/<tên truyện>/nhac.mp3`.
+Nhắn Claude "đăng bài 1". Claude chuẩn bị cả hai trang rồi hỏi bạn một lần; bạn đồng ý thì mới đăng. Bản Short dùng nhạc ở mục `music` trong `studio.config.json` và tự ghi nguồn trong mô tả. Muốn một truyện dùng nhạc khác thì đặt tệp mà kênh có quyền sử dụng vào `stories/<tên truyện>/nhac.mp3`, ghi nguồn trong `nhac.txt` cạnh đó.

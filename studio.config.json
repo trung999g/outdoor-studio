@@ -1,7 +1,15 @@
 {
   "timezone": "Asia/Ho_Chi_Minh",
   "channel": {
-    "brand": "CHUYẾN THUYỀN ÂM PHỦ"
+    "brand": "CHUYẾN THUYỀN ÂM PHỦ",
+    "youtube": {
+      "handle": "@thuyenamphu.ve02",
+      "id": "UCwPsTbGoddTOQi468MQRq8g"
+    }
+  },
+  "music": {
+    "file": "data/nhac/SCP-x5x.mp3",
+    "credit": "Nhạc: \"SCP-x5x (Outer Thoughts)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
   },
   "research": {
     "niches": [
@@ -64,12 +72,15 @@
       "06:30"
     ],
     "min_own_posts": 10,
-    "min_gap_hours": 3
+    "min_gap_hours": 3,
+    "daily_times": ["08:00", "11:30", "15:00", "19:00", "21:30"],
+    "youtube_after_minutes": 90
   },
   "limits": {
     "images_per_day": 120,
     "auto_redo_per_image": 2,
-    "posts_waiting": 4
+    "posts_waiting": 4,
+    "posts_scheduled": 15
   },
   "review_port": 8790,
   "codex": {

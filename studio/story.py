@@ -201,7 +201,7 @@ def plan(story):
             scenes.append({**scene, "n": number, "file": f"canh-{number:02d}", "attach": files(scene),
                            "prompt": shot_prompt(scene, people, places)})
         posts.append({"episode": f"TẬP {index}" + (" · CUỐI" if index == len(story["posts"]) else ""), "arc": post.get("arc", ""),
-                      "caption": caption(story, index), "scenes": scenes})
+                      "caption": caption(story, index), "youtube": post.get("youtube", {}), "scenes": scenes})
     return {
         "name": story["name"], "title": story["title"], "title_highlight": story["title_highlight"],
         "summary": story["summary"], "rules": story["rules"],

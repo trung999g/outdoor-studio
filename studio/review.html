@@ -34,6 +34,7 @@ async function load(){
   s.className=D.status.stuck?'stuck':'dim';
   const making=[...new Set(by('dang-lam').map(p=>p.story))].map(n=>by('dang-lam').filter(p=>p.story===n));
   $('#list').innerHTML=part('Cần bạn duyệt',by('cho-duyet'),full)+part('Đã duyệt, chờ bạn đăng',by('da-duyet'),full)
+    +part('Đã hẹn giờ, tự đăng',by('da-hen'),p=>box(p,Object.entries(p.scheduled).map(([n,t])=>`<p>${n==='tiktok'?'TikTok':'YouTube'}: <b>${E(when(t))}</b></p>`).join('')))
     +part('Nhập lượt xem để học giờ đăng',D.posts.filter(p=>p.ask_views),p=>box(p,`<p class="dim">Đăng ${E(when(p.posted_at))}</p><button data-a="luot-xem">Nhập lượt xem</button>`))
     +part('Codex vẽ, Claude kiểm duyệt',making,g=>`<p>${E(g[0].name)}: còn ${g.length} bài chưa xong, đã có ${g[0].drawn}/${g[0].total} ảnh.${D.drawing.length?` Codex đang vẽ: ${E(D.drawing.join(', '))}.`:''}</p>`)
     +part('Truyện có lỗi',D.posts.filter(p=>p.error),p=>`<p class="stuck">${E(p.error)}</p>`)

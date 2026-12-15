@@ -183,6 +183,42 @@ class Line(Case):
             with self.assertRaises(common.StudioError):
                 jobs.posted("ben-pha", 1, again)
 
+    def test_scheduled_post_waits_for_its_hour(self):
+        with common.edit_json(jobs.state_path("ben-pha")) as data:
+            data["posts"] = {"2": {"status": "cho-duyet"}}
+        with self.assertRaises(common.StudioError):
+            jobs.scheduled("ben-pha", 2, "tiktok", "2020-01-01T20:00:00+07:00")
+        for platform in ("tiktok", "youtube"):
+            jobs.scheduled("ben-pha", 2, platform, "2099-01-01T20:00:00+07:00")
+            with self.assertRaises(common.StudioError):
+                jobs.scheduled("ben-pha", 2, platform, "2099-01-02T20:00:00+07:00")
+        self.assertEqual(jobs.overview()["posts"][1]["status"], "da-hen")
+        jobs.posted("ben-pha", 2, "https://www.tiktok.com/@a.b/photo/123")
+        self.assertEqual(jobs.state("ben-pha")["posts"]["2"]["status"], "da-dang")
+
+    def test_plan_hands_out_daily_slots_and_holds_warnings(self):
+        made = story.load("ben-pha")
+        flagged = jobs.post_files(made, 3)[-1]
+        with common.edit_json(jobs.state_path("ben-pha")) as data:
+            data["posts"] = {"1": {"status": "da-dang"}, "2": {"status": "cho-duyet"}, "3": {"status": "cho-duyet"}}
+            data.setdefault("files", {}).setdefault(flagged, {})["flag"] = "chi tiết bị chữ che"
+        result = jobs.plan()
+        self.assertEqual([(item["story"], item["index"]) for item in result["plan"]], [("ben-pha", 2)])
+        self.assertEqual([item["index"] for item in result["held"]], [3])
+        slot = common.parse_time(result["plan"][0]["tiktok"])
+        self.assertIn(f"{slot:%H:%M}", schedule.RULES["daily_times"])
+        self.assertEqual(common.parse_time(result["plan"][0]["youtube"]) - slot, dt.timedelta(minutes=schedule.RULES["youtube_after_minutes"]))
+
+    def test_every_episode_keeps_the_first_sound(self):
+        first, other = common.STORIES / "a.mp3", common.STORIES / "b.mp3"
+        first.write_bytes(b"a")
+        other.write_bytes(b"b")
+        data = {}
+        short.lock_sound("ben-pha", first, data)
+        short.lock_sound("ben-pha", first, data)
+        with self.assertRaises(common.StudioError):
+            short.lock_sound("ben-pha", other, data)
+
     def test_short_has_sound_and_fits_the_upload_limit(self):
         folder = common.STORIES / "ben-pha" / "bai-1"
         folder.mkdir(parents=True)
@@ -310,7 +346,8 @@ class Choices(unittest.TestCase):
         base = common.now().replace(minute=0, second=0)
         own = [{"published_at": (base - dt.timedelta(days=day)).replace(hour=hour).isoformat(), "views": views}
                for day in range(1, 8) for hour, views in ((20, 9000), (11, 300))]
-        result = schedule.run(own)
+        with mock.patch.object(schedule, "RULES", {**schedule.RULES, "daily_times": None}):
+            result = schedule.run(own)
         self.assertIn("20:00", result["chosen"])
         self.assertEqual(result["own_posts"], 14)
 

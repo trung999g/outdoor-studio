@@ -1,12 +1,16 @@
 """The YouTube Short of a finished post: the same video, small enough to upload, with a dark ambient track.
 
-The track is synthesised here, so it has no owner and no copyright claim. TikTok's own sounds may not be
-used on YouTube. To use other music, put a file the channel has the rights to at stories/<story>/nhac.mp3.
+The music is the channel's licensed track ("music" in studio.config.json); its credit goes into the description,
+because the licence requires it. stories/<story>/nhac.mp3 replaces it for one story, with its credit in nhac.txt.
+Without any file the track is synthesised here. TikTok's own sounds may not be used on YouTube.
 """
+import hashlib
 import zlib
 
+from pathlib import Path
+
 from . import cards, jobs, story
-from .common import STORIES, StudioError, log
+from .common import CONFIG, STORIES, StudioError, edit_json, log
 
 LIMIT = 9_500_000  # the browser tool takes less than 10 MB per upload
 LONGEST = 180  # seconds; a longer vertical video is not a Short
@@ -32,18 +36,50 @@ def ambient(name):
     return [part.replace(",17)", "\\,17)") if "mod(" in part else part for part in inputs], graph
 
 
+def music(name):
+    """The track for a story and the credit its licence asks for."""
+    own, credit = STORIES / name / "nhac.mp3", STORIES / name / "nhac.txt"
+    if own.is_file():
+        return own, credit.read_text(encoding="utf-8").strip() if credit.is_file() else ""
+    shared = CONFIG.get("music", {})
+    path = Path(__file__).resolve().parent.parent / shared.get("file", "")
+    return (path, shared["credit"]) if path.is_file() else (None, "")
+
+
+def lock_sound(name, track, data):
+    """Every episode of a story keeps the sound of the episode before it."""
+    sound = hashlib.sha256(track.read_bytes()).hexdigest()[:16] if track else "tong-hop"
+    if data.setdefault("sound", {}).setdefault("youtube", sound) != sound:
+        raise StudioError("Các tập của một truyện phải dùng đúng một âm thanh; nhạc hiện tại khác nhạc của tập trước")
+
+
+def words(made, post, index, credit):
+    """Title and description. A story may carry its own under posts[].youtube: {"title", "text"}."""
+    own, last = post.get("youtube", {}), index == len(made["posts"])
+    title = own.get("title") or f"{made['title']} | Tập {index}{' (Cuối)' if last else ''}"
+    call = "Đăng ký để lên chuyến sau." if last else f"Đăng ký để xem Tập {index + 1}."
+    tags = " ".join(CONFIG["story"]["hashtags"][:4])
+    text = "\n\n".join(filter(None, (own.get("text"), call, "Truyện hư cấu. Hình ảnh tạo bằng AI.", credit, f"#shorts {tags}")))
+    if len(title) > 100:
+        raise StudioError(f"Tiêu đề YouTube dài {len(title)} ký tự, tối đa 100")
+    return title, text
+
+
 def make(name, index):
     """Write short.mp4 and short.txt beside the slides of a post that has passed the final check."""
     index = int(index)
     made, folder = story.load(name), STORIES / name / f"bai-{index}"
-    if jobs.state(name)["posts"].get(str(index), {}).get("status") not in ("cho-duyet", "da-duyet", "da-dang"):
+    if jobs.state(name)["posts"].get(str(index), {}).get("status") not in ("cho-duyet", "da-duyet", "da-hen", "da-dang"):
         raise StudioError("Bài chưa qua kiểm cuối")
     source, target, draft = folder / "video.mp4", folder / "short.mp4", folder / "short-nhap.mp4"
     seconds, _ = cards.inspect(source)
     if seconds > LONGEST:
         raise StudioError(f"Video dài {seconds:.0f} giây, Short tối đa {LONGEST} giây")
-    own = STORIES / name / "nhac.mp3"
-    inputs, graph = (["-stream_loop", -1, "-i", own], "[1:a]anull[mix]") if own.is_file() else ambient(name)
+    track, credit = music(name)
+    with edit_json(jobs.state_path(name)) as data:
+        lock_sound(name, track, data)
+    title, text = words(made, made["posts"][index - 1], index, credit)
+    inputs, graph = (["-stream_loop", -1, "-i", track], "[1:a]anull[mix]") if track else ambient(name)
     graph += f";[mix]loudnorm=I=-16:TP=-1.5:LRA=9,afade=t=in:d=1.5,afade=t=out:st={seconds - 3:.2f}:d=3,aresample=48000[a]"
     rate = round((LIMIT * 8 / seconds - 112_000) * .93)  # bits per second left for the picture
     cards.ffmpeg("-i", source, *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
@@ -54,6 +90,5 @@ def make(name, index):
         draft.unlink()
         raise StudioError("Bản Short dựng lỗi")
     draft.replace(target)
-    title, _, rest = made["posts"][index - 1]["caption"].partition("\n")
-    (folder / "short.txt").write_text(f"{title[:91]} #shorts\n\n{rest}\n", encoding="utf-8")
+    (folder / "short.txt").write_text(f"{title}\n\n{text}\n", encoding="utf-8")
     log(f"Đã tạo {target.relative_to(STORIES)}: {length:.0f} giây, {target.stat().st_size / 1e6:.1f} MB")
