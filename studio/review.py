@@ -5,7 +5,7 @@ import pathlib
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import jobs, progress
+from . import jobs, kehoach, ops, progress
 from .common import CONFIG, STORIES, StudioError, log
 
 TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4"}
@@ -38,7 +38,7 @@ class Page(BaseHTTPRequestHandler):
             page = pathlib.Path(__file__).with_name("review.html").read_text(encoding="utf-8")
             return self.reply(page.replace("__TOKEN__", TOKEN).encode(), "text/html; charset=utf-8")
         if path == "/api/posts":
-            return self.reply({**jobs.overview(), "progress": progress.latest()})
+            return self.reply({**jobs.overview(), "progress": progress.latest(), "plan": kehoach.status(), "ops": ops.summary()})
         target = (STORIES / path.removeprefix("/files/")).resolve()
         if (not path.startswith("/files/") or not target.is_relative_to(STORIES)
                 or target.suffix not in TYPES or not target.is_file()):
