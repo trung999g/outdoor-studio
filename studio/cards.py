@@ -53,15 +53,15 @@ def scene_card(size, scene):
     """Transparent overlay: coral rule, scene title and the spoken line."""
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
     tall = size[1] == HEIGHT
-    text_width = 850 if tall else 960  # 9:16 leaves room for TikTok's buttons on the right
+    text_width = 820 if tall else 960  # 9:16 leaves room for the buttons of TikTok and Shorts on the right (they start at x=918)
     draw = ImageDraw.Draw(canvas)
     heading, body = font("bold", 42 if tall else 38), font("body", 40 if tall else 33)
     title = wrap(draw, f"CẢNH {scene['n']:02d} · {scene['title'].upper()}", heading, text_width)
     lines = wrap(draw, scene["voiceover"], body, text_width)
     line_height, title_height = (54, 54) if tall else (45, 48)
     needed = 36 + len(title) * title_height + 16 + len(lines) * line_height + 40
-    # TikTok covers roughly the bottom fifth of a video with its own caption, so end above it.
-    top = min(1330, 1580 - needed) if tall else min(970, size[1] - needed)
+    # TikTok and Shorts cover the bottom quarter (below y=1440) with title, channel name and sound, so end above y=1395.
+    top = min(1090, 1395 - needed) if tall else min(970, size[1] - needed)
     fade(canvas, top - 170, 170)
     draw = ImageDraw.Draw(canvas)
     draw.line((60, top, 60 + text_width, top), fill=CORAL, width=3)
@@ -85,13 +85,13 @@ def cover_card(size, title, highlight, episode):
     upper, mark = title.upper(), highlight.upper()
     before, _, after = upper.partition(mark)
     blocks = [(line, colour) for text, colour in ((before, WHITE), (mark, CORAL), (after, WHITE))
-              for line in wrap(draw, text, face, 940)]
-    top = min(850, 1260 - len(blocks) * 92) + (190 if size[1] == HEIGHT else 0)
+              for line in wrap(draw, text, face, 860 if size[1] == HEIGHT else 940)]
+    top = min(850, 1260 - len(blocks) * 92) + (0 if size[1] == HEIGHT else 0)
     fade(canvas, top - 260, 420)
     draw = ImageDraw.Draw(canvas)
     brand = CONFIG["channel"]["brand"]
     width = draw.textlength(brand, font=tag)
-    middle = 46
+    middle = 175 if size[1] == HEIGHT else 46  # Shorts covers the top 8%
     draw.rectangle((size[0] / 2 - width / 2 - 26, middle - 28, size[0] / 2 + width / 2 + 26, middle + 28), fill=(*PANEL, 225))
     draw.text((size[0] / 2, middle), brand, font=tag, fill=WHITE, anchor="mm")
     y = top + 46

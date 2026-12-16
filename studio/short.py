@@ -17,8 +17,11 @@ LONGEST = 180  # seconds; a longer vertical video is not a Short
 NOTES = (110.0, 103.83, 98.0, 116.54)  # low A, G sharp, G, B flat: one per story
 
 
-def ambient(name):
-    """FFmpeg inputs and filter for slow drones, wind and a distant bell. All posts of a story share one key."""
+def ambient(name, first=1):
+    """FFmpeg inputs and filter for slow drones, wind and a distant bell. All posts of a story share one key.
+
+    `first` is the index of the drone among the ffmpeg inputs (the video is input 0).
+    """
     seed = zlib.crc32(name.encode())
     low = NOTES[seed % len(NOTES)]
     slow = lambda rate, phase: f"(0.55+0.45*sin(2*PI*{rate}*t+{phase}))"
@@ -30,10 +33,27 @@ def ambient(name):
                     for level, fade, ratio in ((.10, .55, 4), (.06, .8, 8.2), (.03, 1.3, 11.9)))
     inputs = ["-f", "lavfi", "-i", f"aevalsrc={drone(0)}|{drone(.35)}:s=48000", "-f", "lavfi", "-i", f"anoisesrc=color=brown:r=48000:seed={seed}",
               "-f", "lavfi", "-i", f"aevalsrc={bell}:s=48000"]
-    graph = ("[2:a]highpass=f=180,lowpass=f=900,tremolo=f=0.11:d=0.75,volume=0.9,aformat=channel_layouts=stereo[wind];"
-             "[3:a]aecho=0.8:0.7:420|790:0.45|0.3,aformat=channel_layouts=stereo[bell];"
-             "[1:a][wind][bell]amix=inputs=3:normalize=0[mix]")
+    drone, noise, ring = first, first + 1, first + 2
+    graph = (f"[{noise}:a]highpass=f=180,lowpass=f=900,tremolo=f=0.11:d=0.75,volume=0.9,aformat=channel_layouts=stereo[wind];"
+             f"[{ring}:a]aecho=0.8:0.7:420|790:0.45|0.3,aformat=channel_layouts=stereo[bell];"
+             f"[{drone}:a][wind][bell]amix=inputs=3:normalize=0[mix]")
     return [part.replace(",17)", "\\,17)") if "mod(" in part else part for part in inputs], graph
+
+
+def layered(name, track):
+    """The licensed track with a cold bed under it: low drone, wind, a far bell and slow low stings that ring out and echo.
+
+    Only stories that start after this was added use it (see `lock_sound`), so that all episodes of a story sound alike.
+    """
+    inputs, graph = ambient(name, 2)
+    stings = "+".join(f"0.45*exp(-1.1*mod(t+{shift}\\,{every}))*sin(2*PI*{pitch}*mod(t+{shift}\\,{every}))"
+                      for shift, every, pitch in ((7, 23, 73.4), (15, 31, 55.0)))
+    inputs = ["-stream_loop", -1, "-i", track, *inputs, "-f", "lavfi", "-i", f"aevalsrc={stings}:s=48000"]
+    graph = graph.replace("[mix]", "[bed]")
+    graph += (";[5:a]aecho=0.8:0.6:700|1300:0.5|0.35,aformat=channel_layouts=stereo[sting]"
+              ";[1:a]volume=0.8,aformat=channel_layouts=stereo[track]"
+              ";[track][bed][sting]amix=inputs=3:normalize=0[mix]")
+    return inputs, graph
 
 
 def music(name):
@@ -49,8 +69,13 @@ def music(name):
 def lock_sound(name, track, data):
     """Every episode of a story keeps the sound of the episode before it."""
     sound = hashlib.sha256(track.read_bytes()).hexdigest()[:16] if track else "tong-hop"
-    if data.setdefault("sound", {}).setdefault("youtube", sound) != sound:
+    locked = data.setdefault("sound", {})
+    first = "youtube" not in locked
+    if locked.setdefault("youtube", sound) != sound:
         raise StudioError("Các tập của một truyện phải dùng đúng một âm thanh; nhạc hiện tại khác nhạc của tập trước")
+    if first:   # the first episode decides; stories made before the layers existed keep the plain track
+        locked["layers"] = bool(CONFIG.get("music", {}).get("layers"))
+    return bool(locked.get("layers"))
 
 
 def words(made, post, index, credit):
@@ -77,9 +102,12 @@ def make(name, index):
         raise StudioError(f"Video dài {seconds:.0f} giây, Short tối đa {LONGEST} giây")
     track, credit = music(name)
     with edit_json(jobs.state_path(name)) as data:
-        lock_sound(name, track, data)
+        thick = lock_sound(name, track, data)
     title, text = words(made, made["posts"][index - 1], index, credit)
-    inputs, graph = (["-stream_loop", -1, "-i", track], "[1:a]anull[mix]") if track else ambient(name)
+    if track and thick:
+        inputs, graph = layered(name, track)
+    else:
+        inputs, graph = (["-stream_loop", -1, "-i", track], "[1:a]anull[mix]") if track else ambient(name)
     graph += f";[mix]loudnorm=I=-16:TP=-1.5:LRA=9,afade=t=in:d=1.5,afade=t=out:st={seconds - 3:.2f}:d=3,aresample=48000[a]"
     rate = round((LIMIT * 8 / seconds - 112_000) * .93)  # bits per second left for the picture
     cards.ffmpeg("-i", source, *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
