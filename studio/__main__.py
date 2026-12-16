@@ -61,6 +61,7 @@ def main():
     add("tha-key", lambda author, text: show(engage.key(author, text)), "mã của một bình luận (tác giả, nội dung)", "author", "text")
     add("tha", lambda: show(engage.summary()), "đếm số bình luận đã thả cảm xúc và hạn mức còn lại")
     add("xuat-web", lambda: show({"bai": len(web.export()["posts"])}), "ghi bao-cao.json cho trang báo cáo công khai (bao-cao.html)")
+    add("dang-web", lambda: show(web.publish()), "xuất số liệu rồi ghi lên Supabase (trang báo cáo đọc từ đó)")
     add("ke-hoach", lambda: show(kehoach.status()), "kế hoạch kênh: ngày thứ mấy, giai đoạn, luật, ngách được phép, mục tiêu")
     add("theo-doi", lambda platform, count: show(kehoach.record_followers(platform, count)), "ghi số người theo dõi (tiktok hoặc youtube)", "platform", "count")
     add("plan", lambda: show(jobs.plan()), "Claude: chia giờ đăng xen kẽ cho các bài đã xong")
