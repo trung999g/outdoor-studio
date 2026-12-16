@@ -8,7 +8,7 @@ main{max-width:860px;margin:auto;padding:22px 16px 70px}h1{font:600 26px/1.2 Geo
 .dim{color:var(--dim)}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}nav a{color:var(--text);border:1px solid var(--coral);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:15px}
 nav a:hover{background:var(--coral);color:var(--bg)}.card{background:var(--card);border-radius:10px;padding:14px 16px;margin-bottom:10px}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:500}
-.ok{color:var(--ok)}.bad{color:var(--coral)}ul{padding-left:20px;margin:6px 0}
+.ok{color:var(--ok)}svg{width:100%;height:auto;display:block}.key{display:flex;gap:16px;font-size:14px;color:var(--dim);margin:4px 0 8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.t{background:var(--coral)}.y{background:#6fb1ff}.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi b{font-size:22px;display:block}.bad{color:var(--coral)}ul{padding-left:20px;margin:6px 0}
 </style></head><body><main>
 <h1>Báo cáo kênh · Chuyến Thuyền Âm Phủ</h1>
 <p class="dim" id="when">Đang tải…</p>
@@ -21,6 +21,27 @@ const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const T=t=>t?new Date(t).toLocaleString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 const N=n=>n==null?'chưa có':Number(n).toLocaleString('vi-VN');
 const DB='https://seuechmkcchugdatufus.supabase.co',PUB='sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe';
+
+const C={tiktok:'#f08a77',youtube:'#6fb1ff'},NAME={tiktok:'TikTok',youtube:'YouTube'};
+const key='<div class="key"><span><i class="t"></i>TikTok</span><span><i class="y"></i>YouTube</span></div>';
+function bars(rows,fields,h=190){ // rows: [{label, tiktok, youtube}] vertical grouped bars
+  const max=Math.max(1,...rows.flatMap(r=>fields.map(f=>r[f]||0))),W=640,pad=28,bw=Math.min(46,(W-pad*2)/rows.length/(fields.length+1)),gw=(W-pad*2)/rows.length;
+  return `<svg viewBox="0 0 ${W} ${h+46}" role="img">`+rows.map((r,i)=>{const x0=pad+i*gw+(gw-bw*fields.length)/2;
+    return fields.map((f,j)=>{const v=r[f]||0,bh=Math.round(v/max*h);return `<rect x="${x0+j*bw}" y="${h-bh+10}" width="${bw-4}" height="${Math.max(bh,v?2:0)}" rx="3" fill="${C[f]}"/><text x="${x0+j*bw+(bw-4)/2}" y="${h-bh+4}" font-size="12" fill="#e8e6e1" text-anchor="middle">${r[f]==null?'–':v.toLocaleString('vi-VN')}</text>`}).join('')+`<text x="${pad+i*gw+gw/2}" y="${h+28}" font-size="12" fill="#9a9fae" text-anchor="middle">${E(r.label)}</text>`}).join('')+`<line x1="${pad}" y1="${h+10}" x2="${W-pad}" y2="${h+10}" stroke="#2b323e"/></svg>`;}
+function range(label,f,platform){ // low-high band with a mid marker
+  if(f.mid==null)return `<p class="dim">${NAME[platform]}: chưa có bài nào được đo, chưa dự báo được.</p>`;
+  const max=Math.max(f.high,1),W=640,sc=v=>Math.round(40+v/max*(W-80));
+  return `<svg viewBox="0 0 ${W} 54" role="img"><text x="0" y="12" font-size="13" fill="#e8e6e1">${NAME[platform]}: ${f.coming_posts} bài sắp đăng</text><rect x="40" y="26" width="${W-80}" height="10" rx="5" fill="#222936"/><rect x="${sc(f.low)}" y="26" width="${Math.max(6,sc(f.high)-sc(f.low))}" height="10" rx="5" fill="${C[platform]}" opacity=".55"/><rect x="${sc(f.mid)-3}" y="22" width="6" height="18" rx="2" fill="${C[platform]}"/><text x="${sc(f.low)}" y="50" font-size="12" fill="#9a9fae" text-anchor="middle">${N(f.low)}</text><text x="${sc(f.mid)}" y="50" font-size="12" fill="#e8e6e1" text-anchor="middle">${N(f.mid)}</text><text x="${sc(f.high)}" y="50" font-size="12" fill="#9a9fae" text-anchor="middle">${N(f.high)}</text></svg>`;}
+function meter(label,used,note){return `<p>${E(label)}: <b>${used}%</b> đã dùng, còn ${Math.round((100-used)*10)/10}% <span class="dim">${E(note||'')}</span></p><svg viewBox="0 0 640 18" role="img"><rect width="640" height="12" y="3" rx="6" fill="#222936"/><rect width="${Math.round(6.4*used)}" height="12" y="3" rx="6" fill="${used>=80?'#f08a77':'#7ad9a0'}"/><line x1="512" x2="512" y1="0" y2="18" stroke="#e8e6e1" stroke-dasharray="3 3"/></svg>`;}
+const WD=['CN','T2','T3','T4','T5','T6','T7'],dayLabel=s=>{const d=new Date(s+'T00:00:00+07:00');return WD[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
+function chartHtml(D){const Ch=D.charts;if(!Ch)return '';const c=Ch.compare,fc=Ch.forecast,cap=fc.capacity||{};
+ const kpi=['tiktok','youtube'].map(p=>`<div class="card"><span class="dim">${NAME[p]}</span><b>${N(c[p].views)}</b>lượt xem đo được<br>${c[p].measured} bài đã đo, trung vị ${N(c[p].median)}, cao nhất ${N(c[p].best)}<br>Người theo dõi: ${N(c[p].followers)}<br>Đã hẹn giờ: ${c[p].scheduled} bài</div>`).join('');
+ return `<h2>So sánh TikTok và YouTube</h2>${key}<div class="kpi">${kpi}</div>
+<h2>Lượt xem từng bài</h2>${Ch.views.length?key+bars(Ch.views.map(r=>({...r,label:r.label.replace('Bến phà Vàm Trăng','Bến phà')})),['tiktok','youtube']):'<p class="dim">Chưa có bài nào được đo.</p>'}
+<h2>Lịch đăng 7 ngày tới</h2>${key}${bars(Ch.schedule.map(d=>({...d,label:dayLabel(d.day)})),['tiktok','youtube'],120)}
+<h2>Dự báo</h2><div class="card"><p><b>Lượt xem các bài đã hẹn giờ</b> <span class="dim">(thấp · trung vị · cao)</span></p>${['tiktok','youtube'].map(p=>range('',fc.views[p],p)).join('')}
+<p class="dim">${E(fc.caution)}</p></div>
+${cap.week_used!=null?`<div class="card"><p><b>Sức vẽ của Codex</b></p>${meter('Hạn mức tuần',cap.week_used,'làm mới '+T(cap.week_resets))}${meter('Hạn mức 5 giờ',cap.five_hour_used,'làm mới '+T(cap.five_hour_resets))}<p>Còn khoảng <b>${cap.stories_left_to_stop}</b> truyện trước ngưỡng dừng 80% (tối đa ${cap.stories_left_to_full} nếu chạy tới 100%). <span class="dim">Độ tin cậy ${E(cap.confidence)}.</span></p></div>`:''}`;}
 fetch(DB+'/rest/v1/bao_cao?id=eq.1&select=data',{headers:{apikey:PUB}}).then(r=>r.json()).then(r=>{if(r[0]&&r[0].data&&r[0].data.plan)return r[0].data;throw 0})
 .catch(()=>fetch('bao-cao.json?'+Date.now()).then(r=>r.json())).then(D=>{
   const P=D.plan,f=P.followers||{},I=D.insight||{};
@@ -32,6 +53,7 @@ fetch(DB+'/rest/v1/bao_cao?id=eq.1&select=data',{headers:{apikey:PUB}}).then(r=>
 ${(P.decisions||[]).map(d=>`<p>${E(d.topic)}: còn ${E(d.days_left)} ngày (quyết ngày ${E(d.decide_on)})</p>`).join('')}</div>
 <table><tr><th>Ngách</th><th>Truyện</th><th>Đã đăng</th><th>Lượt xem trung vị</th></tr>${Object.entries(P.niches||{}).map(([n,v])=>`<tr><td>${E(n)}</td><td>${v.stories}</td><td>${v.posted}</td><td>${N(v.median_views)}</td></tr>`).join('')}</table>
 <h2>Bài và lịch đăng</h2><table><tr><th>Bài</th><th>Trạng thái</th><th>Giờ</th><th>Lượt xem</th></tr>${D.posts.map(p=>`<tr><td>${E(p.name)}<br><span class="dim">${E(p.arc)}</span></td><td>${E(p.status)}</td><td>${sched(p)}</td><td>${N(p.views)}</td></tr>`).join('')}</table>
+${chartHtml(D)}
 <h2>Phân tích lượt xem</h2>${I.at?`<p class="dim">Cập nhật ${T(I.at)}. ${E(I.caution||'')}</p>`:'<p class="dim">Chưa có lần phân tích nào.</p>'}
 ${(I.items||[]).map(i=>`<div class="card"><b>${E(i.name)} · Tập ${E(i.index)} · ${i.platform==='tiktok'?'TikTok':'YouTube'}</b><p class="${/thành công/i.test(i.verdict_text)?'ok':'bad'}">${E(i.verdict_text)}: ${N(i.views)} lượt xem sau ${E(i.age_hours)} giờ (${E(i.ratio)}× mức khởi điểm).</p>
 ${(i.causes||[]).length?'<p class="dim">Nguyên nhân dự đoán:</p><ul>'+i.causes.map(c=>`<li>${E(c.text)} <span class="dim">(độ tin cậy ${E(c.confidence)})</span></li>`).join('')+'</ul>':''}</div>`).join('')}
