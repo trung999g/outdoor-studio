@@ -62,6 +62,59 @@
     ],
     "moving_scenes": 3
   },
+  "plan": {
+    "start": "2026-12-16",
+    "phases": [
+      {
+        "name": "Khám phá",
+        "from_day": 1,
+        "to_day": 14,
+        "mode": "explore",
+        "min_stories_per_niche": 4,
+        "rules": [
+          "Chỉ viết truyện ở ngách còn thiếu truyện (mỗi ngách đủ 4 truyện mới được ưu tiên ngách khác).",
+          "5 bài mỗi ngày, xen kẽ truyện, giờ cố định; không đổi phong cách ảnh hay cấu trúc bài.",
+          "Chỉ đo: mỗi lượt chạy ghi lượt xem và số người theo dõi; chưa bỏ ngách nào.",
+          "Mỗi bài kết bằng một chi tiết chưa giải thích và một câu hỏi gây bình luận."
+        ],
+        "gates": {
+          "posts_posted": 60,
+          "posts_measured": 40
+        }
+      },
+      {
+        "name": "Học từ số liệu",
+        "from_day": 15,
+        "to_day": 28,
+        "mode": "exploit",
+        "weak_after_posts": 5,
+        "weak_below": 0.5,
+        "rules": [
+          "Ngách có từ 5 bài đã đăng mà lượt xem trung vị dưới một nửa mức chung thì ngừng viết thêm.",
+          "Ngách đang cao điểm được viết nhiều hơn (điểm ngách đã tính số liệu của chính kênh).",
+          "Mỗi 2 giờ phân tích; đổi một yếu tố mỗi lần (bìa, giờ đăng, độ dài) rồi đo lại."
+        ],
+        "gates": {
+          "posts_posted": 150,
+          "followers_total": 500
+        }
+      },
+      {
+        "name": "Mở rộng",
+        "from_day": 29,
+        "to_day": 9999,
+        "mode": "exploit",
+        "weak_after_posts": 5,
+        "weak_below": 0.5,
+        "rules": [
+          "Truyện nào có người đòi tập tiếp thì làm series dài hơn.",
+          "Bật kiếm tiền khi đủ điều kiện của nền tảng (kiểm tra lại điều kiện trước khi đặt mục tiêu).",
+          "Thêm định dạng mới chỉ khi hai kênh chính đã ổn."
+        ],
+        "gates": {}
+      }
+    ]
+  },
   "engage": {"per_run": 40, "per_day": 150},
   "schedule": {
     "daily_times": ["08:00", "11:30", "15:00", "19:00", "21:30"],

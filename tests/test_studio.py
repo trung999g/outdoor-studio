@@ -444,6 +444,27 @@ class Choices(unittest.TestCase):
             engage.record("facebook", [a])
         self.assertLessEqual(engage.budget(), engage.LIMITS["per_run"])
 
+    def test_plan_explores_the_least_tried_niche_then_drops_weak_ones(self):
+        from studio import kehoach
+        row = lambda stories, views=(): {"stories": stories, "posts": 0, "posted": len(views), "views": list(views)}
+        rows = {"A": row(4), "B": row(1), "C": row(2), "D": row(4)}
+        with mock.patch.object(kehoach, "niches", return_value=rows), mock.patch.object(kehoach, "phase", return_value=kehoach.PLAN["phases"][0]):
+            self.assertEqual(kehoach.allowed(), ["B"])
+        rows = {"A": row(6, [900] * 5), "B": row(6, [100] * 5), "C": row(6, [800] * 5)}
+        with mock.patch.object(kehoach, "niches", return_value=rows), mock.patch.object(kehoach, "phase", return_value=kehoach.PLAN["phases"][1]):
+            self.assertEqual(kehoach.allowed(), ["A", "C"])
+        with mock.patch.object(kehoach, "niches", return_value={"A": row(6), "B": row(6)}), mock.patch.object(kehoach, "phase", return_value=kehoach.PLAN["phases"][1]):
+            self.assertEqual(kehoach.allowed(), ["A", "B"])   # no numbers yet: nothing is dropped
+
+    def test_plan_status_has_a_phase_and_followers_are_kept(self):
+        from studio import kehoach
+        kehoach.record_followers("youtube", 5)
+        result = kehoach.status()
+        self.assertEqual(result["followers"]["youtube"], 5)
+        self.assertTrue(result["phase"])
+        with self.assertRaises(common.StudioError):
+            kehoach.record_followers("facebook", 1)
+
     def test_fixed_daily_slots(self):
         self.assertEqual(schedule.run([1, 2])["chosen"], schedule.RULES["daily_times"])
 

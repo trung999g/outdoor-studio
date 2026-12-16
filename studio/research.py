@@ -117,5 +117,7 @@ def best_niche(recent=()):
     own = own_signal()
     for row in snapshot["niches"]:
         row["signals"]["own"] = own.get(row["label"], 0)
-    niches = rank(snapshot["niches"])
+    from . import kehoach   # the plan decides which niches are open right now
+    open_labels = kehoach.allowed()
+    niches = [niche for niche in rank(snapshot["niches"]) if niche["label"] in open_labels] or rank(snapshot["niches"])
     return max(niches, key=lambda niche: niche["score"] - 10 * list(recent).count(niche["label"]))

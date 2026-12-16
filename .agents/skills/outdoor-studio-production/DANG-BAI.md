@@ -12,6 +12,9 @@ Mọi tập của cùng một truyện dùng **đúng âm thanh của tập trư
 ## Giờ đăng
 Mỗi tối một tập, TikTok 20:00 và YouTube 21:30, giờ Việt Nam. Đây là giờ khởi điểm; khi kênh đủ lượt xem thì theo `python -m studio slots`. Chủ kênh duyệt nhiều tập một lần thì hẹn giờ tất cả bằng **Schedule** của chính TikTok và YouTube, không cần hỏi lại từng tập. Sau mỗi lần hẹn, mở danh sách bài để đối chiếu ngày giờ, rồi chạy `python -m studio scheduled <story> <index> tiktok|youtube <giờ ISO>`. Bài đã lên thì chạy `posted` với liên kết.
 
+## Quy tắc khi thao tác trên trình duyệt
+Thứ Hai đến Thứ Sáu, 08:00 đến 18:00 giờ Việt Nam: **không chụp màn hình, không phóng to ảnh, không hiển thị ảnh trình duyệt**. Thao tác và kiểm tra bằng `find`, `read_page`, `get_page_text`, `form_input`. Ngoài khung giờ này và cuối tuần thì chụp bình thường. Mục 4 "đính kèm kiem-cuoi.jpg" cũng không áp dụng trong khung giờ.
+
 ## Đăng tự động (chủ kênh cho phép từ 16/12/2026)
 Chủ kênh đã đồng ý trong chat: bài đã qua kiểm cuối được **hẹn giờ và đăng tự động, không hỏi từng bài**. Mục 4 "Xin xác nhận" không áp dụng cho các bài này; phần còn lại (caption, nhạc, đúng kênh, AI-generated) giữ nguyên.
 - Mỗi lần chạy theo lịch, sau khi có bài xong, chạy `python -m studio plan`. Lệnh in `plan` (bài nào, giờ TikTok, giờ YouTube) và `held`.

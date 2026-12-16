@@ -3,6 +3,9 @@ name: outdoor-studio-production
 description: Chạy dây chuyền tự động của Outdoor Studio (tìm ngách, viết truyện dài, cho Codex vẽ nhân vật, bối cảnh, cảnh và khung video, kiểm duyệt từng ảnh, xuất bài chờ duyệt) hoặc viết, sửa một truyện trong stories/. Dùng cho lần chạy theo lịch và khi chủ kênh nhờ làm truyện mới.
 ---
 
+# Kế hoạch kênh (bắt buộc)
+Đầu mỗi lượt chạy gọi `python -m studio ke-hoach` và làm đúng `rules` của giai đoạn hiện tại; chỉ viết truyện ở `allowed_niches`. Không tự đổi kế hoạch; muốn đổi thì báo chủ kênh. Cuối lượt ghi số người theo dõi đọc được bằng `python -m studio theo-doi tiktok|youtube <số>`. Chi tiết: docs/KE-HOACH-KENH.md.
+
 # Vòng chạy
 
 Claude viết và kiểm duyệt. Codex vẽ. Hai bên chạy song song: Codex vẽ ở nền trong lúc Claude soát ảnh đã xong.
