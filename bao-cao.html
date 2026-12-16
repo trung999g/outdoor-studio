@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo kênh · Chuyến Thuyền Âm Phủ</title><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#0b0d14;--card:#151a25;--line:#2b323e;--text:#e8e6e1;--dim:#9a9fae;--coral:#f08a77;--ok:#7ad9a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:860px;margin:auto;padding:22px 16px 70px}h1{font:600 26px/1.2 Georgia,serif;margin:0 0 6px}h2{font-size:19px;margin:30px 0 10px;color:var(--coral)}
+.dim{color:var(--dim)}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}nav a{color:var(--text);border:1px solid var(--coral);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:15px}
+nav a:hover{background:var(--coral);color:var(--bg)}.card{background:var(--card);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:500}
+.ok{color:var(--ok)}.bad{color:var(--coral)}ul{padding-left:20px;margin:6px 0}
+</style></head><body><main>
+<h1>Báo cáo kênh · Chuyến Thuyền Âm Phủ</h1>
+<p class="dim" id="when">Đang tải…</p>
+<nav><a href="https://www.tiktok.com/@thuyenamphu.ve02" rel="noopener">Kênh TikTok</a><a href="https://www.youtube.com/@thuyenamphu.ve02" rel="noopener">Kênh YouTube</a><a href="./">Trang chính</a></nav>
+<div id="out"></div>
+<p class="dim">Truyện hư cấu. Hình ảnh tạo bằng AI. Trang chỉ ghi số liệu công khai của kênh, cập nhật khi chủ kênh xuất lại.</p>
+</main>
+<script>
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=t=>t?new Date(t).toLocaleString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const N=n=>n==null?'chưa có':Number(n).toLocaleString('vi-VN');
+fetch('bao-cao.json?'+Date.now()).then(r=>r.json()).then(D=>{
+  const P=D.plan,f=P.followers||{},I=D.insight||{};
+  document.getElementById('when').textContent='Cập nhật '+T(D.updated)+(D.note?'. '+D.note:'');
+  const sched=p=>Object.entries(p.scheduled||{}).map(([n,t])=>`${n==='tiktok'?'TikTok':'YouTube'} ${T(t)}`).join('<br>')||(p.posted_at?'Đăng '+T(p.posted_at):'');
+  document.getElementById('out').innerHTML=`
+<h2>Kế hoạch</h2><div class="card"><p>Ngày <b>${E(P.day)}</b>, giai đoạn <b>${E(P.phase)}</b>. Người theo dõi: TikTok ${E(f.tiktok??'chưa ghi')}, YouTube ${E(f.youtube??'chưa ghi')}.</p>
+<p class="dim">Ngách được viết tiếp: ${E((P.allowed_niches||[]).join(', ')||'chưa có')}</p>
+${(P.decisions||[]).map(d=>`<p>${E(d.topic)}: còn ${E(d.days_left)} ngày (quyết ngày ${E(d.decide_on)})</p>`).join('')}</div>
+<table><tr><th>Ngách</th><th>Truyện</th><th>Đã đăng</th><th>Lượt xem trung vị</th></tr>${Object.entries(P.niches||{}).map(([n,v])=>`<tr><td>${E(n)}</td><td>${v.stories}</td><td>${v.posted}</td><td>${N(v.median_views)}</td></tr>`).join('')}</table>
+<h2>Bài và lịch đăng</h2><table><tr><th>Bài</th><th>Trạng thái</th><th>Giờ</th><th>Lượt xem</th></tr>${D.posts.map(p=>`<tr><td>${E(p.name)}<br><span class="dim">${E(p.arc)}</span></td><td>${E(p.status)}</td><td>${sched(p)}</td><td>${N(p.views)}</td></tr>`).join('')}</table>
+<h2>Phân tích lượt xem</h2>${I.at?`<p class="dim">Cập nhật ${T(I.at)}. ${E(I.caution||'')}</p>`:'<p class="dim">Chưa có lần phân tích nào.</p>'}
+${(I.items||[]).map(i=>`<div class="card"><b>${E(i.name)} · Tập ${E(i.index)} · ${i.platform==='tiktok'?'TikTok':'YouTube'}</b><p class="${/thành công/i.test(i.verdict_text)?'ok':'bad'}">${E(i.verdict_text)}: ${N(i.views)} lượt xem sau ${E(i.age_hours)} giờ (${E(i.ratio)}× mức khởi điểm).</p>
+${(i.causes||[]).length?'<p class="dim">Nguyên nhân dự đoán:</p><ul>'+i.causes.map(c=>`<li>${E(c.text)} <span class="dim">(độ tin cậy ${E(c.confidence)})</span></li>`).join('')+'</ul>':''}</div>`).join('')}
+${(I.suggestions||[]).length?'<h3>Gợi ý để tăng lượt xem</h3><ul>'+I.suggestions.map(s=>`<li>${E(s)}</li>`).join('')+'</ul>':''}
+<h2>Tiến độ</h2>${(D.progress||[]).length?'<ul>'+D.progress.map(e=>`<li>${E(e.text)} <span class="dim">${T(e.at)}</span></li>`).join('')+'</ul>':'<p class="dim">Chưa có.</p>'}
+<p class="dim">7 ngày qua: tỷ lệ vẽ lại ${E(D.ops.redo_rate)}.</p>`;
+}).catch(()=>document.getElementById('when').textContent='Chưa có số liệu để hiện.');
+</script></body></html>
