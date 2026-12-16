@@ -6,6 +6,9 @@ description: Chạy dây chuyền tự động của Outdoor Studio (tìm ngách
 # Kế hoạch kênh (bắt buộc)
 Đầu mỗi lượt chạy gọi `python -m studio ke-hoach` và làm đúng `rules` của giai đoạn hiện tại; chỉ viết truyện ở `allowed_niches`. Không tự đổi kế hoạch; muốn đổi thì báo chủ kênh. Cuối lượt ghi số người theo dõi đọc được bằng `python -m studio theo-doi tiktok|youtube <số>`. Mục `decisions` của `ke-hoach` là việc chủ kênh đã hẹn quyết định sau: trước ngày đó giữ nguyên (không đổi độ dài Short), tới ngày đó chỉ báo chủ kênh kèm số liệu để họ quyết. Chi tiết: docs/KE-HOACH-KENH.md.
 
+# Làm việc liên tục (chủ kênh quy định ngày 16/12/2026)
+Studio không được nằm chờ. Xong việc này thì nối ngay việc kế tiếp, không đợi lần chạy hằng giờ sau. Khi `next` trả `cho` (Codex đang vẽ) thì chờ ở nền, cứ vài phút gọi lại `next`, và soát hay dựng ngay khi có việc. Chỉ dừng khi `next` trả `dung` do các điểm dừng đã đặt (đủ bài chờ duyệt, quá nhiều bài hẹn sẵn, 80% gói tuần), hoặc khi cần chủ kênh cấp quyền hay duyệt. Không còn giới hạn số ảnh mỗi ngày (`limits.images_per_day` là null).
+
 # Vòng chạy
 
 Claude viết và kiểm duyệt. Codex vẽ. Hai bên chạy song song: Codex vẽ ở nền trong lúc Claude soát ảnh đã xong.
