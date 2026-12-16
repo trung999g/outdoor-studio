@@ -92,4 +92,5 @@ def status():
                                "median_views": statistics.median(row["views"]) if row["views"] else None}
                        for label, row in rows.items()},
             "followers": followers(), "gates": gates,
+            "decisions": [{**item, "days_left": (dt.date.fromisoformat(item["decide_on"]) - now().date()).days} for item in PLAN.get("decisions", [])],
             "ready_for_next": bool(gates) and all(item["ok"] for item in gates.values())}

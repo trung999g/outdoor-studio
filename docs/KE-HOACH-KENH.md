@@ -9,7 +9,7 @@ Bài "Bến phà Vàm Trăng" tập 1, đăng 00:50 ngày 16/12:
 
 Điều rút ra, và việc làm theo:
 1. YouTube đang cho lượt xem gấp hơn 10 lần TikTok với cùng nội dung. Giữ cả hai, nhưng theo dõi sát YouTube trước.
-2. Tỷ lệ xem hết 17,8% là thấp cho Short dài gần 2 phút. Giai đoạn 2 thử một bản Short ngắn hơn (dưới 60 giây) cho cùng truyện và so lại.
+2. Tỷ lệ xem hết 17,8% là thấp cho Short dài gần 2 phút. **Chủ kênh quyết định theo dõi 7 ngày rồi mới quyết định độ dài Short (ngày quyết định 23/12/2026).** Trong lúc đó giữ nguyên độ dài hiện tại; mỗi bài ghi lượt xem và tỷ lệ xem hết (`watch=`) của YouTube để có số liệu so sánh.
 3. Bài đăng lúc 00:50, lệch giờ vàng. Từ nay chỉ đăng ở 08:00, 11:30, 15:00, 19:00, 21:30.
 4. Caption TikTok chưa có câu hỏi mời bình luận (0 bình luận). Mỗi bài thêm một câu hỏi ở cuối.
 5. Một bài chưa đủ kết luận. Kế hoạch chỉ đo ở giai đoạn 1.

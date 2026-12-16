@@ -64,7 +64,8 @@
   },
   "plan": {
     "start": "2026-12-16",
-    "phases": [
+    "decisions": [{"topic": "Độ dài Short YouTube", "decide_on": "2026-12-23", "frozen": "Giữ nguyên độ dài Short như hiện nay (khoảng 2 phút) cho tới ngày quyết định", "collect": "Mỗi bài ghi lượt xem và tỷ lệ xem hết (watch=) của YouTube; so theo độ dài video"}],
+  "phases": [
       {
         "name": "Khám phá",
         "from_day": 1,

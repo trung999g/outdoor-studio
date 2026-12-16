@@ -4,7 +4,7 @@ description: Chạy dây chuyền tự động của Outdoor Studio (tìm ngách
 ---
 
 # Kế hoạch kênh (bắt buộc)
-Đầu mỗi lượt chạy gọi `python -m studio ke-hoach` và làm đúng `rules` của giai đoạn hiện tại; chỉ viết truyện ở `allowed_niches`. Không tự đổi kế hoạch; muốn đổi thì báo chủ kênh. Cuối lượt ghi số người theo dõi đọc được bằng `python -m studio theo-doi tiktok|youtube <số>`. Chi tiết: docs/KE-HOACH-KENH.md.
+Đầu mỗi lượt chạy gọi `python -m studio ke-hoach` và làm đúng `rules` của giai đoạn hiện tại; chỉ viết truyện ở `allowed_niches`. Không tự đổi kế hoạch; muốn đổi thì báo chủ kênh. Cuối lượt ghi số người theo dõi đọc được bằng `python -m studio theo-doi tiktok|youtube <số>`. Mục `decisions` của `ke-hoach` là việc chủ kênh đã hẹn quyết định sau: trước ngày đó giữ nguyên (không đổi độ dài Short), tới ngày đó chỉ báo chủ kênh kèm số liệu để họ quyết. Chi tiết: docs/KE-HOACH-KENH.md.
 
 # Vòng chạy
 
