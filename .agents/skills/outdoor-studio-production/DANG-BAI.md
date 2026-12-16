@@ -21,6 +21,17 @@ Chủ kênh đã đồng ý trong chat: bài đã qua kiểm cuối được **h
 - Hẹn giờ tối đa vài ngày tới (TikTok và YouTube chỉ cho hẹn trong một khoảng ngắn). Giờ đã qua thì không hẹn, tính lại bằng `plan`.
 - Gửi một mail tóm tắt tới chính chủ kênh sau mỗi lần hẹn như mục 5.4. Bài đã lên thì `posted` với liên kết như cũ.
 
+## Phân tích sau khi đăng (2 giờ một lần)
+Làm khi `stories/phan-tich/bao-cao.json` cũ hơn 2 giờ, hoặc chưa có, và có bài ở trạng thái `da-dang`.
+1. Dùng Claude in Chrome, **chỉ đọc**: mở TikTok Studio (Analytics → Content) và YouTube Studio của kênh `@thuyenamphu.ve02` (Analytics → Content). Không bấm gì thay đổi bài hay cài đặt. Đăng nhập hỏi thì dừng và báo.
+2. Với mỗi bài đã đăng, ghi số liệu: `python -m studio stats <story> <index> tiktok|youtube "views=..,likes=..,comments=..,shares=..,saves=..,watch=.."` (`watch` là % xem trung bình, chỉ YouTube có; thiếu số nào thì bỏ qua số đó, bắt buộc có `views`).
+3. Chạy `python -m studio insight`. Kết quả hiện ở mục "Phân tích lượt xem" trên trang duyệt (đầu trang): đánh giá từng bài, nguyên nhân dự đoán kèm độ tin cậy, gợi ý để tăng lượt xem.
+4. Lệnh in `changed: false` nghĩa là số liệu không đổi đáng kể (dưới 15% hoặc dưới 20 lượt xem, không đột biến, không đổi đánh giá): giữ nguyên báo cáo cũ, **không** thông báo và **không** nhắc lại phân tích. Chỉ khi `changed: true` và có `notices` mới gửi PushNotification một dòng cho chủ kênh. Đừng đưa ảnh hay tệp vào thông báo.
+5. Dùng gợi ý khi viết truyện sau: đổi đúng một yếu tố mỗi tập để biết nguyên nhân.
+
+## Báo tiến độ
+Mỗi lần chạy, sau khi xong việc, chạy `python -m studio news`. Có dòng nào thì gửi PushNotification **một tin ngắn** cho chủ kênh gồm các dòng đó (tối đa 5 dòng, ví dụ "Chung cư Phúc Lộc · Bài 1: đã soát đạt 50% ảnh"). Không kèm ảnh, video hay liên kết. Mỗi dòng chỉ được đưa ra một lần, nên không lo báo trùng. Các dòng cũng hiện ở mục "Tiến độ các chap" trên trang duyệt.
+
 ## 1. Viết caption
 - **Tiêu đề** (tối đa 90 ký tự): `TÊN TRUYỆN/P1`, bài cuối là `/P.Cuối`.
 - **Mô tả:** câu đầu là chi tiết rợn nhất của bài, viết như lời nhân vật, không lộ kết. Tiếp theo một câu hỏi mời bình luận, lời mời theo dõi để xem phần sau, dòng "Truyện hư cấu. Hình ảnh tạo bằng AI.", rồi 4-5 hashtag: 2 của ngách, 1 theo chủ đề truyện, 1-2 rộng.

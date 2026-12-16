@@ -14,7 +14,7 @@ from unittest import mock
 TEMPORARY = tempfile.TemporaryDirectory()
 os.environ["STUDIO_STORIES_DIR"] = TEMPORARY.name
 
-from studio import cards, codex, common, jobs, research, review, schedule, short, story  # noqa: E402
+from studio import cards, codex, common, insight, jobs, progress, research, review, schedule, short, story  # noqa: E402
 
 SAMPLE = common.read_json(common.ROOT / "stories" / "ben-pha.json")
 NICHE = {"label": "Bí ẩn đô thị", "ideas": ["chung cư"]}
@@ -208,6 +208,54 @@ class Line(Case):
         slot = common.parse_time(result["plan"][0]["tiktok"])
         self.assertIn(f"{slot:%H:%M}", schedule.RULES["daily_times"])
         self.assertEqual(common.parse_time(result["plan"][0]["youtube"]) - slot, dt.timedelta(minutes=schedule.RULES["youtube_after_minutes"]))
+
+    def test_insight_judges_posted_video_and_guesses_causes(self):
+        posted = (common.now() - dt.timedelta(hours=8)).isoformat()
+        with common.edit_json(jobs.state_path("ben-pha")) as data:
+            data["posts"] = {"1": {"status": "da-dang", "posted_at": posted, "url": "x"}}
+        with self.assertRaises(common.StudioError):
+            insight.record("ben-pha", 1, "tiktok", "likes=3")
+        with self.assertRaises(common.StudioError):
+            insight.record("ben-pha", 1, "facebook", "views=3")
+        insight.record("ben-pha", 1, "tiktok", "views=40,likes=1,comments=0,shares=0,saves=0")
+        report = insight.analyse()
+        item = report["items"][0]
+        self.assertEqual((item["story"], item["index"], item["platform"]), ("ben-pha", 1, "tiktok"))
+        self.assertEqual(item["views"], 40)
+        self.assertIn(item["verdict"], ("yeu", "qua-som"))
+        self.assertTrue(report["suggestions"])
+        self.assertEqual(jobs.overview()["insight"]["at"], report["at"])
+        self.assertEqual(jobs.overview()["posts"][0]["views"], 40)
+        self.assertEqual(insight.analyse()["changed"], False)   # nothing moved: the report is not repeated
+        insight.record("ben-pha", 1, "tiktok", "views=45")
+        self.assertEqual(insight.analyse()["changed"], False)   # +5 views is noise
+        insight.record("ben-pha", 1, "tiktok", "views=400,likes=40")
+        again = insight.analyse()
+        self.assertTrue(again["changed"])
+        self.assertEqual(again["items"][0]["views"], 400)
+
+    def test_progress_announces_each_milestone_once(self):
+        self.assertEqual(progress.news()["news"], [])   # the first look only learns where things stand
+        files = jobs.post_files(story.load("ben-pha"), 1)
+        with common.edit_json(jobs.state_path("ben-pha")) as data:
+            data["locked"] = common.now().isoformat()
+            for file in files[:len(files) * 3 // 5]:
+                data.setdefault("files", {}).setdefault(file, {})["ok"] = True
+            data["posts"] = {"1": {"status": "cho-duyet"}}
+        lines = progress.news()["news"]
+        self.assertTrue(any("đã khóa" in line for line in lines))
+        self.assertTrue(any("Bài 1: đã soát đạt 50% ảnh" in line for line in lines))
+        self.assertTrue(any("đã qua kiểm cuối" in line for line in lines))
+        self.assertEqual(progress.news()["news"], [])   # nothing new, so nothing is repeated
+        self.assertEqual(len(progress.latest()), len(lines))
+
+    def test_no_daily_picture_limit_when_it_is_null(self):
+        self.limits["images_per_day"] = 0
+        self.assertFalse(jobs.day_full(500))
+        self.limits["images_per_day"] = None
+        self.assertFalse(jobs.day_full(500))
+        self.limits["images_per_day"] = 3
+        self.assertTrue(jobs.day_full(3))
 
     def test_every_episode_keeps_the_first_sound(self):
         first, other = common.STORIES / "a.mp3", common.STORIES / "b.mp3"

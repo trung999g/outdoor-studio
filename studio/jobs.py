@@ -164,13 +164,13 @@ def draw():
                             stop = f"Codex đã dùng {used:.0f}% hạn mức tuần của gói ChatGPT; dừng để chừa phần cho bạn"
                     except codex.Busy as error:
                         stop = f"Gói ChatGPT hết lượt vẽ: {error}"
-                if not stop and drawn_today() + len(running) >= LIMITS["images_per_day"]:
+                if not stop and day_full(len(running)):
                     stop = "Đã đủ số ảnh của hôm nay, lần chạy sau vẽ tiếp"
                 if not stop:
                     for name in names():
                         made = story.load(name)
                         for file in to_draw(made, state(name)):
-                            if len(running) >= CODEX["parallel"] or drawn_today() + len(running) >= LIMITS["images_per_day"]:
+                            if len(running) >= CODEX["parallel"] or day_full(len(running)):
                                 break
                             if (name, file) not in running.values():
                                 running[pool.submit(make, name, made, file)] = (name, file)
@@ -250,7 +250,7 @@ def story_job(name):
     if to_draw(made, data):
         if drawing():
             return {"do": "cho", "story": name, "reason": "Codex đang vẽ", "files": read_json(DRAWER, {}).get("files", [])}
-        if drawn_today() >= LIMITS["images_per_day"]:
+        if day_full():
             return {"do": "dung", "reason": "Đã đủ số ảnh của hôm nay, lần chạy sau vẽ tiếp"}
         return {"do": "ve", "story": name, "command": "python -m studio draw"}
     return None
@@ -302,6 +302,12 @@ def plan():
         youtube = parse_time(moment) + dt.timedelta(minutes=schedule.RULES["youtube_after_minutes"])
         plan_.append({"story": name, "index": index, "tiktok": moment, "youtube": youtube.isoformat()})
     return {"plan": plan_, "held": held}
+
+
+def day_full(running=0):
+    """The daily picture limit, when the owner has set one (`null` means no limit; the weekly stop still applies)."""
+    cap = LIMITS.get("images_per_day")
+    return bool(cap) and drawn_today() + running >= cap
 
 
 def next_job():
@@ -504,5 +510,5 @@ def overview():
         post["slot"] = moment
     for post in posted:
         post["ask_views"] = post["views"] is None and (now() - parse_time(post["posted_at"])).days >= 2
-    return {"posts": posts, "status": read_json(STATUS, {}), "slots": slots,
+    return {"posts": posts, "status": read_json(STATUS, {}), "slots": slots, "insight": read_json(STORIES / "phan-tich" / "bao-cao.json", {}),
             "drawing": [file for _, file in read_json(DRAWER, {}).get("files", [])] if drawing() else []}

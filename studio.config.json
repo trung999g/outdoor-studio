@@ -77,7 +77,7 @@
     "youtube_after_minutes": 90
   },
   "limits": {
-    "images_per_day": 120,
+    "images_per_day": null,
     "auto_redo_per_image": 2,
     "posts_waiting": 4,
     "posts_scheduled": 15

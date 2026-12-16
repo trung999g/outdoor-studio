@@ -13,6 +13,8 @@ Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-stud
 | `video/` | dự án Remotion (`Story`, 1080×1920, 30 fps): Codex vẽ ảnh, Remotion chỉ lo chuyển động và chuyển cảnh. Cần `npm install` trong thư mục này |
 | `studio/review.py`, `review.html` | trang duyệt trên máy, `http://127.0.0.1:8790` |
 | `studio/short.py` | bản YouTube Short có nhạc nền có giấy phép, kèm ghi nguồn |
+| `studio/progress.py` | mốc tiến độ từng chap (khóa thiết kế, 25/50/75/100% ảnh, ghép, kiểm cuối, hẹn giờ, đăng); `python -m studio news` đưa ra các dòng chưa báo; mục "Tiến độ các chap" trên trang duyệt |
+| `studio/insight.py` | phân tích lượt xem bài đã đăng, đoán nguyên nhân thành công hay thất bại, gợi ý; ghi `stories/phan-tich/bao-cao.json`, hiện ở mục riêng trên trang duyệt |
 | `studio/schedule.py` | giờ đăng gợi ý từ lượt xem của kênh |
 | `data/mau/` | 16 slide mẫu để Codex học nét vẽ. Chỉ để trong máy, không đăng lại, không đưa vào Git |
 | `stories/<tên>.json` | nội dung truyện. `stories/<tên>/` là ảnh, slide, trạng thái; không đưa vào Git |
@@ -33,7 +35,7 @@ Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-stud
 - Codex chạy ngầm bằng `python -m studio draw`, không mở chat mới trong ứng dụng Codex. Không dùng Kling.
 - Đã khóa thì không sửa. Mọi prompt do code ghép, không viết lại bằng tay.
 - Đăng bài theo `DANG-BAI.md` trong thư mục skill. TikTok đăng ảnh slide để người xem tự vuốt, không đăng video; YouTube Shorts mới đăng video. Bìa nào cũng phải có số tập. Mọi tập của một truyện dùng đúng một âm thanh, là âm thanh của tập trước. Từ 16/12/2026 chủ kênh cho phép **đăng tự động, không hỏi từng bài**: bài qua kiểm cuối và không có cảnh báo thì Claude hẹn giờ bằng Schedule của TikTok và YouTube (5 bài mỗi ngày, xen kẽ các truyện, theo `python -m studio plan`), xem mục "Đăng tự động" trong `DANG-BAI.md`. Bài có cảnh báo vẫn giữ lại chờ chủ kênh. Không sửa giới hạn ảnh, không bấm duyệt thay chủ kênh trên trang duyệt, không sửa `state.json` hay `khoa.json` bằng tay.
-- Không cào TikTok tự động. Bài tham chiếu ghi tay vào `data/reference_posts.json`.
+- Không cào TikTok của người khác. Bài tham chiếu ghi tay vào `data/reference_posts.json`. Riêng số liệu của **chính kênh** (lượt xem, thích, bình luận, chia sẻ, lưu) được đọc từ TikTok Studio và YouTube Studio bằng Claude in Chrome, chỉ đọc, 2 giờ một lần, ghi bằng `python -m studio stats`, rồi `python -m studio insight`; xem mục "Phân tích" trong `DANG-BAI.md`.
 - Không đổi giới hạn trong `studio.config.json` khi chủ kênh chưa yêu cầu.
 
 Chạy `python -m unittest discover -s tests` trước khi commit.

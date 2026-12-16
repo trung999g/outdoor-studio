@@ -1,0 +1,488 @@
+{
+ "series": "thang-may",
+ "name": "Chung cư Phúc Lộc",
+ "title": "Đừng đáp lời khi thang máy gọi tên bạn",
+ "title_highlight": "gọi tên bạn",
+ "niche": "Bí ẩn đô thị",
+ "summary": "Linh làm thợ trực thang máy ca đêm ở chung cư cũ, nơi thang số ba dừng ở tầng không có trên bảng và gọi tên cư dân.",
+ "rules": [
+  "Sau không giờ, thang số ba có thể dừng ở tầng không có trên bảng: đừng bước ra, đừng đáp lời khi nó gọi tên mình.",
+  "Thang chỉ gọi tên người nó đã biết. Duy nhất một cái tên chưa từng bị gọi: tên của người giữ thang. Lộ ở bài 2."
+ ],
+ "cover": {
+  "characters": [
+   "linh",
+   "bay",
+   "thang"
+  ],
+  "location": "tang13",
+  "action": "Linh stands in front facing the viewer, gripping the brass key at her chest; Chu Bay stands behind her left shoulder looking ahead with tired eyes; Chi Nhan stands behind her right shoulder, white-gloved fingers resting on Linh's shoulder",
+  "mood": "am-phu"
+ },
+ "characters": [
+  {
+   "id": "linh",
+   "name": "Linh",
+   "age": 27,
+   "role": "Nhân vật chính, thợ trực thang máy ca đêm",
+   "face": "narrow oval face, sharp tired dark eyes with faint shadows under them, a small mole at the left corner of the mouth, straight dark eyebrows, pale lips",
+   "hair": "short black bob cut to the jaw, heavy side-swept bangs, tucked behind the right ear",
+   "outfit": "a navy-blue maintenance jacket with the sleeves pushed up, a grey T-shirt, dark jeans, black work boots",
+   "signature_prop": "a brass emergency lift key hanging on a red cord around her neck"
+  },
+  {
+   "id": "linh22",
+   "name": "Linh at twenty-two",
+   "age": 22,
+   "role": "Linh năm năm trước, chỉ dùng cho hồi tưởng",
+   "same_face_as": "linh",
+   "face": "narrow oval face, frightened wide dark eyes, a small mole at the left corner of the mouth, straight dark eyebrows, slightly rounder cheeks",
+   "hair": "long black hair tied in a messy low ponytail, bangs stuck to her forehead with sweat",
+   "outfit": "a white office blouse with a blue lanyard, a grey pencil skirt, flat black shoes",
+   "signature_prop": "a blue lanyard with a staff card, no key"
+  },
+  {
+   "id": "bay",
+   "name": "Chu Bay",
+   "age": 62,
+   "role": "Thợ thang máy già sắp nghỉ, người dặn Linh luật của thang số 3",
+   "face": "long thin face with deep creases, small tired eyes behind thick round glasses, grey stubble, large ears",
+   "hair": "grey buzz cut, thinning on top",
+   "outfit": "a faded brown work vest over a pale checkered shirt, grey trousers, worn canvas shoes",
+   "signature_prop": "a dented green thermos flask clipped to his belt"
+  },
+  {
+   "id": "bay30",
+   "name": "Chu Bay at thirty",
+   "age": 30,
+   "role": "Chú Bảy năm 1989, chỉ dùng cho hồi tưởng",
+   "same_face_as": "bay",
+   "face": "lean face, bright warm eyes behind thick round glasses, a shy smile, smooth skin",
+   "hair": "thick black hair combed to the side",
+   "outfit": "a pale blue short-sleeved shirt tucked into brown trousers, a leather tool belt",
+   "signature_prop": "a dented green thermos flask clipped to his belt"
+  },
+  {
+   "id": "quan",
+   "name": "Quan",
+   "age": 29,
+   "role": "Cư dân tầng 4, người hiền lành bị thang gọi tên",
+   "face": "soft round face, gentle eyes behind thin round wire glasses, dimples when he smiles, clean-shaven",
+   "hair": "short neat black hair with a slight wave",
+   "outfit": "a white shirt with rolled sleeves, light grey trousers, brown leather shoes",
+   "signature_prop": "a canvas tote bag with a faded blue stripe over his shoulder"
+  },
+  {
+   "id": "thang",
+   "name": "Chi Nhan, the lift attendant",
+   "age": 30,
+   "role": "Người giữ thang, thực thể của thang máy số 3",
+   "face": "pale narrow face, sunken dark eyes with a calm gaze, thin colourless lips with a faint patient smile, a very small birthmark on the chin",
+   "hair": "wet black hair pinned in a low bun under the cap",
+   "outfit": "a mustard-yellow 1980s lift-attendant uniform dress with thirteen brass buttons down the front, a small matching pillbox cap, white cotton gloves, faintly damp fabric",
+   "signature_prop": "thirteen brass buttons on her uniform, the top one polished and glowing"
+  }
+ ],
+ "locations": [
+  {
+   "id": "sanhthang",
+   "name": "Sảnh chung cư Phúc Lộc",
+   "look": "the dim lobby of a 1980s Vietnamese apartment block at night, a cracked terrazzo floor, a row of rusted mailboxes on the wall to the right, a glass door to the street on the left with a yellow streetlight outside, three olive-green lift doors at the back, a wall clock above them"
+  },
+  {
+   "id": "thang3",
+   "name": "Thang máy số 3",
+   "look": "the inside of old lift number 3 (olive-green sliding steel door, vertical brass button panel with buttons 1 to 12 and 12A, cracked amber ceiling lamp, scratched wooden handrail, no mirror), the buttons glow weakly, cold fluorescent flicker"
+  },
+  {
+   "id": "tang13",
+   "name": "Tầng 13",
+   "look": "a long narrow corridor with peeling pale green walls and a worn red carpet, a row of identical brown doors with brass number plates but no numbers, one flickering amber lamp at the far end, faint silhouettes of people standing far down the hall, a brass plate with thirteen name slots on the wall beside the lift door"
+  },
+  {
+   "id": "phongbaove",
+   "name": "Phòng trực kỹ thuật",
+   "look": "a small cramped maintenance room, a steel desk covered with lift manuals and a desk lamp with warm light, a wall of four old CCTV monitors on the left, a wooden shelf with tools and a rotary dial phone, a window onto the dark lobby"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Tầng mười ba",
+   "scenes": [
+    {
+     "title": "Cú rơi năm hai mươi hai",
+     "voiceover": "Năm hai mươi hai tuổi, tôi mắc kẹt trong thang máy và nó rơi. Tôi nhắm mắt chờ chết.",
+     "camera": "Tight shot from the ceiling corner looking down",
+     "action": "Linh22 presses herself against the wall of the lift with both hands over her head, the lamp flickering",
+     "characters": [
+      "linh22"
+     ],
+     "location": "thang3",
+     "mood": "am-phu",
+     "motion": "Her hair lifts as if falling, the lamp flickers and dims"
+    },
+    {
+     "title": "Bàn tay găng trắng",
+     "voiceover": "Rồi có một bàn tay đeo găng trắng giữ lấy vai tôi. Thang dừng lại ở một tầng không có số.",
+     "camera": "Medium two-shot from the doorway",
+     "action": "Chi Nhan holds Linh22's shoulder with a white-gloved hand, steadying her; Linh22 looks up at her, shaking",
+     "characters": [
+      "linh22",
+      "thang"
+     ],
+     "location": "thang3",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Ca đêm đầu tiên",
+     "voiceover": "Năm năm sau, tôi trở lại tòa nhà ấy làm thợ thang. Chú Bảy trao tôi chiếc chìa khóa đồng.",
+     "camera": "Medium two-shot across the desk",
+     "action": "Chu Bay places the brass key on its red cord into Linh's open palm across the desk",
+     "characters": [
+      "bay",
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "am-ap",
+     "label": "Phòng trực kỹ thuật"
+    },
+    {
+     "title": "Ba điều chú dặn",
+     "voiceover": "Chú nói rất khẽ: sau không giờ, thang số ba có thể dừng ở tầng không có trên bảng. Đừng bước ra. Đừng đáp lời.",
+     "camera": "Close-up over the shoulder",
+     "action": "Chu Bay raises three fingers and speaks seriously, a rotary phone and a lamp behind him; Linh listens",
+     "characters": [
+      "bay",
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Không giờ",
+     "voiceover": "Đêm đầu tiên, đồng hồ sảnh chỉ không giờ. Cả tòa nhà tắt sạch tiếng.",
+     "camera": "Wide shot from the glass door",
+     "action": "Linh stands alone in the lobby facing the three lifts, the wall clock showing midnight, the key on her chest",
+     "characters": [
+      "linh"
+     ],
+     "location": "sanhthang",
+     "mood": "dem",
+     "label": "00:00"
+    },
+    {
+     "title": "Nút số mười ba",
+     "voiceover": "Trên bảng nút chỉ có mười hai và mười hai A. Nhưng nút mười ba đang sáng lên.",
+     "camera": "Close-up on the button panel with Linh reflected softly beside it",
+     "action": "A thirteenth button glows pale gold below 12A while Linh stares at it, her hand stopped in the air",
+     "characters": [
+      "linh"
+     ],
+     "location": "thang3",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Cửa mở",
+     "voiceover": "Cửa thang trượt ra. Sau cánh cửa là một hành lang dài, thảm đỏ cũ, im như đã im từ lâu.",
+     "camera": "Back view of Linh at the lift door looking into the corridor",
+     "action": "The lift door slides open on the long corridor, Linh stands rigid at the threshold holding the key",
+     "characters": [
+      "linh"
+     ],
+     "location": "tang13",
+     "mood": "am-phu",
+     "motion": "The door slides open slowly and the far lamp flickers"
+    },
+    {
+     "title": "Tiếng gọi tên",
+     "voiceover": "Có ai gọi tên tôi. Giọng giống hệt mẹ tôi. Tôi nghiến răng, siết chặt chiếc chìa khóa.",
+     "camera": "Medium front shot at the threshold",
+     "action": "Linh clenches her jaw and grips the key with both hands, eyes forced shut, refusing to answer",
+     "characters": [
+      "linh"
+     ],
+     "location": "tang13",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Người giữ thang",
+     "voiceover": "Cuối hành lang có một người phụ nữ mặc đồng phục vàng, đeo găng trắng. Chị ấy mỉm cười chờ.",
+     "camera": "Long shot down the corridor",
+     "action": "Chi Nhan stands at the far end of the corridor, hands folded in front of her, tilting her head with a patient smile",
+     "characters": [
+      "thang"
+     ],
+     "location": "tang13",
+     "mood": "am-phu",
+     "motion": "She slowly tilts her head, the lamp above her flickers"
+    },
+    {
+     "title": "Anh hàng xóm tầng bốn",
+     "voiceover": "Hôm sau, anh Quân ở tầng bốn đưa tôi hộp bánh. Anh bảo mẹ anh gọi anh qua thang số ba.",
+     "camera": "Medium two-shot in the lobby",
+     "action": "Quan smiles gently and offers a small paper box to Linh with both hands; Linh looks uneasy, the lift doors behind them",
+     "characters": [
+      "quan",
+      "linh"
+     ],
+     "location": "sanhthang",
+     "mood": "am-ap",
+     "label": "Đêm thứ hai"
+    },
+    {
+     "title": "Màn hình camera",
+     "voiceover": "Một giờ mười ba phút, tôi thấy anh Quân bước vào thang số ba. Nút mười ba lại sáng.",
+     "camera": "Over-the-shoulder shot of the monitors",
+     "action": "Linh leans toward the CCTV monitor showing Quan inside the lift, one lit button visible, her hand on the dial phone",
+     "characters": [
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "dem"
+    },
+    {
+     "title": "Anh đáp lời",
+     "voiceover": "Anh Quân nghe có người gọi. Anh đáp một tiếng: dạ. Bàn tay găng trắng đặt lên vai anh.",
+     "camera": "Medium shot from the corridor",
+     "action": "Quan turns his head and answers with a puzzled smile in the corridor while Chi Nhan's white-gloved hand rests on his shoulder from behind",
+     "characters": [
+      "quan",
+      "thang"
+     ],
+     "location": "tang13",
+     "mood": "am-phu",
+     "motion": "Her white-gloved hand tightens on his shoulder and he stiffens"
+    },
+    {
+     "title": "Chìa khóa đồng",
+     "voiceover": "Tôi chạy xuống sảnh, tra chiếc chìa khóa đồng vào ổ khẩn cấp. Tôi xoay hết cỡ.",
+     "camera": "Close-up on the key in the emergency lock beside the lift door",
+     "action": "Linh turns the brass key in the lock beside the lift door with both hands, red cord swinging, jaw set",
+     "characters": [
+      "linh"
+     ],
+     "location": "sanhthang",
+     "mood": "dem"
+    },
+    {
+     "title": "Chiếc túi vải",
+     "voiceover": "Cửa mở. Trong thang chỉ còn chiếc túi vải sọc xanh và đôi kính tròn của anh Quân.",
+     "camera": "Low wide shot into the lift",
+     "action": "Quan's canvas tote bag and round wire glasses lie on the floor of the empty lift; Linh stands at the door staring",
+     "characters": [
+      "linh"
+     ],
+     "location": "thang3",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chiếc phích xanh",
+     "voiceover": "Về phòng trực, chiếc phích xanh của chú Bảy vẫn còn ấm. Mà chú đã biến mất.",
+     "camera": "Close-up on the desk with Linh blurred behind",
+     "action": "A dented green thermos stands on the steel desk with steam rising; Linh behind it reads a brass plate in her hand bearing the name Do Van Bay",
+     "characters": [
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "am-phu",
+     "label": "Đỗ Văn Bảy"
+    }
+   ],
+   "youtube": {
+    "title": "Đừng đáp lời khi thang máy gọi tên bạn | Tập 1",
+    "text": "“Sau không giờ, thang số ba có thể dừng ở tầng không có trên bảng. Đừng bước ra. Đừng đáp lời.”\n\nLinh làm thợ trực thang ở chung cư Phúc Lộc. Một đêm, anh hàng xóm hiền lành đáp một tiếng dạ trong thang.\n\nNếu có ai gọi tên bạn trong thang máy lúc nửa đêm, bạn có đáp không?"
+   }
+  },
+  {
+   "arc": "Bài 2: Cái tên bị quên",
+   "scenes": [
+    {
+     "title": "Danh sách năm 1989",
+     "voiceover": "Trong ngăn kéo cũ, tôi tìm thấy danh sách nhân viên năm một chín tám chín. Có một cái tên bị gạch.",
+     "camera": "Top-down close-up over Linh's hands on the desk",
+     "action": "Linh holds a yellowed staff roster in the lamp light; one line, Nguyen Thi Nhan lift attendant, is crossed out in red ink",
+     "characters": [
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "hoi-tuong",
+     "label": "Nguyễn Thị Nhan"
+    },
+    {
+     "title": "Hai người trẻ",
+     "voiceover": "Chị Nhan và chú Bảy từng là vợ chồng trẻ, cùng làm trong tòa nhà này. Chú hay pha trà phích xanh cho chị.",
+     "camera": "Medium two-shot from the side",
+     "action": "Chu Bay at thirty hands a green thermos to Chi Nhan in her alive mustard uniform, both smiling shyly in the warm lobby light",
+     "characters": [
+      "bay30",
+      "thang"
+     ],
+     "location": "sanhthang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Cú rơi năm 1989",
+     "voiceover": "Đêm thang số ba đứt cáp, chị Nhan đẩy được mười hai người ra ngoài. Mình chị ở lại.",
+     "camera": "Wide shot from above",
+     "action": "Chi Nhan holds the lift door open with both arms braced, people hurrying out past her, the lamp sparking",
+     "characters": [
+      "thang"
+     ],
+     "location": "thang3",
+     "mood": "am-phu",
+     "motion": "Sparks fall from the lamp and she strains to hold the door"
+    },
+    {
+     "title": "Lời hứa của chú Bảy",
+     "voiceover": "Chú Bảy ngồi canh thang suốt ba mươi năm. Chú muốn tìm lại tên chị, nhưng không ai nhớ.",
+     "camera": "Close-up front shot",
+     "action": "Chu Bay sits at the desk with the thermos, staring at a framed photograph with tired wet eyes, the lamp warm",
+     "characters": [
+      "bay"
+     ],
+     "location": "phongbaove",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Luật bị lãng quên",
+     "voiceover": "Thang chỉ gọi tên những người nó đã biết. Duy nhất một cái tên chưa từng bị gọi: chính tên của chị.",
+     "camera": "Medium shot of Linh at the desk",
+     "action": "Linh writes the name Nhan in ink on the palm of her hand, the brass key on her chest, determination on her face",
+     "characters": [
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "dem"
+    },
+    {
+     "title": "Một giờ mười ba",
+     "voiceover": "Tôi bước vào thang số ba. Nút mười ba sáng lên như đã chờ tôi từ năm hai mươi hai tuổi.",
+     "camera": "Medium front shot in the lift",
+     "action": "Linh stands in the lift facing the viewer, one hand on the brass key, the thirteenth button glowing behind her",
+     "characters": [
+      "linh"
+     ],
+     "location": "thang3",
+     "mood": "am-phu",
+     "motion": "The thirteenth button pulses faintly, the lamp flickers"
+    },
+    {
+     "title": "Hành lang đông người",
+     "voiceover": "Cửa mở. Hành lang đứng đầy bóng người, ai cũng quay lưng, ai cũng chờ ai gọi tên.",
+     "camera": "Wide shot down the corridor from the lift door",
+     "action": "Dozens of faint silhouettes stand silently along the red carpet facing away from Linh, who stands at the threshold",
+     "characters": [
+      "linh"
+     ],
+     "location": "tang13",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Quân và chú Bảy",
+     "voiceover": "Ở cuối hành lang, anh Quân và chú Bảy đứng cạnh nhau. Họ quay lại, nhìn tôi, im lặng.",
+     "camera": "Medium long shot",
+     "action": "Quan and Chu Bay stand side by side under the far lamp, turning slowly toward Linh with calm hollow eyes",
+     "characters": [
+      "quan",
+      "bay"
+     ],
+     "location": "tang13",
+     "mood": "am-phu",
+     "motion": "They turn their heads together toward the lens"
+    },
+    {
+     "title": "Chị gọi tên tôi",
+     "voiceover": "Chị Nhan bước tới, mỉm cười, khẽ gọi tên tôi. Tôi cắn môi, không đáp.",
+     "camera": "Close two-shot",
+     "action": "Chi Nhan faces Linh at arm's length with a gentle smile and slightly parted lips, white-gloved fingers outstretched; Linh bites her lip, silent",
+     "characters": [
+      "linh",
+      "thang"
+     ],
+     "location": "tang13",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Tên của chị",
+     "voiceover": "Tôi mở bàn tay, đọc to cái tên chị đã quên. Chị Nhan. Chị Nguyễn Thị Nhan.",
+     "camera": "Medium close shot",
+     "action": "Linh holds up her open palm showing the inked name toward Chi Nhan and speaks firmly; Chi Nhan's eyes widen and her smile falters",
+     "characters": [
+      "linh",
+      "thang"
+     ],
+     "location": "tang13",
+     "mood": "am-phu",
+     "motion": "Chi Nhan's eyes widen and her gloved hands fall to her sides"
+    },
+    {
+     "title": "Găng trắng rơi",
+     "voiceover": "Chị đứng im rất lâu. Rồi chị tháo chiếc mũ nhỏ, đặt xuống thảm đỏ. Lần đầu tiên chị khóc.",
+     "camera": "Close-up on Chi Nhan",
+     "action": "Chi Nhan removes her pillbox cap and cradles it in her white-gloved hands, tears on her pale cheeks, her expression finally human",
+     "characters": [
+      "thang"
+     ],
+     "location": "tang13",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Đèn thang sáng lại",
+     "voiceover": "Đèn hành lang bừng lên. Quân và chú Bảy bước ra khỏi cửa, ôm lấy tôi.",
+     "camera": "Medium group shot at the lift door",
+     "action": "Linh, Quan and Chu Bay stand together in the warm lit lift smiling with relief, the lift lamp bright and steady, Chi Nhan not present",
+     "characters": [
+      "linh",
+      "quan",
+      "bay"
+     ],
+     "location": "thang3",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bình minh ở sảnh",
+     "voiceover": "Trời hửng sáng. Chú Bảy ngồi xuống bậc thềm, tay run run cầm chiếc phích. Chú cười như người vừa tỉnh dậy.",
+     "camera": "Wide shot from the street door",
+     "action": "Linh, Quan and Chu Bay sit on the lobby steps in grey dawn light, Chu Bay clutching the green thermos and smiling",
+     "characters": [
+      "linh",
+      "quan",
+      "bay"
+     ],
+     "location": "sanhthang",
+     "mood": "am-ap",
+     "label": "Sáu giờ sáng"
+    },
+    {
+     "title": "Chiếc chìa khóa đồng",
+     "voiceover": "Chú trao lại chiếc chìa khóa đồng cho tôi. Chú nói thang số ba giờ đã yên.",
+     "camera": "Medium two-shot",
+     "action": "Chu Bay folds Linh's fingers closed around the brass key on its red cord, nodding gently in the lamp light",
+     "characters": [
+      "bay",
+      "linh"
+     ],
+     "location": "phongbaove",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Nút số mười ba",
+     "voiceover": "Tuần sau tôi nhận một chung cư khác. Bước vào thang, tôi thấy ở góc bảng nút một nút nhỏ đang sáng.",
+     "camera": "Close-up on the button panel with Linh blurred beside it",
+     "action": "A pale gold thirteenth button glows on the panel below 12A while Linh stops with her hand halfway up, the brass key at her chest",
+     "characters": [
+      "linh"
+     ],
+     "location": "thang3",
+     "mood": "am-phu",
+     "label": "Một tòa nhà khác",
+     "motion": "The thirteenth button glows brighter and Linh slowly lowers her hand"
+    }
+   ],
+   "youtube": {
+    "title": "Cái tên cuối cùng của thang số ba | Tập 2",
+    "text": "Trong ngăn kéo cũ có một danh sách năm 1989. Một cái tên bị gạch đỏ.\n\nThang chỉ gọi tên người nó biết. Chưa ai gọi tên nó.\n\nBạn có dám nhớ lại một cái tên mà cả tòa nhà đã quên không?"
+   }
+  }
+ ]
+}

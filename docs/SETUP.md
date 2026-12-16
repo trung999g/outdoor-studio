@@ -14,7 +14,7 @@
 
 | Khóa | Nghĩa |
 |---|---|
-| `limits.images_per_day` | số ảnh tối đa mỗi ngày |
+| `limits.images_per_day` | số ảnh tối đa mỗi ngày; `null` là không giới hạn (hiện đang đặt như vậy; `codex.weekly_stop_percent` vẫn dừng khi gói tuần dùng quá 80%) |
 | `limits.auto_redo_per_image` | số lần Claude được yêu cầu vẽ lại một ảnh |
 | `limits.posts_waiting` | có từng này bài chờ bạn thì ngừng viết truyện mới |
 | `codex.parallel` | số ảnh Codex vẽ cùng lúc |

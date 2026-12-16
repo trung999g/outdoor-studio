@@ -5,7 +5,7 @@ import sys
 
 import requests
 
-from . import jobs, research, review, short, story
+from . import insight, jobs, progress, research, review, short, story
 from .common import STORIES, StudioError, log
 
 
@@ -33,7 +33,13 @@ def main():
     add("review", review.serve, "mở trang duyệt bài")
     add("research", research.run, "tìm và chấm điểm ngách")
     add("slots", lambda: show(jobs.overview()["slots"]), "xem giờ đăng gợi ý")
-    add("next", lambda: show(jobs.next_job()), "Claude: lấy việc tiếp theo")
+    def next_job():
+        job = jobs.next_job()
+        progress.update()
+        show(job)
+
+    add("next", next_job, "Claude: lấy việc tiếp theo")
+    add("news", lambda: show(progress.news()), "Claude: các mốc tiến độ mới, chưa báo chủ kênh (mỗi dòng chỉ đưa ra một lần)")
     add("check", check, "Claude: kiểm tra tệp truyện", "story")
     add("draw", jobs.draw, "Codex: vẽ song song mọi ảnh đang chờ")
     add("ok", jobs.approve, "Claude: ảnh đạt", "story", "file")
@@ -43,6 +49,8 @@ def main():
     add("short", short.make, "Claude: tạo bản YouTube Short có nhạc nền", "story", "index")
     add("posted", jobs.posted, "Claude: đã đăng sau khi chủ kênh đồng ý trong chat", "story", "index", "url")
     add("scheduled", jobs.scheduled, "Claude: TikTok hoặc YouTube sẽ tự đăng vào giờ đã hẹn", "story", "index", "platform", "when")
+    add("stats", insight.record, "Claude: ghi số liệu một bài đã đăng (views=,likes=,comments=,shares=,saves=,watch=)", "story", "index", "platform", "metrics")
+    add("insight", lambda: show(insight.analyse()), "Claude: phân tích lượt xem, đoán nguyên nhân, gợi ý (chạy 2 giờ một lần)")
     add("plan", lambda: show(jobs.plan()), "Claude: chia giờ đăng xen kẽ cho các bài đã xong")
     add("stuck", lambda reason: jobs.report(reason, True), "Claude: báo chủ kênh việc đang kẹt", "reason")
     args = parser.parse_args()
