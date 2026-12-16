@@ -1,0 +1,476 @@
+{
+ "series": "gieng-lang",
+ "name": "Giếng làng Đông Cát",
+ "title": "Đừng múc nước giếng làng khi gầu chưa kêu ba tiếng",
+ "title_highlight": "gầu chưa kêu ba tiếng",
+ "niche": "Kinh dị dân gian Việt Nam",
+ "summary": "Thảo về quê bán nhà của bà ngoại, nơi chiếc giếng làng có một người đàn bà gánh nước đang khát suốt sáu mươi năm.",
+ "rules": [
+  "Gầu chưa kêu ba tiếng thì đừng múc nước. Ai xin nước thì đừng đưa gáo.",
+  "Chiếc thùng thủng của người gánh nước chỉ vá được bằng sợi chỉ đỏ của người sống. Lộ ở bài 2."
+ ],
+ "cover": {
+  "characters": [
+   "thao",
+   "ba",
+   "ganh"
+  ],
+  "location": "gieng",
+  "action": "Thao stands in front facing the viewer holding the red amulet pouch at her chest; Grandmother Bay stands behind her left shoulder with the ladle in her hand; the Water Carrier stands behind her right shoulder with the cracked bucket hanging from her pole, wet hair over one shoulder",
+  "mood": "am-phu"
+ },
+ "characters": [
+  {
+   "id": "thao",
+   "name": "Thao",
+   "age": 27,
+   "role": "Nhân vật chính, về quê bán căn nhà của bà ngoại",
+   "face": "soft heart-shaped face, calm dark-brown eyes, a thin faint scar through the left eyebrow, full lips, tired but steady expression",
+   "hair": "shoulder-length black hair tucked behind both ears, a few strands over the forehead",
+   "outfit": "a cream linen shirt with the sleeves rolled up, dark blue jeans, white canvas shoes",
+   "signature_prop": "a small red cloth amulet pouch hanging on a red thread around her neck"
+  },
+  {
+   "id": "thao19",
+   "name": "Thao at nineteen",
+   "age": 19,
+   "role": "Thảo tám năm trước, chỉ dùng cho hồi tưởng",
+   "same_face_as": "thao",
+   "face": "soft heart-shaped face, frightened wide dark-brown eyes, a thin faint scar through the left eyebrow, smooth round cheeks",
+   "hair": "long black hair in a loose braid over one shoulder, soaked",
+   "outfit": "a plain white short-sleeved blouse and dark trousers, soaked with water, bare feet",
+   "signature_prop": "no amulet, the red thread hangs empty around her neck"
+  },
+  {
+   "id": "ba",
+   "name": "Grandmother Bay",
+   "age": 74,
+   "role": "Bà ngoại của Thảo, người giữ luật của giếng làng",
+   "face": "small deeply wrinkled face, sharp gentle eyes, betel-stained teeth, a small mole on the chin",
+   "hair": "thin white hair in a tight bun",
+   "outfit": "a faded brown ao ba ba shirt, black trousers, a worn checkered scarf over the shoulders",
+   "signature_prop": "a coconut-shell ladle with a bamboo handle tied to the cord at her waist"
+  },
+  {
+   "id": "tin",
+   "name": "Tin",
+   "age": 29,
+   "role": "Anh họ của Thảo, thực dụng, muốn bán nhà nhanh",
+   "face": "broad face, tanned skin, thick eyebrows, a confident half smile, a short stubble",
+   "hair": "short black hair under a cap",
+   "outfit": "a grey polo shirt, khaki shorts, rubber sandals",
+   "signature_prop": "a black baseball cap with no logo"
+  },
+  {
+   "id": "ganh",
+   "name": "The Water Carrier",
+   "age": 30,
+   "role": "Thực thể, người đàn bà gánh nước của làng, khát suốt sáu mươi năm",
+   "face": "pale narrow face, dry cracked lips, sunken dark eyes full of thirst and patience, a faint beauty mark under the right eye",
+   "hair": "very long black hair, soaking wet, hanging to the waist",
+   "outfit": "a faded indigo ao tu than robe with a frayed hem, black skirt, bare feet with wet footprints",
+   "signature_prop": "a bamboo shoulder pole carrying two empty wooden buckets, one bucket with a long crack down its side"
+  }
+ ],
+ "locations": [
+  {
+   "id": "gieng",
+   "name": "Giếng làng",
+   "look": "a village yard at night under a huge banyan tree with hanging roots, in the middle the old stone well (round moss-covered stone rim, bamboo tripod with a rope and a wooden bucket, a flat stone lid leaning against the rim), a clay-tiled wall behind with a wooden gate on the far side, cool moonlight and one oil lantern on the ground"
+  },
+  {
+   "id": "nhacu",
+   "name": "Nhà cũ của bà",
+   "look": "the main room of an old Southern Vietnamese brick house, a dark wooden ancestral altar against the back wall with incense and a small oil lamp, a wooden plank bed, a clay-tiled roof with moonlight through a window on the right"
+  },
+  {
+   "id": "bepnha",
+   "name": "Bếp nhà bà",
+   "look": "a small smoky kitchen with a clay stove glowing with embers, hanging coconut-husk bundles, a rattan table with a kerosene lamp, brick walls blackened with soot"
+  },
+  {
+   "id": "sanglang",
+   "name": "Đường làng",
+   "look": "a dirt village lane between bamboo hedges and flooded rice fields, wooden fence posts, an old lantern on a pole in the distance, thin fog over the paddies"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Gáo nước",
+   "scenes": [
+    {
+     "title": "Rơi xuống giếng",
+     "voiceover": "Năm mười chín tuổi, tôi trượt chân ngã xuống giếng làng. Nước đen kịt, lạnh như băng.",
+     "camera": "High angle looking down into the well from the rim",
+     "action": "Thao19 slips over the stone rim and falls with one arm reaching up, the rope and bucket swinging beside her",
+     "characters": [
+      "thao19"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "She slips and her hair and arm stream upward as she falls"
+    },
+    {
+     "title": "Bàn tay lạnh",
+     "voiceover": "Có một bàn tay lạnh kéo tôi lên. Người đàn bà đó đứng đó, hai thùng nước trống trên vai.",
+     "camera": "Medium two-shot at the rim",
+     "action": "The Water Carrier pulls Thao19 up by the collar with one wet hand, her pole and empty buckets resting against the well",
+     "characters": [
+      "thao19",
+      "ganh"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chiếc túi bùa đỏ",
+     "voiceover": "Bà ngoại biết hết. Bà đeo vào cổ tôi chiếc túi bùa đỏ, giọng run run.",
+     "camera": "Medium two-shot",
+     "action": "Grandmother Bay ties the red thread of the amulet pouch around Thao's neck in the lamp light, her ladle at her waist",
+     "characters": [
+      "ba",
+      "thao"
+     ],
+     "location": "nhacu",
+     "mood": "am-ap",
+     "label": "Nhà cũ của bà"
+    },
+    {
+     "title": "Ba điều bà dặn",
+     "voiceover": "Gầu chưa kêu ba tiếng, đừng múc nước. Ai xin nước, đừng đưa gáo. Chiếc thùng thủng của chị ấy, chỉ chỉ đỏ của người sống mới vá được.",
+     "camera": "Close-up two-shot over the lamp",
+     "action": "Grandmother Bay holds up three fingers while speaking solemnly; Thao listens with the amulet at her chest",
+     "characters": [
+      "ba",
+      "thao"
+     ],
+     "location": "bepnha",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Tám năm sau",
+     "voiceover": "Tám năm sau tôi trở về Đông Cát, kéo vali giữa đường làng, đi bán căn nhà của bà.",
+     "camera": "Wide shot down the lane",
+     "action": "Thao drags a suitcase along the dirt lane at dusk between bamboo hedges and flooded paddies, the amulet at her chest",
+     "characters": [
+      "thao"
+     ],
+     "location": "sanglang",
+     "mood": "hoi-tuong",
+     "label": "Đông Cát"
+    },
+    {
+     "title": "Anh Tín muốn bán nhà",
+     "voiceover": "Anh Tín đã tìm được người mua. Anh nói giếng cổ là mê tín, lấp đi cho xong.",
+     "camera": "Medium two-shot",
+     "action": "Tin spreads a contract on the plank bed and points at it with a confident smile; Thao frowns, her hand on the amulet",
+     "characters": [
+      "tin",
+      "thao"
+     ],
+     "location": "nhacu",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Gầu tự kêu",
+     "voiceover": "Nửa đêm, sân giếng vang tiếng gầu va vào thành đá. Không có ai ở đó.",
+     "camera": "Wide shot across the yard",
+     "action": "The wooden bucket on the rope swings and knocks the stone rim by itself, the lantern on the ground flickering; Thao watches from the shadows",
+     "characters": [
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "dem",
+     "motion": "The rope sways and the bucket knocks the stone"
+    },
+    {
+     "title": "Ba tiếng",
+     "voiceover": "Một tiếng. Hai tiếng. Ba tiếng. Tôi đứng chết trân, đếm từng nhịp tim mình.",
+     "camera": "Close shot on Thao's face",
+     "action": "Thao stands rigid with her eyes wide and her hand clutching the amulet, counting silently, the well blurred behind her",
+     "characters": [
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Sau gốc đa",
+     "voiceover": "Dưới gốc đa, một người đàn bà đứng im. Hai thùng nước trống đung đưa trên đòn gánh.",
+     "camera": "Long shot through the hanging roots",
+     "action": "The Water Carrier stands motionless beneath the banyan roots with her pole on her shoulder and the cracked bucket dripping",
+     "characters": [
+      "ganh"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "She slowly tilts her head toward the lens, the buckets sway"
+    },
+    {
+     "title": "Cho xin gáo nước",
+     "voiceover": "Chị ấy cất giọng khản đặc: cho xin gáo nước. Tôi siết chặt túi bùa, lắc đầu.",
+     "camera": "Medium two-shot",
+     "action": "The Water Carrier holds out an open hand toward Thao with her dry lips parted; Thao shakes her head clutching the amulet",
+     "characters": [
+      "ganh",
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Anh Tín ra giếng",
+     "voiceover": "Sáng sớm, anh Tín ra giếng múc nước rửa mặt. Gầu chưa kêu một tiếng nào.",
+     "camera": "Wide shot",
+     "action": "Tin lowers the bucket into the well in the pale dawn, humming, while Thao runs toward him from the house shouting",
+     "characters": [
+      "tin",
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "dem"
+    },
+    {
+     "title": "Anh đưa gáo",
+     "voiceover": "Anh nghe giọng ai xin nước. Anh tưởng là bà cụ nào, tay đưa luôn chiếc gáo dừa.",
+     "camera": "Medium shot",
+     "action": "Tin hands a coconut ladle full of water to the Water Carrier who stands before him, her wet hand taking it",
+     "characters": [
+      "tin",
+      "ganh"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "Her wet hand closes around the ladle and he freezes"
+    },
+    {
+     "title": "Dấu chân ướt",
+     "voiceover": "Anh Tín đứng im như tượng. Dưới chân anh lan ra những dấu chân ướt không phải của anh.",
+     "camera": "Low shot at ground level",
+     "action": "Tin stands rigid at the well while wet bare footprints that are not his spread around him on the dry earth",
+     "characters": [
+      "tin"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chiếc mũ đen",
+     "voiceover": "Chỉ còn lại chiếc mũ đen nằm trên nắp đá. Sợi dây gầu đung đưa như vừa có người buông tay.",
+     "camera": "Close-up on the stone lid",
+     "action": "A black baseball cap lies on the flat stone lid beside the well while the rope and bucket swing, nobody in sight",
+     "characters": [
+      "tin"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "label": "Anh Tín biến mất"
+    },
+    {
+     "title": "Hai thùng nước đầy",
+     "voiceover": "Bà ngoại đứng ở cửa, cầm chiếc gáo. Bà nói rất khẽ: có người thay chỗ chị ấy rồi.",
+     "camera": "Medium two-shot from the yard",
+     "action": "Grandmother Bay stands at the doorway with the ladle trembling in her hand while Thao stares at the well, a pole with two full buckets leaning at the rim",
+     "characters": [
+      "ba",
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    }
+   ],
+   "youtube": {
+    "title": "Đừng múc nước giếng làng khi gầu chưa kêu ba tiếng | Tập 1",
+    "text": "“Gầu chưa kêu ba tiếng, đừng múc nước. Ai xin nước, đừng đưa gáo.”\n\nThảo về quê bán căn nhà cũ. Anh họ cô chỉ đưa một chiếc gáo dừa cho một người đàn bà lạ.\n\nNếu có người xin bạn một gáo nước lúc nửa đêm, bạn có đưa không?"
+   }
+  },
+  {
+   "arc": "Bài 2: Sợi chỉ đỏ",
+   "scenes": [
+    {
+     "title": "Giường trống",
+     "voiceover": "Sáng hôm sau, giường anh Tín trống trơn. Bà ngoại ngồi ở bàn thờ, không ngủ cả đêm.",
+     "camera": "Wide shot of the room",
+     "action": "Grandmother Bay sits at the altar before the oil lamp while Thao stands at the empty plank bed, the black cap nowhere",
+     "characters": [
+      "ba",
+      "thao"
+     ],
+     "location": "nhacu",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Chuyện chị Lụa",
+     "voiceover": "Sáu mươi năm trước, làng hạn hán. Chị Lụa gánh nước cho cả làng, nhường gáo cuối cùng cho người lạ.",
+     "camera": "Medium close shot by the stove",
+     "action": "Grandmother Bay speaks softly to Thao by the glowing stove, the ladle on her lap, shadows dancing on the soot-blackened walls",
+     "characters": [
+      "ba",
+      "thao"
+     ],
+     "location": "bepnha",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Người gánh nước",
+     "voiceover": "Chị chết khát ngay bên giếng. Từ đó chị gánh đi gánh lại, hai thùng không bao giờ đầy.",
+     "camera": "Wide shot down the lane",
+     "action": "The Water Carrier walks along the village lane in dusk light carrying her pole with the two buckets, the cracked one leaking a thin trail",
+     "characters": [
+      "ganh"
+     ],
+     "location": "sanglang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Thùng thủng",
+     "voiceover": "Chiếc thùng của chị nứt dọc từ miệng xuống đáy. Đổ bao nhiêu nước cũng chảy hết.",
+     "camera": "Close-up on the bucket",
+     "action": "A long crack runs down the wooden bucket on the Water Carrier's pole beside the well, water trickling out in a steady stream",
+     "characters": [
+      "ganh"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "Water trickles faster from the crack and drips into the dark"
+    },
+    {
+     "title": "Sợi chỉ đỏ",
+     "voiceover": "Tôi cởi sợi chỉ đỏ ở cổ ra. Sợi chỉ mà bà đeo cho tôi từ năm mười chín tuổi.",
+     "camera": "Close shot",
+     "action": "Thao unties the red thread of her amulet pouch with both hands in the lamp light, her expression resolved",
+     "characters": [
+      "thao"
+     ],
+     "location": "nhacu",
+     "mood": "dem"
+    },
+    {
+     "title": "Giờ Tý",
+     "voiceover": "Đúng giờ Tý, tôi ra sân giếng. Trong tay một sợi chỉ đỏ và chiếc gáo dừa của bà.",
+     "camera": "Wide shot across the yard",
+     "action": "Thao walks toward the well holding a red thread in one hand and Grandmother Bay's coconut ladle in the other, the lantern lighting her path",
+     "characters": [
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "dem"
+    },
+    {
+     "title": "Gầu kêu ba tiếng",
+     "voiceover": "Gầu kêu một tiếng. Hai tiếng. Ba tiếng. Lần này tôi không lùi lại.",
+     "camera": "Medium shot from behind Thao",
+     "action": "Thao stands at the well while the bucket knocks the stone rim thrice behind the rope, her shoulders steady",
+     "characters": [
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "The bucket knocks the stone and the rope trembles"
+    },
+    {
+     "title": "Anh Tín đứng cạnh chị",
+     "voiceover": "Chị Lụa hiện ra. Bên cạnh chị, anh Tín gánh hai thùng nước, mắt đờ đẫn.",
+     "camera": "Medium long shot",
+     "action": "The Water Carrier and Tin stand side by side beneath the banyan, Tin balancing a second pole with buckets and staring blankly",
+     "characters": [
+      "ganh",
+      "tin"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "They both slowly turn their heads toward Thao"
+    },
+    {
+     "title": "Thùng thủng đưa ra",
+     "voiceover": "Chị chìa chiếc thùng thủng ra. Lần đầu tiên, chị không xin nước. Chị xin được giúp.",
+     "camera": "Medium two-shot",
+     "action": "The Water Carrier holds out the cracked bucket to Thao with both hands, her dry eyes pleading",
+     "characters": [
+      "ganh",
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Vá thùng",
+     "voiceover": "Tôi quấn sợi chỉ đỏ quanh vết nứt, siết từng vòng, thắt nút ba lần như lời bà dặn.",
+     "camera": "Close shot on the bucket",
+     "action": "Thao winds the red thread around the long crack on the bucket and ties it with three knots, the Water Carrier watching silently",
+     "characters": [
+      "thao",
+      "ganh"
+     ],
+     "location": "gieng",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Rót gáo nước",
+     "voiceover": "Tôi múc gáo nước đầu tiên, rót vào thùng. Nước không chảy ra nữa.",
+     "camera": "Close-up on the bucket",
+     "action": "Thao pours water from the coconut ladle into the mended bucket and the water stays, the red thread glowing faintly around the crack",
+     "characters": [
+      "thao"
+     ],
+     "location": "gieng",
+     "mood": "am-phu",
+     "motion": "The water rises and the leak stops, the thread glows"
+    },
+    {
+     "title": "Thùng đầy",
+     "voiceover": "Chị Lụa nhìn thùng nước đầy. Nước mắt chị rơi xuống thùng, hòa vào nước.",
+     "camera": "Close shot on the Water Carrier",
+     "action": "The Water Carrier gazes at the full bucket with tears running down her pale cheeks, the dryness gone from her lips",
+     "characters": [
+      "ganh"
+     ],
+     "location": "gieng",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Chị qua sông",
+     "voiceover": "Chị nhấc đòn gánh. Hai thùng nặng, đầy nước. Chị bước đi dọc đường làng, nhẹ như sương.",
+     "camera": "Wide shot down the lane into the light",
+     "action": "The Water Carrier walks away along the lane carrying her pole with two full buckets toward the first light of dawn, her wet footprints fading",
+     "characters": [
+      "ganh"
+     ],
+     "location": "sanglang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Anh Tín tỉnh lại",
+     "voiceover": "Anh Tín tỉnh lại bên thành giếng, ướt sũng, ngơ ngác. Bà ngoại chạy ra, ôm cả hai đứa.",
+     "camera": "Medium group shot at dawn",
+     "action": "Tin sits dazed and soaked against the well rim, Thao kneeling beside him, Grandmother Bay hurrying in to hug them both",
+     "characters": [
+      "tin",
+      "thao",
+      "ba"
+     ],
+     "location": "gieng",
+     "mood": "am-ap",
+     "label": "Sáng hôm sau"
+    },
+    {
+     "title": "Tiếng gầu ở làng bên",
+     "voiceover": "Trước khi rời Đông Cát, tôi nghe từ làng bên một tiếng gầu kêu ba lần, rất xa.",
+     "camera": "Wide shot down the lane",
+     "action": "Thao stands on the lane at dusk with her suitcase and glances back toward the far fog-covered paddies, the red thread now bare around her neck",
+     "characters": [
+      "thao"
+     ],
+     "location": "sanglang",
+     "mood": "am-phu",
+     "label": "Một ngôi làng khác",
+     "motion": "The fog drifts across the paddies and she turns her head"
+    }
+   ],
+   "youtube": {
+    "title": "Chiếc thùng thủng của người gánh nước | Tập 2",
+    "text": "Sáu mươi năm, hai chiếc thùng không bao giờ đầy.\n\nBà ngoại biết cách vá chiếc thùng, nhưng người vá phải là người sống.\n\nBạn có dám đứng ở sân giếng đúng giờ Tý không?"
+   }
+  }
+ ]
+}

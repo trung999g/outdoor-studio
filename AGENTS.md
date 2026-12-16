@@ -15,6 +15,7 @@ Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-stud
 | `studio/short.py` | bản YouTube Short có nhạc nền có giấy phép, kèm ghi nguồn |
 | `studio/progress.py` | mốc tiến độ từng chap (khóa thiết kế, 25/50/75/100% ảnh, ghép, kiểm cuối, hẹn giờ, đăng); `python -m studio news` đưa ra các dòng chưa báo; mục "Tiến độ các chap" trên trang duyệt |
 | `studio/ops.py` | khóa một lượt chạy (`lock`, `unlock`), nhật ký sự kiện và `thong-ke` (tỷ lệ vẽ lại), `don-dep` xóa bản ảnh cũ và video bài đã đăng quá 7 ngày |
+| `studio/engage.py` | nhớ bình luận đã thả cảm xúc (không thả lại), hạn mức mỗi lượt và mỗi ngày; việc bấm do Claude làm trên TikTok Studio và YouTube Studio của chính kênh |
 | `studio/insight.py` | phân tích lượt xem bài đã đăng, đoán nguyên nhân thành công hay thất bại, gợi ý; ghi `stories/phan-tich/bao-cao.json`, hiện ở mục riêng trên trang duyệt |
 | `studio/schedule.py` | 5 giờ đăng cố định mỗi ngày và các giờ trống kế tiếp |
 | `data/mau/` | 16 slide mẫu để Codex học nét vẽ. Chỉ để trong máy, không đăng lại, không đưa vào Git |

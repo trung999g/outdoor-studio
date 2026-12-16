@@ -432,6 +432,18 @@ class Choices(unittest.TestCase):
         ranked = research.rank(rows)
         self.assertEqual((ranked[0]["id"], ranked[0]["confidence"]), ("b", "khá"))
 
+    def test_reactions_are_remembered_and_capped(self):
+        from studio import engage
+        a, b = engage.key("An", "Hay quá!"), engage.key(" an ", "hay  quá!")
+        self.assertEqual(a, b)
+        self.assertEqual(engage.record("tiktok", [a])["added"], 1)
+        self.assertEqual(engage.record("tiktok", [a])["added"], 0)
+        self.assertIn(a, engage.seen("tiktok"))
+        self.assertNotIn(a, engage.seen("youtube"))
+        with self.assertRaises(common.StudioError):
+            engage.record("facebook", [a])
+        self.assertLessEqual(engage.budget(), engage.LIMITS["per_run"])
+
     def test_fixed_daily_slots(self):
         self.assertEqual(schedule.run([1, 2])["chosen"], schedule.RULES["daily_times"])
 

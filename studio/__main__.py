@@ -5,7 +5,7 @@ import sys
 
 import requests
 
-from . import cards, insight, jobs, ops, progress, research, review, short, story
+from . import cards, engage, insight, jobs, ops, progress, research, review, short, story
 from .common import STORIES, StudioError, log
 
 
@@ -56,6 +56,10 @@ def main():
     add("thong-ke", lambda: show(ops.summary()), "đếm sự kiện 7 ngày qua: vẽ lại, cảnh báo, bài xuất, tỷ lệ vẽ lại")
     add("don-dep", lambda: show(ops.clean()), "xóa bản ảnh cũ, thư mục build, bảng soát và video cũ của bài đã đăng")
     add("frames", lambda name, index: show(cards.frames(name, int(index))), "tạo bảng 8 khung hình của video bài để soát", "story", "index")
+    add("tha-seen", lambda platform: show(sorted(engage.seen(platform))), "các bình luận đã thả cảm xúc (tiktok hoặc youtube)", "platform")
+    add("tha-xong", lambda platform, keys: show(engage.record(platform, keys.split(","))), "ghi các bình luận vừa thả cảm xúc; keys cách nhau bằng dấu phẩy", "platform", "keys")
+    add("tha-key", lambda author, text: show(engage.key(author, text)), "mã của một bình luận (tác giả, nội dung)", "author", "text")
+    add("tha", lambda: show(engage.summary()), "đếm số bình luận đã thả cảm xúc và hạn mức còn lại")
     add("plan", lambda: show(jobs.plan()), "Claude: chia giờ đăng xen kẽ cho các bài đã xong")
     add("stuck", lambda reason: jobs.report(reason, True), "Claude: báo chủ kênh việc đang kẹt", "reason")
     args = parser.parse_args()

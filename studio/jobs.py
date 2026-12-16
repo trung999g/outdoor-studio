@@ -287,7 +287,7 @@ def plan():
             if blocked or post.get("status") not in ("cho-duyet", "da-duyet"):
                 blocked = True
                 continue
-            if any(files.get(file, {}).get("flag") for file in post_files(made, index)):
+            if any(files.get(file, {}).get("flag") and not files[file].get("flag_seen") for file in post_files(made, index)):
                 held.append({"story": name, "index": index, "why": "có cảnh báo, chờ chủ kênh xem"})
                 blocked = True
                 continue
@@ -435,6 +435,13 @@ def decide(name, index, action, views=None):
             raise StudioError("Bài không ở đúng bước này; tải lại trang")
         if action == "duyet":
             post.update(status="da-duyet", approved_at=now().isoformat())
+            try:
+                mine = post_files(story.load(name), int(index))
+            except (StudioError, KeyError, IndexError):
+                mine = []
+            for file in mine:   # the owner saw the warnings and let the post go
+                if data.get("files", {}).get(file, {}).get("flag"):
+                    data["files"][file]["flag_seen"] = True
         elif action == "bo-duyet":
             post.update(status="cho-duyet")
         elif action == "da-dang":

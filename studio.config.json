@@ -62,6 +62,7 @@
     ],
     "moving_scenes": 3
   },
+  "engage": {"per_run": 40, "per_day": 150},
   "schedule": {
     "daily_times": ["08:00", "11:30", "15:00", "19:00", "21:30"],
     "youtube_after_minutes": 90

@@ -21,6 +21,15 @@ Chủ kênh đã đồng ý trong chat: bài đã qua kiểm cuối được **h
 - Hẹn giờ tối đa vài ngày tới (TikTok và YouTube chỉ cho hẹn trong một khoảng ngắn). Giờ đã qua thì không hẹn, tính lại bằng `plan`.
 - Gửi một mail tóm tắt tới chính chủ kênh sau mỗi lần hẹn như mục 5.4. Bài đã lên thì `posted` với liên kết như cũ.
 
+## Thả cảm xúc cho bình luận (mỗi lượt chạy, sau khi phân tích)
+Chủ kênh cho phép (16/12/2026) tự thả cảm xúc cho bình luận trên **bài của chính kênh**. Chỉ thả cảm xúc: **không trả lời, không ghim, không ẩn, không báo cáo, không xóa**, không vào bài hay kênh của người khác.
+- Chỉ làm khi có bài `da-dang`. Chạy `python -m studio tha`; `budget` bằng 0 thì bỏ qua.
+- YouTube Studio, mục Comments của kênh `@thuyenamphu.ve02` (đúng tài khoản đang đăng nhập): thả tim và thích. TikTok Studio, mục Comment: bấm thích. Không dùng Chrome ở tài khoản khác.
+- Với mỗi bình luận hiện ra: lấy mã bằng `python -m studio tha-key "<tên>" "<nội dung>"`; có trong `python -m studio tha-seen <nền tảng>` thì bỏ qua.
+- Bỏ qua (không thả) bình luận chửi bới, quảng cáo, đường dẫn lạ, nội dung nhạy cảm. Thả cho bình luận khen, hỏi, đoán truyện, kể trải nghiệm.
+- Tối đa `budget` bình luận mỗi lượt. Làm xong chạy `python -m studio tha-xong <nền tảng> <mã1,mã2,...>`.
+- Trang đòi đăng nhập hay giao diện lạ thì dừng phần này và báo, không thử cách khác.
+
 ## Phân tích sau khi đăng (2 giờ một lần)
 Làm khi `stories/phan-tich/bao-cao.json` cũ hơn 2 giờ, hoặc chưa có, và có bài ở trạng thái `da-dang`.
 1. Dùng Claude in Chrome, **chỉ đọc**: mở TikTok Studio (Analytics → Content) và YouTube Studio của kênh `@thuyenamphu.ve02` (Analytics → Content). Không bấm gì thay đổi bài hay cài đặt. Đăng nhập hỏi thì dừng và báo.
