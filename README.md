@@ -24,4 +24,4 @@ Cài đặt: [docs/SETUP.md](docs/SETUP.md). Đổi tên kênh, ngách, số c�
 
 ## Đăng TikTok và YouTube Shorts
 
-Bài đã qua kiểm cuối và không có cảnh báo được Claude tự hẹn giờ trên TikTok và YouTube (5 bài mỗi ngày, xen kẽ các truyện, theo `python -m studio plan`). Bài có cảnh báo thì chờ bạn: nhắn Claude "đăng bài 1" để chuẩn bị và hẹn giờ. Bản Short dùng nhạc ở mục `music` trong `studio.config.json` và tự ghi nguồn trong mô tả. Muốn một truyện dùng nhạc khác thì đặt tệp mà kênh có quyền sử dụng vào `stories/<tên truyện>/nhac.mp3`, ghi nguồn trong `nhac.txt` cạnh đó.
+Bài đã qua kiểm cuối (kể cả bài có ảnh cho qua kèm cảnh báo, vì chủ kênh tự kiểm tra và xóa bài sai) được Claude tự hẹn giờ trên TikTok và YouTube (5 bài mỗi ngày, xen kẽ các truyện, theo `python -m studio plan`). Bản Short dùng nhạc ở mục `music` trong `studio.config.json` và tự ghi nguồn trong mô tả. Muốn một truyện dùng nhạc khác thì đặt tệp mà kênh có quyền sử dụng vào `stories/<tên truyện>/nhac.mp3`, ghi nguồn trong `nhac.txt` cạnh đó.

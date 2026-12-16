@@ -20,7 +20,7 @@ Chủ kênh đã đồng ý trong chat: bài đã qua kiểm cuối được **h
 - Mỗi lần chạy theo lịch, sau khi có bài xong, chạy `python -m studio plan`. Lệnh in `plan` (bài nào, giờ TikTok, giờ YouTube) và `held`.
 - **5 bài mỗi ngày**, giờ cố định trong `schedule.daily_times`, xen kẽ giữa các truyện; các tập của một truyện luôn đúng thứ tự.
 - Với từng mục trong `plan`: chuẩn bị trang TikTok (mục 2) và YouTube (mục 3), nhưng bấm **Schedule** với đúng giờ trong `plan`, không bấm Post hay Publish ngay. Mở danh sách bài đã hẹn để đối chiếu, rồi chạy `python -m studio scheduled <story> <index> tiktok|youtube <giờ ISO>`.
-- Bài trong `held` (có cảnh báo từ lúc soát ảnh) **không** tự hẹn: báo chủ kênh và chờ họ nhắn đồng ý. Cảnh báo bản quyền, mất nhạc của tập trước, trang đòi đăng nhập hay tài khoản sai kênh thì dừng bài đó và báo, không tự xử lý.
+- Từ 16/12/2026 chủ kênh **bỏ mọi bước chờ và duyệt từ họ**: bài có cảnh báo từ lúc soát ảnh vẫn tự hẹn giờ như bài khác (`held` luôn rỗng), họ tự kiểm tra thủ công rồi xóa bài sai. Việc cảnh báo bản quyền, mất nhạc của tập trước, trang đòi đăng nhập hay tài khoản sai kênh thì dừng bài đó và báo, không tự xử lý.
 - Hẹn giờ tối đa vài ngày tới (TikTok và YouTube chỉ cho hẹn trong một khoảng ngắn). Giờ đã qua thì không hẹn, tính lại bằng `plan`.
 - Gửi một mail tóm tắt tới chính chủ kênh sau mỗi lần hẹn như mục 5.4. Bài đã lên thì `posted` với liên kết như cũ.
 

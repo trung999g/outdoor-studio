@@ -270,7 +270,8 @@ def scheduled_posts():
 def plan():
     """Hand out the next free posting slots to finished posts, taking turns between stories.
 
-    Posts with a warning are held for the owner. A story's episodes keep their order, so a later
+    Posts with a warning are no longer held: since 16/12/2026 the owner checks by hand afterwards and deletes what is wrong,
+    so `held` stays in the result (always empty) for old callers. A story's episodes keep their order, so a later
     episode is only planned once every episode before it is posted, scheduled or planned.
     """
     every = {name: state(name)["posts"] for name in names()}
@@ -285,10 +286,6 @@ def plan():
             if post.get("status") in ("da-dang", "da-hen"):
                 continue
             if blocked or post.get("status") not in ("cho-duyet", "da-duyet"):
-                blocked = True
-                continue
-            if any(files.get(file, {}).get("flag") and not files[file].get("flag_seen") for file in post_files(made, index)):
-                held.append({"story": name, "index": index, "why": "có cảnh báo, chờ chủ kênh xem"})
                 blocked = True
                 continue
             queues.setdefault(name, []).append(index)
@@ -388,7 +385,7 @@ def release(name, index):
         if post.get("status") != "kiem-cuoi":
             raise StudioError("Bài chưa tới bước kiểm cuối")
         post["status"] = "cho-duyet"
-    report(f"Bài {index} của {story.load(name)['name']} đã qua kiểm duyệt, chờ bạn duyệt")
+    report(f"Bài {index} của {story.load(name)['name']} đã qua kiểm duyệt, sẽ tự hẹn giờ đăng")
 
 
 def redo(name, file, note, by_owner=False):

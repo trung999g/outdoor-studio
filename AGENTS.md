@@ -1,6 +1,6 @@
 # Outdoor Studio
 
-Dây chuyền tự động làm truyện kinh dị Việt kể bằng ảnh cho TikTok. **Claude viết và kiểm duyệt, Codex vẽ, chủ kênh duyệt và đăng.**
+Dây chuyền tự động làm truyện kinh dị Việt kể bằng ảnh cho TikTok. **Claude viết và kiểm duyệt, Codex vẽ, chủ kênh chỉ kiểm tra thủ công sau khi đăng; không có bước chờ duyệt.**
 
 Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-studio-production/SKILL.md` và làm đúng theo đó.
 

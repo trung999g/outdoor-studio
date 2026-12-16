@@ -196,15 +196,15 @@ class Line(Case):
         jobs.posted("ben-pha", 2, "https://www.tiktok.com/@a.b/photo/123")
         self.assertEqual(jobs.state("ben-pha")["posts"]["2"]["status"], "da-dang")
 
-    def test_plan_hands_out_daily_slots_and_holds_warnings(self):
+    def test_plan_hands_out_daily_slots_and_no_longer_holds_warnings(self):
         made = story.load("ben-pha")
         flagged = jobs.post_files(made, 3)[-1]
         with common.edit_json(jobs.state_path("ben-pha")) as data:
             data["posts"] = {"1": {"status": "da-dang"}, "2": {"status": "cho-duyet"}, "3": {"status": "cho-duyet"}}
             data.setdefault("files", {}).setdefault(flagged, {})["flag"] = "chi tiết bị chữ che"
         result = jobs.plan()
-        self.assertEqual([(item["story"], item["index"]) for item in result["plan"]], [("ben-pha", 2)])
-        self.assertEqual([item["index"] for item in result["held"]], [3])
+        self.assertEqual([(item["story"], item["index"]) for item in result["plan"]], [("ben-pha", 2), ("ben-pha", 3)])
+        self.assertEqual(result["held"], [])
         slot = common.parse_time(result["plan"][0]["tiktok"])
         self.assertIn(f"{slot:%H:%M}", schedule.RULES["daily_times"])
         self.assertEqual(common.parse_time(result["plan"][0]["youtube"]) - slot, dt.timedelta(minutes=schedule.RULES["youtube_after_minutes"]))
