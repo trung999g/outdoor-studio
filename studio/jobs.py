@@ -12,7 +12,7 @@ import shutil
 import threading
 import time
 
-from . import cards, codex, research, schedule, story
+from . import cards, codex, ops, research, schedule, story
 from .common import CONFIG, STORIES, StudioError, edit_json, log, now, parse_time, read_json, write_json
 
 LIMITS, CODEX = CONFIG["limits"], CONFIG["codex"]
@@ -43,6 +43,7 @@ def names():
 
 
 def report(text, stuck=False):
+    ops.note("bao", text)
     write_json(STATUS, {"text": text, "stuck": stuck, "at": now().isoformat()})
 
 
@@ -123,6 +124,7 @@ def make(name, made, file):
             raise
         except (StudioError, OSError) as error:
             problem = str(error)[:300]
+    ops.note("ve-loi" if problem else "ve", f"{name}/{file}")
     with MAKING, edit_json(state_path(name)) as data:
         item = entry(data, file)
         item.pop("thread", None)
@@ -376,6 +378,7 @@ def flag(name, file, note):
         if file.startswith(("nv-", "bc-")):
             raise StudioError("Thiết kế lỗi thì không được khóa; báo chủ kênh bằng stuck")
         item.update(ok=True, flag=note[:300])
+    ops.note("flag", f"{name}/{file}")
 
 
 def release(name, index):
@@ -390,6 +393,7 @@ def release(name, index):
 
 def redo(name, file, note, by_owner=False):
     """Ask for a picture again. Claude may do this a limited number of times; the owner always may."""
+    ops.note("redo-chu" if by_owner else "redo", f"{name}/{file}")
     made = story.load(name)
     if file not in shots(made):
         raise StudioError(f"Truyện {name} không có ảnh {file}")
@@ -503,8 +507,7 @@ def overview():
                           "files": ["bia"] + [scene["file"] for scene in post["scenes"]],
                           "drawn": drawn, "total": len(shots(made))})
     posted = [post for post in posts if post.get("status") == "da-dang"]
-    slots = schedule.run([{"published_at": post["posted_at"], "views": post["views"]}
-                          for post in posted if post["views"] is not None])
+    slots = schedule.run([post for post in posted if post["views"] is not None])
     approved = [post for post in posts if post.get("status") == "da-duyet"]
     for post, moment in zip(approved, schedule.next_slots(slots["chosen"], len(approved))):
         post["slot"] = moment

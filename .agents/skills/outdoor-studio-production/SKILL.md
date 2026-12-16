@@ -15,7 +15,7 @@ Lặp lại: chạy `python -m studio next`, làm đúng việc nó trả về, 
 | `ve` | Chạy `command` **ở chế độ nền**. Lệnh này tự vẽ liên tục và nhận thêm ảnh khi Claude soát xong. Không mở ứng dụng Codex, không tạo chat. |
 | `cho` | Codex đang vẽ, chưa có gì để soát. Chờ khoảng 2 phút rồi gọi `next`. |
 | `soat` | Mở mọi ảnh trong `pictures` và soát theo phần "Kiểm duyệt". |
-| `kiem-cuoi` | Mở `picture`, xem vài khung của `video`, đối chiếu `checks`. Đạt thì `python -m studio release <story> <index>`. Chưa đạt thì `redo` đúng ảnh lỗi. |
+| `kiem-cuoi` | Mở `picture`, chạy `python -m studio frames <story> <index>` rồi mở `bai-N/khung-hinh.jpg` (8 khung của video, không cần ffmpeg riêng), đối chiếu `checks`. Đạt thì `python -m studio release <story> <index>`. Chưa đạt thì `redo` đúng ảnh lỗi. |
 | `dung` | Kết thúc. Báo chủ kênh một câu: làm được gì, có bài nào chờ duyệt, có gì cần họ xử lý. |
 
 Codex dùng hạn mức gói ChatGPT của chủ kênh. Dây chuyền tự dừng ở ngưỡng trong `studio.config.json`; không tìm cách vượt.

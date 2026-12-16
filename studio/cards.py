@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-from .common import CONFIG, StudioError
+from .common import CONFIG, STORIES, StudioError
 
 FPS = 30
 WIDTH, PHOTO, SHOT, HEIGHT = 1080, 1350, 1560, 1920  # SHOT: picture height inside the 9:16 video
@@ -186,3 +186,25 @@ def render(props, public, target):
     done = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3600)
     if done.returncode or not target.is_file():
         raise StudioError("Remotion dựng lỗi: " + (done.stderr or done.stdout)[-400:])
+
+
+def frames(name, index, count=8):
+    """A contact sheet of evenly spaced frames from a post's video, so it can be judged without a separate player."""
+    import tempfile
+    folder = STORIES / name / f"bai-{index}"
+    video = folder / "video.mp4"
+    if not video.is_file():
+        raise StudioError(f"Chưa có video bài {index} của {name}")
+    found = re.search(r"Duration: (\d+):(\d+):([\d.]+)", ffmpeg("-i", video, capture=True))
+    if not found:
+        raise StudioError("Không đọc được độ dài video")
+    length = int(found[1]) * 3600 + int(found[2]) * 60 + float(found[3])
+    target = folder / "khung-hinh.jpg"
+    with tempfile.TemporaryDirectory() as temp:
+        parts = []
+        for number in range(count):
+            part = Path(temp) / f"{number}.jpg"
+            ffmpeg("-ss", f"{length * (number + 0.5) / count:.2f}", "-i", video, "-frames:v", 1, "-vf", "scale=270:-1", part)
+            parts += ["-i", part]
+        ffmpeg(*parts, "-filter_complex", f"hstack={count}", target)
+    return {"file": str(target.relative_to(STORIES)), "seconds": round(length, 1)}

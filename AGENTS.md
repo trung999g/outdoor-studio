@@ -6,7 +6,7 @@ Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-stud
 
 | Tệp | Việc |
 |---|---|
-| `studio/research.py` | chấm điểm ngách, luân phiên |
+| `studio/research.py` | chấm điểm ngách (số liệu thật của kênh, kênh mẫu, gợi ý tìm kiếm), luân phiên |
 | `studio/story.py` | kiểm tra truyện, khóa thiết kế, dựng prompt, ghép slide và video |
 | `studio/codex.py` | gọi Codex chạy ngầm, đính kèm ảnh mẫu phong cách |
 | `studio/jobs.py` | hàng việc: vẽ song song, soát ảnh, khóa, kiểm cuối |
@@ -14,8 +14,9 @@ Chạy dây chuyền hoặc viết truyện: đọc `.agents/skills/outdoor-stud
 | `studio/review.py`, `review.html` | trang duyệt trên máy, `http://127.0.0.1:8790` |
 | `studio/short.py` | bản YouTube Short có nhạc nền có giấy phép, kèm ghi nguồn |
 | `studio/progress.py` | mốc tiến độ từng chap (khóa thiết kế, 25/50/75/100% ảnh, ghép, kiểm cuối, hẹn giờ, đăng); `python -m studio news` đưa ra các dòng chưa báo; mục "Tiến độ các chap" trên trang duyệt |
+| `studio/ops.py` | khóa một lượt chạy (`lock`, `unlock`), nhật ký sự kiện và `thong-ke` (tỷ lệ vẽ lại), `don-dep` xóa bản ảnh cũ và video bài đã đăng quá 7 ngày |
 | `studio/insight.py` | phân tích lượt xem bài đã đăng, đoán nguyên nhân thành công hay thất bại, gợi ý; ghi `stories/phan-tich/bao-cao.json`, hiện ở mục riêng trên trang duyệt |
-| `studio/schedule.py` | giờ đăng gợi ý từ lượt xem của kênh |
+| `studio/schedule.py` | 5 giờ đăng cố định mỗi ngày và các giờ trống kế tiếp |
 | `data/mau/` | 16 slide mẫu để Codex học nét vẽ. Chỉ để trong máy, không đăng lại, không đưa vào Git |
 | `stories/<tên>.json` | nội dung truyện. `stories/<tên>/` là ảnh, slide, trạng thái; không đưa vào Git |
 

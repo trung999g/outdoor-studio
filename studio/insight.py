@@ -145,8 +145,7 @@ def causes_for(row, platform, shots, hours, ratio, rows):
 
 def suggestions_for(items, rows):
     out, own = [], [item for item in items if item["views"] is not None]
-    slots = schedule.run([{"published_at": item["posted_at"], "views": item["views"]} for item in own]) if own else schedule.run([])
-    out.append(f"Giờ đăng nên ưu tiên: {', '.join(slots['chosen'])} ({slots['status']}).")
+    out.append(f"Giờ đăng hiện dùng: {', '.join(schedule.RULES['daily_times'])}. Khi có đủ bài, so lượt xem theo giờ đăng để biết giờ nào hiệu quả hơn.")
     weak = [item for item in own if item["verdict"] == "yeu"]
     strong = [item for item in own if item["verdict"] == "thanh-cong"]
     if len(own) >= 3 and strong and weak:

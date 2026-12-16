@@ -14,7 +14,7 @@ from unittest import mock
 TEMPORARY = tempfile.TemporaryDirectory()
 os.environ["STUDIO_STORIES_DIR"] = TEMPORARY.name
 
-from studio import cards, codex, common, insight, jobs, progress, research, review, schedule, short, story  # noqa: E402
+from studio import cards, codex, common, insight, jobs, ops, progress, research, review, schedule, short, story  # noqa: E402
 
 SAMPLE = common.read_json(common.ROOT / "stories" / "ben-pha.json")
 NICHE = {"label": "Bí ẩn đô thị", "ideas": ["chung cư"]}
@@ -257,6 +257,41 @@ class Line(Case):
         self.limits["images_per_day"] = 3
         self.assertTrue(jobs.day_full(3))
 
+    def test_one_run_at_a_time_and_a_log_that_counts(self):
+        ops.begin("thử")
+        with self.assertRaises(common.StudioError):
+            ops.begin("chen")
+        ops.note("redo", "x/y")
+        ops.note("ve", "x/y")
+        ops.note("ve", "x/z")
+        ops.end()
+        ops.begin("sau")   # released, so a new run may start
+        ops.end()
+        report = ops.summary()
+        self.assertEqual((report["total"]["ve"], report["total"]["redo"], report["redo_rate"]), (2, 1, 0.5))
+
+    def test_clean_removes_old_versions_but_keeps_a_build_in_use(self):
+        folder = common.STORIES / "ben-pha"
+        (folder / "images" / "cu").mkdir(parents=True, exist_ok=True)
+        (folder / "images" / "cu" / "a.png").write_bytes(b"x" * 1000)
+        (folder / "build").mkdir(exist_ok=True)
+        (folder / "build" / "busy.jpg").write_bytes(b"x")
+        (folder / "soat.jpg").write_bytes(b"x")
+        with common.edit_json(jobs.state_path("ben-pha")) as data:
+            data.setdefault("posts", {})
+        result = ops.clean()
+        self.assertFalse((folder / "images" / "cu").exists() or (folder / "soat.jpg").exists())
+        self.assertTrue((folder / "build" / "busy.jpg").exists())
+        self.assertGreaterEqual(len(result["removed"]), 2)
+
+    def test_frames_sheet_from_a_video(self):
+        folder = common.STORIES / "ben-pha" / "bai-1"
+        folder.mkdir(parents=True, exist_ok=True)
+        cards.ffmpeg("-f", "lavfi", "-i", "color=c=blue:s=64x96:d=3:r=10", "-pix_fmt", "yuv420p", folder / "video.mp4")
+        result = cards.frames("ben-pha", 1)
+        self.assertTrue((common.STORIES / result["file"]).is_file())
+        self.assertGreater(result["seconds"], 2)
+
     def test_every_episode_keeps_the_first_sound(self):
         first, other = common.STORIES / "a.mp3", common.STORIES / "b.mp3"
         first.write_bytes(b"a")
@@ -386,18 +421,19 @@ class Review(Case):
 
 class Choices(unittest.TestCase):
     def test_new_niche_is_not_scored_as_unwatched(self):
-        row = lambda key, reference, suggest: {"id": key, "signals": {"youtube": 0, "reference": reference, "suggest": suggest}}
+        row = lambda key, reference, suggest: {"id": key, "signals": {"own": 0, "reference": reference, "suggest": suggest}}
         ranked = research.rank([row("cu", 10000, 18), row("moi", 0, 18)])
         self.assertGreater(min(item["score"] for item in ranked), 90)
 
-    def test_slots_follow_own_posts(self):
-        base = common.now().replace(minute=0, second=0)
-        own = [{"published_at": (base - dt.timedelta(days=day)).replace(hour=hour).isoformat(), "views": views}
-               for day in range(1, 8) for hour, views in ((20, 9000), (11, 300))]
-        with mock.patch.object(schedule, "RULES", {**schedule.RULES, "daily_times": None}):
-            result = schedule.run(own)
-        self.assertIn("20:00", result["chosen"])
-        self.assertEqual(result["own_posts"], 14)
+    def test_own_results_move_a_niche_up(self):
+        rows = [{"id": "a", "label": "A", "signals": {"own": 0, "reference": 5000, "suggest": 10}},
+                {"id": "b", "label": "B", "signals": {"own": 0, "reference": 5000, "suggest": 10}}]
+        rows[1]["signals"]["own"] = 80000
+        ranked = research.rank(rows)
+        self.assertEqual((ranked[0]["id"], ranked[0]["confidence"]), ("b", "khá"))
+
+    def test_fixed_daily_slots(self):
+        self.assertEqual(schedule.run([1, 2])["chosen"], schedule.RULES["daily_times"])
 
     def test_next_slots_are_in_the_future_and_distinct(self):
         slots = schedule.next_slots(["11:30", "20:00"], 5)

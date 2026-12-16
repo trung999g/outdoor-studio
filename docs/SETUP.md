@@ -21,4 +21,5 @@
 | `codex.weekly_stop_percent` | ngừng vẽ khi gói ChatGPT đã dùng tới mức này trong tuần |
 | `story.moving_scenes` | số cảnh có khung chuyển động trong mỗi bài |
 
-Khóa `YOUTUBE_API_KEY` (tùy chọn, biến môi trường) giúp đo lượt xem thật của từng ngách.
+`schedule.daily_times` là 5 giờ đăng mỗi ngày, `schedule.youtube_after_minutes` là độ trễ của YouTube sau TikTok, `limits.posts_scheduled` là số bài hẹn sẵn tối đa trước khi ngừng viết truyện mới.
+Ngách được chấm điểm theo lượt xem thật của kênh (`python -m studio stats`), bài mẫu của kênh tham chiếu và gợi ý tìm kiếm YouTube.

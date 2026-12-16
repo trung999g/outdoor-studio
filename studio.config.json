@@ -63,16 +63,6 @@
     "moving_scenes": 3
   },
   "schedule": {
-    "candidates": [
-      "20:00",
-      "11:30",
-      "21:30",
-      "17:30",
-      "23:00",
-      "06:30"
-    ],
-    "min_own_posts": 10,
-    "min_gap_hours": 3,
     "daily_times": ["08:00", "11:30", "15:00", "19:00", "21:30"],
     "youtube_after_minutes": 90
   },

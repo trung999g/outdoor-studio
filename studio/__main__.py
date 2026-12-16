@@ -5,7 +5,7 @@ import sys
 
 import requests
 
-from . import insight, jobs, progress, research, review, short, story
+from . import cards, insight, jobs, ops, progress, research, review, short, story
 from .common import STORIES, StudioError, log
 
 
@@ -51,6 +51,11 @@ def main():
     add("scheduled", jobs.scheduled, "Claude: TikTok hoặc YouTube sẽ tự đăng vào giờ đã hẹn", "story", "index", "platform", "when")
     add("stats", insight.record, "Claude: ghi số liệu một bài đã đăng (views=,likes=,comments=,shares=,saves=,watch=)", "story", "index", "platform", "metrics")
     add("insight", lambda: show(insight.analyse()), "Claude: phân tích lượt xem, đoán nguyên nhân, gợi ý (chạy 2 giờ một lần)")
+    add("lock", ops.begin, "Claude: đánh dấu bắt đầu một lượt chạy (từ chối nếu đang có lượt khác)", "label")
+    add("unlock", ops.end, "Claude: kết thúc lượt chạy")
+    add("thong-ke", lambda: show(ops.summary()), "đếm sự kiện 7 ngày qua: vẽ lại, cảnh báo, bài xuất, tỷ lệ vẽ lại")
+    add("don-dep", lambda: show(ops.clean()), "xóa bản ảnh cũ, thư mục build, bảng soát và video cũ của bài đã đăng")
+    add("frames", lambda name, index: show(cards.frames(name, int(index))), "tạo bảng 8 khung hình của video bài để soát", "story", "index")
     add("plan", lambda: show(jobs.plan()), "Claude: chia giờ đăng xen kẽ cho các bài đã xong")
     add("stuck", lambda reason: jobs.report(reason, True), "Claude: báo chủ kênh việc đang kẹt", "reason")
     args = parser.parse_args()

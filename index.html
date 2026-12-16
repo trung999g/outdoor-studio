@@ -1,118 +1,17 @@
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Outdoor Studio | Video Production Workspace</title>
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chuyến Thuyền Âm Phủ</title>
+<meta name="description" content="Truyện kinh dị Việt kể bằng ảnh. Truyện hư cấu, hình ảnh tạo bằng AI.">
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#e6ecf5;background:#0b1220}*{box-sizing:border-box}
-body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:#7dd3fc}
-.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-aside{background:#101b2c;border-right:1px solid #273246;padding:28px 18px}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.7px;margin:3px 10px 38px}.brand span{color:#38bdf8}
-.nav{padding:12px 14px;margin:6px 0;border-radius:10px;color:#9db0c9}.nav.on{background:#20334b;color:#f4f8ff}
-main{padding:36px;max-width:1250px;width:100%;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-h1{font-size:30px;letter-spacing:-1px;margin:0 0 8px}h2{font-size:18px;margin:0 0 18px}p{color:#a0b1c6}
-.sub{margin:0 0 26px}.panel{background:#131f30;border:1px solid #29374b;border-radius:16px;padding:24px;margin:22px 0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{padding:20px;border:1px solid #29374b;border-radius:13px;background:#131f30}.stat b{font-size:30px;display:block;margin:8px 0}.muted{font-size:13px;color:#91a4bd}
-button{border:0;border-radius:9px;background:#38bdf8;color:#081423;font-weight:700;padding:10px 15px}
-button.secondary{border:1px solid #40516a;background:#203047;color:#dae8f7}
-button.danger{background:#45242b;color:#ffbdc4}
-button:disabled{opacity:.45;cursor:not-allowed}
-input,textarea,select{width:100%;background:#0c1727;color:#f2f7ff;border:1px solid #39485d;border-radius:9px;padding:11px;margin:7px 0 14px}textarea{min-height:90px;resize:vertical}
-label{display:block;font-size:13px;color:#bdcde0}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.rowitem{border-top:1px solid #2c394c;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.rowitem strong{display:block;margin-bottom:5px}.chip{display:inline-block;padding:4px 9px;border-radius:50px;background:#28394e;color:#a6d9ff;font-size:12px}
-.notice{padding:12px 16px;border-radius:9px;background:#263c52;color:#d5edff;margin-top:15px;display:none}
-.notice.error{background:#512c35;color:#ffd0d9}
-.empty{padding:24px;text-align:center;color:#9eb1c7}.hide{display:none!important}
-.user{color:#aabdd5;font-size:13px}
-@media(max-width:850px){.layout{display:block}aside{padding:16px;border-right:0;border-bottom:1px solid #29374b}.brand{margin:0}.nav{display:none}main{padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}}
-</style>
-</head>
-<body><div class="layout"><aside><div class="brand">OUTDOOR <span>STUDIO</span></div><div class="nav on">Tổng quan & duyệt video</div><a class="nav" style="display:block;text-decoration:none" href="./research-feed.html">Nguồn ngách</a><a class="nav" style="display:block;text-decoration:none" href="./creative-library.html">Kịch bản & nhân vật</a><a class="nav" style="display:block;text-decoration:none" href="./publish.html">Tải MP4 thủ công</a><a class="nav" style="display:block;text-decoration:none" href="./social.html">Kênh & lịch đăng</a><a class="nav" style="display:block;text-decoration:none" href="./analytics.html">Số liệu & khung giờ</a><p class="muted" style="margin:40px 10px">Cloud workspace · Single Niche</p></aside>
-<main>
-<header><div><h1>Production Dashboard</h1><p class="sub">Kênh tham chiếu <a href="https://www.tiktok.com/@mikema.onl" target="_blank" rel="noopener noreferrer">@mikema.onl</a> · <a href="./social.html">Cấu hình social và lịch đăng</a> · Các video yêu cầu duyệt.</p></div>
-<div class="toolbar"><span id="userLabel" class="user">Chưa đăng nhập</span><button id="loginBtn">Đăng nhập Google</button><button id="logoutBtn" class="secondary hide">Đăng xuất</button></div></header>
-<div id="notice" class="notice" role="status"></div>
-<section class="stats"><div class="stat"><span class="muted">Studios</span><b id="studioCount">0</b></div><div class="stat"><span class="muted">Video projects</span><b id="videoCount">0</b></div><div class="stat"><span class="muted">Đang chờ duyệt</span><b id="pendingCount">0</b></div><div class="stat"><span class="muted">Đã xuất bản</span><b id="publishedCount">0</b></div></section>
-<section id="signedOut" class="panel"><h2>Bắt đầu với Outdoor Studio</h2><p>Đăng nhập bằng Google để tạo studio và lưu dữ liệu của riêng bạn. Dữ liệu được phân quyền theo tài khoản đăng nhập.</p><button id="startBtn">Tiếp tục với Google</button></section>
-<div id="workspace" class="hide">
-<section class="panel"><div class="toolbar" style="justify-content:space-between"><h2>Studios</h2><button id="toggleStudio" class="secondary">+ Studio mới</button></div>
-<form id="studioForm" class="hide"><label>Tên studio<input id="studioName" maxlength="120" required placeholder="Tên studio"></label><label>Mô tả<input id="studioDescription" maxlength="500" placeholder="Mục tiêu của studio"></label><button type="submit">Lưu studio</button></form><div id="studios"></div></section>
-<section class="panel"><div class="toolbar" style="justify-content:space-between"><h2>Video projects</h2><button id="toggleVideo" class="secondary">+ Video mới</button></div>
-<form id="videoForm" class="hide"><div class="formgrid"><label>Studio<select id="videoStudio" required></select></label><label>Tiêu đề<input id="videoTitle" maxlength="200" required placeholder="Tiêu đề video"></label></div><label>Ý tưởng / concept<textarea id="videoConcept" maxlength="5000" placeholder="Ý tưởng, nguồn dữ liệu, hook 3 giây đầu"></textarea></label><label>Bản nháp kịch bản<textarea id="videoScript" maxlength="20000" placeholder="Kịch bản ban đầu (có thể để trống)"></textarea></label><button type="submit">Tạo video project</button></form><div id="videos"></div></section>
-<section class="panel"><h2>Hàng đợi phê duyệt</h2><p class="muted">Mỗi video chỉ cần duyệt một lần. Sau đó hệ thống xếp lịch theo khung giờ đã lưu và gửi đi nếu kênh đã kết nối và bật tự động.</p><div id="approvals"></div></section>
-</div></main></div>
-<script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.57.0';
-const SUPABASE_URL='https://seuechmkcchugdatufus.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_FJhkkPYA-8fbwR45K3X0Gg_Zq_lzIYe';
-const db=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true}});
-const el=id=>document.getElementById(id); let user=null,studios=[],videos=[],rendered=new Set(),publishApproved=new Set();
-const safe=(value)=>{const node=document.createElement('span');node.textContent=value??'';return node.innerHTML};
-function notify(message,error=false){const n=el('notice');n.textContent=message;n.className='notice'+(error?' error':'');n.style.display='block'}
-async function login(){const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)notify(error.message,true)}
-async function call(work){try{const {error}=await work();if(error)throw error;await load();notify('Đã lưu dữ liệu thành công.')}catch(e){notify(e.message||'Không thể thực hiện thao tác.',true)}}
-async function load(){if(!user)return;const [s,v,a,p]=await Promise.all([db.from('studio_projects').select('*').order('created_at',{ascending:false}),db.from('video_projects').select('*').order('created_at',{ascending:false}),db.from('video_assets').select('video_id,created_at').eq('owner_id',user.id).eq('asset_type','render').order('created_at',{ascending:true}),db.from('approvals').select('video_id,decision,decided_at,created_at').eq('owner_id',user.id).eq('stage','publish').order('created_at',{ascending:true})]);const err=[s,v,a,p].find(r=>r.error)?.error;if(err){notify(err.message,true);return}studios=s.data||[];videos=v.data||[];const latestRenders=new Map((a.data||[]).map(x=>[x.video_id,x.created_at]));
-const latestApprovals=new Map((p.data||[]).map(x=>[x.video_id,x]));
-rendered=new Set(latestRenders.keys());
-publishApproved=new Set([...latestRenders].filter(([id,createdAt])=>{
- const approval=latestApprovals.get(id);
- return approval?.decision==='approved'&&Date.parse(approval.decided_at||approval.created_at)>=Date.parse(createdAt);
-}).map(([id])=>id));render()}
-function render(){
-el('studioCount').textContent=studios.length;el('videoCount').textContent=videos.length;
-el('pendingCount').textContent=videos.filter(v=>v.status==='ready'&&rendered.has(v.id)&&!publishApproved.has(v.id)).length;el('publishedCount').textContent=videos.filter(v=>v.status==='published').length;
-el('studios').innerHTML=studios.length?studios.map(s=>'<div class="rowitem"><div><strong>'+safe(s.name)+'</strong><span class="muted">'+safe(s.description||'Không có mô tả')+'</span></div><span class="chip">'+safe(s.status)+'</span></div>').join(''):'<div class="empty">Chưa có studio. Hãy tạo studio đầu tiên.</div>';
-el('videoStudio').innerHTML=studios.map(s=>'<option value="'+safe(s.id)+'">'+safe(s.name)+'</option>').join('');
-el('videos').innerHTML=videos.length?videos.map(v=>'<div class="rowitem"><div><strong>'+safe(v.title)+'</strong><span class="muted">'+safe(studios.find(s=>s.id===v.studio_id)?.name||'Studio')+' · '+safe(v.concept?.slice(0,100)||'Chưa có concept')+'</span></div><div class="toolbar"><span class="chip">'+safe(v.status)+'</span></div></div>').join(''):'<div class="empty">Chưa có video project.</div>';
-const pending=videos.filter(v=>v.status==='ready'&&rendered.has(v.id)&&!publishApproved.has(v.id));
-el('approvals').innerHTML=pending.length?pending.map(reviewForm).join(''):'<div class="empty">Không có video chờ duyệt.</div>';
-}
-async function updateStatus(id,status){await call(()=>db.from('video_projects').update({status}).eq('id',id).eq('owner_id',user.id))}
-const PRIVACY=[['','Chọn quyền xem'],['PUBLIC_TO_EVERYONE','Mọi người'],['MUTUAL_FOLLOW_FRIENDS','Bạn bè'],['FOLLOWER_OF_CREATOR','Người theo dõi'],['SELF_ONLY','Chỉ mình tôi']];
-function reviewForm(v){
- const meta=v.metadata||{},saved=meta.platform_disclosures||{},yesNo=(name,label,value)=>'<label>'+label+'<select name="'+name+'" required><option value="">Chọn xác nhận</option><option value="yes"'+(value===true?' selected':'')+'>Có</option><option value="no"'+(value===false?' selected':'')+'>Không</option></select></label>';
- return '<form class="rowitem" data-review="'+safe(v.id)+'" style="display:block"><strong>'+safe(v.title)+'</strong>'+
- '<div class="formgrid" style="margin-top:12px"><div><button type="button" class="secondary" data-preview="'+safe(v.id)+'">Xem video</button><div data-player></div></div><div>'+
- '<label>Caption<textarea name="caption" maxlength="2200" rows="7">'+safe(meta.caption||v.title)+'</textarea></label>'+
- '<label>Quyền xem trên TikTok<select name="privacy" required>'+PRIVACY.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select></label>'+
- '<label><input type="checkbox" name="comment" style="width:auto"> Cho phép bình luận TikTok</label>'+
- yesNo('synthetic','Có hình ảnh hoặc giọng đọc tạo bằng AI?',saved.contains_synthetic_media??(meta.ai_generated===true?true:undefined))+
- yesNo('kids','Nội dung dành cho trẻ em?',saved.made_for_kids)+
- '<label><input type="checkbox" name="consent" required style="width:auto"> Tôi đã xem bản này, có quyền dùng mọi hình ảnh và âm thanh, và đồng ý đăng. Với TikTok, tôi đồng ý với <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.</label>'+
- '<div class="toolbar" style="margin-top:12px"><button type="submit">Duyệt và xếp lịch</button><button type="button" class="danger" data-reject="'+safe(v.id)+'">Từ chối</button></div></div></div></form>';
-}
-async function preview(id,button){
- const {data,error}=await db.from('video_assets').select('storage_path').eq('owner_id',user.id).eq('video_id',id).eq('asset_type','render').order('created_at',{ascending:false}).limit(1).maybeSingle();
- if(error||!data){notify(error?.message||'Chưa có MP4.',true);return}
- const signed=await db.storage.from('video-renders').createSignedUrl(data.storage_path.replace(/^video-renders\//,''),3600);
- if(signed.error){notify(signed.error.message,true);return}
- const video=document.createElement('video');video.controls=true;video.src=signed.data.signedUrl;video.style.cssText='width:100%;max-height:560px;margin-top:10px;background:#000;border-radius:9px';
- button.closest('form').querySelector('[data-player]').replaceChildren(video);
-}
-async function approve(form){
- const id=form.dataset.review,v=videos.find(x=>x.id===id),f=form.elements;
- if(!v||!rendered.has(id)){notify('Video chưa có MP4.',true);return}
- const metadata={...(v.metadata||{}),caption:f.caption.value.trim(),
-  tiktok_options:{privacy_level:f.privacy.value,allow_comment:f.comment.checked},
-  platform_disclosures:{contains_synthetic_media:f.synthetic.value==='yes',made_for_kids:f.kids.value==='yes'}};
- await call(async()=>{
-  const saved=await db.from('video_projects').update({metadata}).eq('id',id).eq('owner_id',user.id);
-  if(saved.error)return saved;
-  return db.from('approvals').insert({owner_id:user.id,video_id:id,stage:'publish',decision:'approved',notes:'Owner reviewed this render and consented to publishing',decided_at:new Date().toISOString()});
- });
-}
-document.addEventListener('submit',async e=>{if(!e.target.dataset.review)return;e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;try{await approve(e.target)}finally{b.disabled=false}});
-document.addEventListener('click',async e=>{const b=e.target.closest('button[data-preview],button[data-reject]');if(!b||!user)return;if(b.dataset.preview)await preview(b.dataset.preview,b);else await updateStatus(b.dataset.reject,'script')});
-el('loginBtn').onclick=login;el('startBtn').onclick=login;el('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
-el('toggleStudio').onclick=()=>el('studioForm').classList.toggle('hide');
-el('toggleVideo').onclick=()=>{if(!studios.length){notify('Hãy tạo studio trước khi tạo video.',true);return}el('videoForm').classList.toggle('hide')};
-el('studioForm').onsubmit=async e=>{e.preventDefault();await call(()=>db.from('studio_projects').insert({owner_id:user.id,name:el('studioName').value.trim(),description:el('studioDescription').value.trim()}));e.target.reset()};
-el('videoForm').onsubmit=async e=>{e.preventDefault();await call(()=>db.from('video_projects').insert({owner_id:user.id,studio_id:el('videoStudio').value,title:el('videoTitle').value.trim(),concept:el('videoConcept').value.trim(),script:el('videoScript').value.trim(),status:'idea'}));e.target.reset()};
-async function init(){const {data,error}=await db.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')notify(error.message,true);user=data?.user||null;el('signedOut').classList.toggle('hide',!!user);el('workspace').classList.toggle('hide',!user);el('loginBtn').classList.toggle('hide',!!user);el('logoutBtn').classList.toggle('hide',!user);el('userLabel').textContent=user?.email||'Chưa đăng nhập';if(user)await load()}
-db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT')setTimeout(init,0)});await init();
-</script></body></html>
+:root{color-scheme:dark;--bg:#0b0d14;--text:#e8e6e1;--dim:#9a9fae;--coral:#f08a77}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,"Segoe UI",sans-serif;padding:24px}
+main{max-width:560px;text-align:center}h1{font:600 clamp(28px,6vw,44px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:.04em;margin:0 0 12px;text-transform:uppercase}
+h1 span{color:var(--coral)}p{margin:0 0 18px;color:var(--dim)}nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+a{color:var(--text);border:1px solid var(--coral);border-radius:999px;padding:10px 22px;text-decoration:none}a:hover,a:focus-visible{background:var(--coral);color:var(--bg)}
+small{color:var(--dim)}
+</style></head><body><main>
+<h1>Chuyến thuyền <span>âm phủ</span></h1>
+<p>Truyện kinh dị Việt kể bằng ảnh: mỗi truyện một luật cấm, một nơi quen thuộc về đêm, và một điều bạn không nên đáp lời.</p>
+<nav><a href="https://www.tiktok.com/@thuyenamphu.ve02" rel="noopener">TikTok</a><a href="https://www.youtube.com/@thuyenamphu.ve02" rel="noopener">YouTube</a></nav>
+<small>Truyện hư cấu. Hình ảnh tạo bằng AI.</small>
+</main></body></html>

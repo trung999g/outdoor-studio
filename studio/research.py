@@ -1,20 +1,21 @@
-"""Find and rank niches from free public signals.
+"""Find and rank niches from free public signals and from the channel's own results.
 
-Signals: YouTube search suggestions, hand-logged reference posts and, when YOUTUBE_API_KEY is
-set, views per day of recent YouTube videos. News search was dropped: it returned unrelated stories.
+Signals: how well the channel's own posted stories did in each niche (the strongest, once it exists),
+hand-logged reference posts, and YouTube search suggestions. The YouTube video-views signal was
+dropped: it needed an API key nobody set, so it never carried data. News search was dropped
+earlier because it returned unrelated stories.
 """
-import datetime as dt
 import math
-import os
 import statistics
 
 import requests
 
-from .common import CONFIG, ROOT, StudioError, log, now, parse_time, read_json, write_json
+from .common import CONFIG, ROOT, STORIES, StudioError, log, now, parse_time, read_json, write_json
 
 OUT = ROOT / "data" / "research.json"
 # Signals with no data at all are dropped and the remaining weights rescaled.
-WEIGHTS = {"youtube": 0.6, "reference": 0.25, "suggest": 0.15}
+WEIGHTS = {"own": 0.5, "reference": 0.3, "suggest": 0.2}
+UNTESTED = {"own": 0.5}   # a niche the channel never tried scores half of the typical tried one, so proven niches lead and new ones are still tried
 
 
 def reference_posts():
@@ -33,28 +34,28 @@ def suggestions(seed):
     return [text for text in data[1] if text != seed][:10]
 
 
-def youtube(seed, key):
-    base = "https://www.googleapis.com/youtube/v3/"
-    start = (now().astimezone(dt.timezone.utc) - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    found = _get(base + "search", {"part": "id", "q": seed, "type": "video", "order": "viewCount",
-                                   "publishedAfter": start, "relevanceLanguage": "vi", "regionCode": "VN",
-                                   "maxResults": 25, "key": key}).json()
-    ids = [item["id"]["videoId"] for item in found.get("items", [])]
-    if not ids:
-        return []
-    rows = _get(base + "videos", {"part": "snippet,statistics", "id": ",".join(ids), "key": key}).json()
-    videos = []
-    for row in rows.get("items", []):
-        days = max(1, (now() - parse_time(row["snippet"]["publishedAt"])).total_seconds() / 86400)
-        videos.append({"title": row["snippet"]["title"][:200], "url": "https://youtu.be/" + row["id"],
-                       "views_per_day": round(int(row["statistics"].get("viewCount", 0)) / days)})
-    return sorted(videos, key=lambda video: -video["views_per_day"])
-
-
 def reference_signal(niche_id, posts):
     """Median views of unpinned reference posts. Pinned posts get extra traffic, so skip them."""
     views = [post["views"] for post in posts if post.get("niche") == niche_id and not post.get("pinned")]
     return (statistics.median(views), len(views)) if views else (0, 0)
+
+
+def own_signal():
+    """Median of the best latest view count of each posted story's episodes, per niche label.
+
+    Views come from `python -m studio stats` (or the owner typing them in); a post without numbers adds nothing.
+    """
+    per_niche = {}
+    for path in sorted(STORIES.glob("*/state.json")):
+        made = read_json(STORIES / f"{path.parent.name}.json") or {}
+        for post in (read_json(path) or {}).get("posts", {}).values():
+            if post.get("status") != "da-dang":
+                continue
+            counts = [shots[-1]["views"] for shots in post.get("stats", {}).values() if shots]
+            counts += [post["views"]] if post.get("views") is not None else []
+            if counts and made.get("niche"):
+                per_niche.setdefault(made["niche"], []).append(max(counts))
+    return {label: statistics.median(views) for label, views in per_niche.items()}
 
 
 def rank(rows):
@@ -63,49 +64,42 @@ def rank(rows):
     A niche with no data for a signal gets the middle value of the others, not zero. Zero would
     mean "nobody watches this", and a new niche would never be tried.
     """
-    active = {key: weight for key, weight in WEIGHTS.items() if any(row["signals"][key] for row in rows)}
+    value = lambda row, key: row["signals"].get(key, 0)
+    active = {key: weight for key, weight in WEIGHTS.items() if any(value(row, key) for row in rows)}
     total = sum(active.values()) or 1
     for row in rows:
         row["score"] = 0
     for key, weight in active.items():
-        best = max(math.log1p(row["signals"][key]) for row in rows)
-        scaled = [math.log1p(row["signals"][key]) / best for row in rows if row["signals"][key]]
+        best = max(math.log1p(value(row, key)) for row in rows)
+        scaled = [math.log1p(value(row, key)) / best for row in rows if value(row, key)]
         for row in rows:
-            part = math.log1p(row["signals"][key]) / best if row["signals"][key] else statistics.median(scaled)
+            part = math.log1p(value(row, key)) / best if value(row, key) else UNTESTED.get(key, 1.0) * statistics.median(scaled)
             row["score"] += 100 * weight * part / total
     for row in rows:
         row["score"] = round(row["score"], 1)
-        row["confidence"] = "khá" if row["signals"]["youtube"] else "thấp"
+        row["confidence"] = "khá" if value(row, "own") else "thấp"
     return sorted(rows, key=lambda row: -row["score"])
 
 
 def run():
-    key = os.getenv("YOUTUBE_API_KEY", "").strip()
-    posts = reference_posts()
+    posts, own = reference_posts(), own_signal()
     rows, errors = [], []
     for niche in CONFIG["research"]["niches"]:
-        ideas, videos = [], []
+        ideas = []
         for seed in niche["seeds"]:
-            jobs = [(suggestions, ideas, (seed,))]
-            if key:
-                jobs.append((youtube, videos, (seed, key)))
-            for function, target, args in jobs:
-                try:
-                    target.extend(function(*args))
-                except (requests.RequestException, ValueError, KeyError) as exc:
-                    # Log the type only: request exceptions contain the URL, which holds the API key.
-                    errors.append(f"{function.__name__}/{seed}: {type(exc).__name__}")
+            try:
+                ideas.extend(suggestions(seed))
+            except (requests.RequestException, ValueError, KeyError) as exc:
+                errors.append(f"suggestions/{seed}: {type(exc).__name__}")
         median, count = reference_signal(niche["id"], posts)
-        views = [video["views_per_day"] for video in videos]
         rows.append({"id": niche["id"], "label": niche["label"], "reference_posts": count,
-                     "signals": {"youtube": statistics.median(views) if views else 0, "reference": median,
-                                 "suggest": len(set(ideas))},
-                     "ideas": list(dict.fromkeys(ideas))[:12], "videos": videos[:5]})
-    if not any(row["ideas"] or row["videos"] for row in rows):
+                     "signals": {"own": own.get(niche["label"], 0), "reference": median, "suggest": len(set(ideas))},
+                     "ideas": list(dict.fromkeys(ideas))[:12]})
+    if not any(row["ideas"] for row in rows):
         raise StudioError("Không lấy được tín hiệu nào; giữ kết quả lần trước. " + "; ".join(errors))
     result = {"collected_at": now().isoformat(), "niches": rank(rows), "errors": errors,
-              "limitations": "Điểm so sánh tương đối giữa các ngách trong cấu hình. Khi chưa có "
-                             "YOUTUBE_API_KEY, hệ thống chưa đo được lượt xem nên độ tin cậy thấp."}
+              "limitations": "Điểm so sánh tương đối giữa các ngách trong cấu hình. Số liệu của chính kênh "
+                             "(python -m studio stats) càng nhiều thì độ tin cậy càng cao."}
     write_json(OUT, result)
     for row in result["niches"]:
         log(f"{row['score']:>5}  {row['label']}  (tin cậy {row['confidence']})")
@@ -113,8 +107,15 @@ def run():
 
 
 def best_niche(recent=()):
-    """Highest score, minus a penalty for each recent episode in the same niche so topics rotate."""
+    """Highest score, minus a penalty for each recent episode in the same niche so topics rotate.
+
+    The channel's own results are read fresh each time, so a niche that just did well moves up at once.
+    """
     snapshot = read_json(OUT)
     if not snapshot or (now() - parse_time(snapshot["collected_at"])).days >= 7:
         snapshot = run()
-    return max(snapshot["niches"], key=lambda niche: niche["score"] - 10 * list(recent).count(niche["label"]))
+    own = own_signal()
+    for row in snapshot["niches"]:
+        row["signals"]["own"] = own.get(row["label"], 0)
+    niches = rank(snapshot["niches"])
+    return max(niches, key=lambda niche: niche["score"] - 10 * list(recent).count(niche["label"]))

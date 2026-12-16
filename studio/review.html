@@ -48,7 +48,7 @@ async function load(){
     +part('Nhập lượt xem để học giờ đăng',D.posts.filter(p=>p.ask_views),p=>box(p,`<p class="dim">Đăng ${E(when(p.posted_at))}</p><button data-a="luot-xem">Nhập lượt xem</button>`))
     +part('Codex vẽ, Claude kiểm duyệt',making,g=>`<p>${E(g[0].name)}: còn ${g.length} bài chưa xong, đã có ${g[0].drawn}/${g[0].total} ảnh.${D.drawing.length?` Codex đang vẽ: ${E(D.drawing.join(', '))}.`:''}</p>`)
     +part('Truyện có lỗi',D.posts.filter(p=>p.error),p=>`<p class="stuck">${E(p.error)}</p>`)
-    +`<h2>Giờ đăng</h2><p>${D.slots.chosen.join(' và ')}. ${D.slots.own_posts?`Đã học từ ${D.slots.own_posts} bài của kênh.`:'Đây là giờ thử, vì kênh chưa có lượt xem nào được nhập.'}</p>`}
+    +`<h2>Giờ đăng</h2><p>${D.slots.chosen.join(', ')} (giờ cố định, 5 bài mỗi ngày).</p>`}
 const ask=text=>new Promise(done=>{const d=$('#ask');$('#ask label').textContent=text;$('#note').value='';d.returnValue='';d.onclose=()=>done(d.returnValue==='ok'?$('#note').value.trim():'');d.showModal()});
 const DONE={duyet:'Đã duyệt','da-dang':'Đã ghi nhận bài đăng','ve-lai':'Đã đưa vào hàng vẽ lại','bo-duyet':'Đã bỏ duyệt','mo-thu-muc':'Đã mở thư mục','luot-xem':'Đã lưu lượt xem'};
 document.onclick=async e=>{
