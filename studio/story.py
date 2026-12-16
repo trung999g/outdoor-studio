@@ -46,6 +46,11 @@ def describe(person):
             f"wearing {person['outfit']}, always with {person['signature_prop']}")
 
 
+def chap_name(post):
+    """The name of a chapter: `chap`, or the words after the colon of `arc` ("Bài 1: Gáo nước" gives "Gáo nước")."""
+    return (post.get("chap") or post.get("arc", "").partition(":")[2]).strip()
+
+
 def check(story, taken=()):
     """Return every problem in a story file, so all of them can be fixed in one pass."""
     problems = [f"thiếu {field}" for field in ("series", "name", "niche", "summary", "rules", "title", "title_highlight",
@@ -73,6 +78,10 @@ def check(story, taken=()):
     for index, post in enumerate(story["posts"], 1):
         if not STORY["scenes_min"] <= len(post["scenes"]) <= STORY["scenes_max"]:
             problems.append(f"bài {index} cần {STORY['scenes_min']}-{STORY['scenes_max']} cảnh")
+        if not chap_name(post):  # every chapter is named on its cover
+            problems.append(f"bài {index} thiếu tên chap (chap, hoặc arc dạng \"Bài {index}: Tên chap\")")
+        elif len(chap_name(post)) > 30:
+            problems.append(f"tên chap bài {index} dài quá 30 ký tự, không vừa bìa")
         for scene in post["scenes"]:
             number += 1
             shots.append((f"cảnh {number}", scene))
@@ -200,7 +209,7 @@ def plan(story):
             number += 1
             scenes.append({**scene, "n": number, "file": f"canh-{number:02d}", "attach": files(scene),
                            "prompt": shot_prompt(scene, people, places)})
-        posts.append({"episode": f"TẬP {index}" + (" · CUỐI" if index == len(story["posts"]) else ""), "arc": post.get("arc", ""),
+        posts.append({"episode": f"TẬP {index}" + (" · CUỐI" if index == len(story["posts"]) else ""), "arc": post.get("arc", ""), "chap": chap_name(post),
                       "caption": caption(story, index), "youtube": post.get("youtube", {}), "scenes": scenes})
     return {
         "name": story["name"], "title": story["title"], "title_highlight": story["title_highlight"],
@@ -246,7 +255,7 @@ def moving(post):
 def overlay(made, post, shot, size):
     """The caption card of a scene, or the title card when the shot is the cover."""
     if shot is made["cover"]:
-        return cards.cover_card(size, made["title"], made["title_highlight"], post["episode"])
+        return cards.cover_card(size, made["title"], made["title_highlight"], post["episode"], post["chap"])
     return cards.scene_card(size, shot)
 
 

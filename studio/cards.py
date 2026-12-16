@@ -78,7 +78,7 @@ def scene_card(size, scene):
     return canvas
 
 
-def cover_card(size, title, highlight, episode):
+def cover_card(size, title, highlight, episode, chap=""):
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     tag, face = font("bold", 30), font("serif", 80)
@@ -103,6 +103,9 @@ def cover_card(size, title, highlight, episode):
     half, middle = draw.textlength(episode, font=number) / 2 + 44, y + 30
     draw.rounded_rectangle((size[0] / 2 - half, middle - 46, size[0] / 2 + half, middle + 46), 46, fill=CORAL)
     draw.text((size[0] / 2, middle - 2), episode, font=number, fill=PANEL, anchor="mm")
+    if chap:  # the chapter's own name, so every episode of a story is named on its cover
+        draw.text((size[0] / 2, middle + 92), chap.upper(), font=font("serif", 54), fill=WHITE, anchor="mm",
+                  stroke_width=3, stroke_fill=(8, 8, 12))
     return canvas
 
 

@@ -44,7 +44,7 @@ Thiết kế nhân vật và bối cảnh phải đúng ngay từ đầu: soát 
 
 Lấy `stories/ben-pha.json` làm mẫu định dạng. Dùng `niche`, `ideas` trong việc được giao; tránh mọi tên trong `avoid_titles`. Cốt truyện, nhân vật, thực thể phải mới hoàn toàn.
 
-1. 2-4 bài, mỗi bài 15 cảnh. Số cảnh chạy liên tục, mọi bài chung tên và bìa. `series` là tên ngắn không dấu.
+1. 2-4 bài, mỗi bài 15 cảnh. Số cảnh chạy liên tục, mọi bài chung tên và bìa. `series` là tên ngắn không dấu. **Mỗi bài (tập) phải được đặt tên chap** (tối đa 30 ký tự) và tên đó hiện trên ảnh bìa của tập: viết ở `posts[].chap`, hoặc `arc` dạng "Bài 1: Gáo nước" (phần sau dấu hai chấm là tên chap). `check` báo lỗi nếu thiếu.
 2. Bài 1: suýt chết trong quá khứ và gặp thực thể → lời dặn kèm một vật → nghề hay cuộc sống hiện tại → một người hiền lành → phá lời dặn → thực thể hóa ra giữ luật → kỳ hạn → manh mối lật ngược.
 3. Bài giữa, hoặc nửa đầu bài cuối: mở bằng bằng chứng (camera, dấu, tên) → bí mật gia đình → người thân đã đánh đổi → cái giá tăng lên.
 4. Bài cuối: thắng bằng luật đã cài từ bài 1 và việc chỉ người sống làm được → chia tay → cảnh cuối mở vụ mới.

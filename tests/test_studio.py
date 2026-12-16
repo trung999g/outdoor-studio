@@ -58,6 +58,17 @@ class Story(Case):
         self.assertEqual(len(story.check(self.sample)), 2)
         self.assertTrue(story.check(SAMPLE, ["Đừng xé vé cho khách không bóng"]))
 
+    def test_every_chapter_is_named_and_the_cover_shows_it(self):
+        made = story.load("ben-pha")
+        self.assertEqual([post["chap"] for post in made["posts"]][:2], ["Tờ vé vàng", "Người ngồi trong quầy vé"])
+        self.sample["posts"][1].pop("chap", None)
+        self.sample["posts"][1]["arc"] = "Bài 2"
+        self.assertTrue(any("tên chap" in problem for problem in story.check(self.sample)))
+        self.sample["posts"][1]["chap"] = "Một cái tên rất dài vượt quá ba mươi ký tự cho phép"
+        self.assertTrue(any("dài quá 30" in problem for problem in story.check(self.sample)))
+        named, plain = (cards.cover_card((cards.WIDTH, cards.HEIGHT), "ĐỪNG ĐÁP LỜI", "ĐÁP", "TẬP 1", chap) for chap in ("Tờ vé vàng", ""))
+        self.assertNotEqual(named.tobytes(), plain.tobytes())
+
     def test_broken_file_gives_a_clear_error(self):
         del self.sample["posts"][0]["scenes"][0]["location"]
         self.save()
