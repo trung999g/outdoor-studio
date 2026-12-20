@@ -1,0 +1,655 @@
+{
+ "series": "nha-ho-hua",
+ "name": "Hồ Sơ Nhà Chú Hỏa",
+ "niche": "Giải mã bí ẩn có thật",
+ "chuyen_dong": "phim",
+ "title": "Ai ở trên gác nhà chú Hỏa?",
+ "title_highlight": "trên gác",
+ "summary": "Hồ sơ giai thoại con ma nhà họ Hứa ở Sài Gòn: lời đồn cô gái bị giữ trên gác, rồi đối chiếu với năm mất của Chú Hỏa, năm xây tòa nhà và lời con cháu.",
+ "rules": [
+  "Lời đồn luôn nói rõ là lời đồn.",
+  "Không nêu tên cô gái trong lời đồn, không vẽ mặt cô hay mặt Chú Hỏa.",
+  "Hai nguồn trái nhau thì nói cả hai.",
+  "Không làm người xem sợ hay chê người bệnh.",
+  "Điều chưa biết thì nói là chưa biết."
+ ],
+ "sources": [
+  {
+   "name": "Tuổi Trẻ 2025",
+   "url": "https://tuoitre.vn/giai-ma-lai-chu-hoa-dai-gia-lung-lay-sai-gon-ky-8-chu-hoa-huynh-trong-binh-20250327103902563.htm"
+  },
+  {
+   "name": "Tuổi Trẻ 2016",
+   "url": "https://tuoitre.vn/nha-chu-hoa-co-con-ma-nao-ho-hua-khong-1045981.htm"
+  },
+  {
+   "name": "Saigoneer",
+   "url": "https://saigoneer.com/saigon-culture/1922-saigon-urban-legends-the-ghost-of-the-fine-arts-museum"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://vi.wikipedia.org/wiki/Con_ma_nh%C3%A0_h%E1%BB%8D_H%E1%BB%A9a"
+  }
+ ],
+ "cover": {
+  "characters": [
+   "khai"
+  ],
+  "location": "san",
+  "mood": "am-phu",
+  "action": "Khai stands close in the foreground of the courtyard, his face turned to the viewer, lifting his small lamp; behind him in the single lit top-floor window of the mansion stands a slender young woman in a long plain white dress with long loose black hair, seen only from behind so that her face is never visible"
+ },
+ "characters": [
+  {
+   "id": "khai",
+   "name": "Khải",
+   "age": 34,
+   "role": "Người dẫn chuyện, lật hồ sơ và kiểm chứng (nhân vật dẫn, không phải người thật)",
+   "que_quan": "Sài Gòn (TP.HCM), miền Nam",
+   "face": "long calm face, high cheekbones, sharp dark brown eyes, straight eyebrows, a small mole on the chin, clean shaven",
+   "hair": "medium length black hair swept back with a few loose strands over the forehead",
+   "outfit": "a dark olive field jacket over a plain charcoal t-shirt, dark grey trousers, brown boots",
+   "signature_prop": "a round brass compass hanging on a brown leather cord around the neck",
+   "voice": "Người kể cố định: Bin - Playful, Friendly & Expressive"
+  }
+ ],
+ "locations": [
+  {
+   "id": "ban",
+   "name": "Bàn hồ sơ",
+   "look": "a small dark study at night, a heavy wooden desk in the centre covered with blurred old newspaper cuttings and folders, a desk lamp with a green glass shade on the left as the only light, a wall of plain cork board with pinned blank papers behind, a closed window on the right"
+  },
+  {
+   "id": "san",
+   "name": "Sân tòa nhà cổ",
+   "look": "the paved courtyard of a grand three-storey 1920s mansion in Saigon at night mixing French columns and Chinese green glazed roof tiles, pale yellow walls with tall shuttered windows, a wide stone staircase in the centre, one single lit window on the top floor right, two old frangipani trees at the sides, thin mist, no writing anywhere"
+  },
+  {
+   "id": "gac",
+   "name": "Hành lang gác",
+   "look": "a long narrow top-floor corridor of an old mansion at night, patterned cement floor tiles, peeling green walls, a row of tall closed wooden doors on the left, one locked door at the far end with a thin line of warm light under it, a small oil lamp on the wall at the right"
+  },
+  {
+   "id": "phong",
+   "name": "Căn phòng khóa",
+   "look": "a dim old bedroom on a top floor at night, a carved dark wooden bed on the left, a tall shuttered window in the centre with moonlight through the slats, a round mirror covered with a white cloth on the right wall, patterned tile floor, dust in the air"
+  },
+  {
+   "id": "rap",
+   "name": "Rạp hát cũ",
+   "look": "the inside of an old Saigon theatre of the 1960s, rows of worn wooden seats seen from the back, a stage with heavy dark red curtains in the centre, a beam of projector light through smoke from the upper left, no writing anywhere"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Cô gái trên gác",
+   "youtube": {
+    "title": "Con ma nhà họ Hứa: ai bị nhốt trên gác nhà chú Hỏa? | Phần 1",
+    "text": "Một căn phòng khóa, một khe cửa đẩy cơm, một cô gái không ai được nhìn mặt. Giai thoại con ma nhà họ Hứa kể gì, và vì sao hai con số lại làm lời đồn lung lay?\n\nBạn từng nghe chuyện này từ ai?"
+   },
+   "scenes": [
+    {
+     "title": "Hai con số lệch",
+     "voiceover": "Người ta đồn ông nhốt con gái trên gác tòa nhà này. Nhưng khi nó được xây, ông đã mất hơn hai mươi năm.",
+     "camera": "Low angle wide shot",
+     "action": "The mansion at night, in its single lit top-floor window stands a slender young woman in a long plain white dress with long loose black hair, seen only from behind so that her face is never visible, below in the courtyard a man in a dark old-fashioned long Chinese robe, seen only from behind looks up at her",
+     "characters": [],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "The man in the robe turns to thin mist from the feet up while the girl raises one hand to the window glass",
+      "The courtyard is empty, only the girl remains, both palms pressed flat on the glass, the light behind her brighter"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[mysterious] Người ta đồn ông nhốt con gái trên gác tòa nhà này. [pause] [whispers] Nhưng khi nó được xây, ông đã mất hơn hai mươi năm."
+      ]
+     ]
+    },
+    {
+     "title": "Giai thoại Sài Gòn",
+     "voiceover": "Đó là giai thoại con ma nhà họ Hứa. Tòa nhà ấy nay là Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh.",
+     "camera": "Wide shot",
+     "action": "Khai walks through the courtyard toward the stone staircase of the old mansion, his small lamp in his hand, seen from the side",
+     "characters": [
+      "khai"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "He has reached the foot of the staircase and puts one foot on the first step",
+      "He stops half way up the steps and raises his head toward the lit top-floor window"
+     ],
+     "may_quay": "sang-phai",
+     "doc": [
+      [
+       "ke",
+       "[curious] Đó là giai thoại con ma nhà họ Hứa. Tòa nhà ấy nay là Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh."
+      ]
+     ]
+    },
+    {
+     "title": "Chú Hỏa",
+     "voiceover": "Người ta gọi ông là Chú Hỏa, thương nhân gốc Hoa giàu nổi tiếng. Lời đồn nói ông có một cô con gái, quý như báu vật.",
+     "camera": "Medium shot on the steps",
+     "action": "a man in a dark old-fashioned long Chinese robe, seen only from behind walks slowly up the wide stone steps, hand in hand with a small girl in a white dress, also seen only from behind, warm lanterns on both sides",
+     "characters": [],
+     "location": "san",
+     "mood": "am-ap",
+     "motion": [
+      "They climb two steps higher and the little girl skips, her dress swinging",
+      "At the top of the steps the man bends down and lifts the little girl up in his arms"
+     ],
+     "may_quay": "len",
+     "doc": [
+      [
+       "ke",
+       "[warmly] Người ta gọi ông là Chú Hỏa, thương nhân gốc Hoa giàu nổi tiếng. [softly] Lời đồn nói ông có một cô con gái, quý như báu vật."
+      ]
+     ]
+    },
+    {
+     "title": "Tang lễ lặng lẽ",
+     "voiceover": "Rồi một ngày, cô không xuống nhà nữa. Gia đình chỉ nói: Cô bệnh mất rồi. Xin làm tang lễ lặng lẽ.",
+     "camera": "Wide shot",
+     "action": "Household members in white mourning clothes, seen only from behind, stand in two silent rows on the courtyard, white lanterns hanging from the trees",
+     "characters": [],
+     "location": "san",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The two rows bow their heads together and the white lanterns swing to the left",
+      "The people walk away into the mist and one white lantern falls and goes out on the paving"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[sad] Rồi một ngày, cô không xuống nhà nữa. Gia đình chỉ nói:"
+      ],
+      [
+       "quan-gia",
+       "[solemn] Cô bệnh mất rồi. Xin làm tang lễ lặng lẽ."
+      ]
+     ]
+    },
+    {
+     "title": "Căn phòng khóa",
+     "voiceover": "Nhưng người ta nói cô vẫn còn sống đó con. Cô mắc bệnh nan y, bị giữ trong căn phòng khóa kín trên gác.",
+     "camera": "Long shot down the corridor",
+     "action": "a man in a dark old-fashioned long Chinese robe, seen only from behind stands before the locked door at the far end of the corridor and turns a big iron key in its lock",
+     "characters": [],
+     "location": "gac",
+     "mood": "am-phu",
+     "motion": [
+      "He pulls the key out of the lock and leans his forehead against the door",
+      "He walks away toward the viewer's left with his head down, and a shadow moves across the line of light under the door"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ba-ke",
+       "[whispers] Nhưng người ta nói cô vẫn còn sống đó con. [fearful] Cô mắc bệnh nan y, bị giữ trong căn phòng khóa kín trên gác."
+      ]
+     ]
+    },
+    {
+     "title": "Khe cửa",
+     "voiceover": "Chuyện kể, cơm được đẩy qua một khe nhỏ ở cửa. Đẩy vào rồi đi ngay. Không được nhìn mặt cô!",
+     "camera": "Low angle close shot on the floor",
+     "action": "a maid in a plain grey blouse with a low bun, seen only from behind kneels at the locked door and pushes a tray with a bowl of rice through a low narrow slot at the bottom of the door",
+     "characters": [],
+     "location": "gac",
+     "mood": "am-phu",
+     "motion": [
+      "The tray is half way through the slot and pale slender fingers touch its other edge from inside",
+      "The tray is gone inside, the maid has stood up and hurries away, her lamp swinging"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[tense] Chuyện kể, cơm được đẩy qua một khe nhỏ ở cửa."
+      ],
+      [
+       "quan-gia",
+       "[stern] Đẩy vào rồi đi ngay. [cold] Không được nhìn mặt cô!"
+      ]
+     ]
+    },
+    {
+     "title": "Tiếng khóc đêm",
+     "voiceover": "Đêm xuống, người ta đồn nghe tiếng khóc, rồi thấy một bóng trắng đứng bên cửa sổ tầng trên.",
+     "camera": "Medium shot inside the room",
+     "action": "a slender young woman in a long plain white dress with long loose black hair, seen only from behind so that her face is never visible, sits on the edge of the carved bed with bent shoulders, moonlight through the slats on her back",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "She has stood up and walks toward the shuttered window, one hand stretched forward",
+      "She pushes the shutters open and stands in the full moonlight, her hair and dress blowing to the right"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Đêm xuống, người ta đồn nghe tiếng khóc, [trembling] rồi thấy một bóng trắng đứng bên cửa sổ tầng trên."
+      ]
+     ]
+    },
+    {
+     "title": "Ngày giỗ đầu",
+     "voiceover": "Khi cô mất thật, người ta kể quan tài bằng đá. Ngày giỗ đầu, người nhà để lại váy trắng, búp bê và một tô gà.",
+     "camera": "Medium shot by candlelight",
+     "action": "a maid in a plain grey blouse with a low bun, seen only from behind sets a covered bowl down on a small low table beside a closed plain stone coffin, where a folded white dress and a small cloth doll already lie, two candles burning",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "She lights a third candle and steps back from the table",
+      "She has left through the door, the candle flames lean toward the coffin and the folded dress begins to slide from the table"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ba-ke",
+       "[slowly] Khi cô mất thật, người ta kể quan tài bằng đá. [sorrowful] Ngày giỗ đầu, người nhà để lại váy trắng, búp bê và một tô gà."
+      ]
+     ]
+    },
+    {
+     "title": "Cô về rồi",
+     "voiceover": "Lát sau người hầu quay lại. Cô ngồi đó, ôm búp bê, tô gà đã vơi. Trời ơi, cô về rồi!",
+     "camera": "Medium shot from the door",
+     "action": "Beside the closed stone coffin a slender young woman in a long plain white dress with long loose black hair, seen only from behind so that her face is never visible, sits on the floor holding the small cloth doll, the bowl next to her, a maid in a plain grey blouse with a low bun, seen only from behind stands frozen in the doorway at the left",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "The maid drops her lamp and throws both hands up, the girl slowly lifts her head",
+      "The maid has run away, the girl has stood up with the doll hanging from her hand, all the candles are out but one"
+     ],
+     "may_quay": "rung",
+     "doc": [
+      [
+       "ke",
+       "[tense] Lát sau người hầu quay lại. [whispers] Cô ngồi đó, ôm búp bê, tô gà đã vơi."
+      ],
+      [
+       "nguoi-hau",
+       "[gasps] [screaming] Trời ơi, cô về rồi!"
+      ]
+     ]
+    },
+    {
+     "title": "Nguồn tự nhận",
+     "voiceover": "Đáng sợ thật. Nhưng một trang kể chuyện này tự ghi ở cuối: tin lấy từ diễn đàn, ngày tháng và tên có thể sai.",
+     "camera": "Medium shot at the desk",
+     "action": "Khai bends over a stack of blurred printed pages under the lamp and lifts the last page",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He holds the last page close to the lamp and his finger stops at the bottom line of blurred marks",
+      "He lays the page down on the desk and pushes the whole stack away from him, his brows drawn together"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[exhales] Đáng sợ thật. [skeptical] Nhưng một trang kể chuyện này tự ghi ở cuối: tin lấy từ diễn đàn, ngày tháng và tên có thể sai."
+      ]
+     ]
+    },
+    {
+     "title": "Con số thứ nhất",
+     "voiceover": "Vậy thử kiểm hai con số. Nhiều nguồn ghi giống nhau: Chú Hỏa mất năm một nghìn chín trăm lẻ một.",
+     "camera": "High angle medium shot",
+     "action": "Khai places a small unlit white candle on the left end of a long blank strip of paper on the desk",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He strikes a match and lights the candle, the light rising on his face",
+      "He pinches the flame out with two fingers and a thread of smoke rises"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[serious] Vậy thử kiểm hai con số. Nhiều nguồn ghi giống nhau: [slowly] Chú Hỏa mất năm một nghìn chín trăm lẻ một."
+      ]
+     ]
+    },
+    {
+     "title": "Con số thứ hai",
+     "voiceover": "Còn tòa nhà? Mốc sớm nhất chúng tôi tìm thấy là năm một nghìn chín trăm hai mươi bốn. Vậy ai đã ở trên gác?",
+     "camera": "Medium shot at the desk",
+     "action": "Khai sets a small wooden model of a three-storey house on the right end of the long blank strip of paper, far from the candle that is out",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "am-phu",
+     "motion": [
+      "He measures the empty distance between the candle and the house model with his spread hand",
+      "He looks up at the viewer, and the tiny top window of the house model glows warm"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[curious] Còn tòa nhà? Mốc sớm nhất chúng tôi tìm thấy là năm một nghìn chín trăm hai mươi bốn. [whispers] Vậy ai đã ở trên gác?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "arc": "Bài 2: Người không có mộ",
+   "youtube": {
+    "title": "Con ma nhà họ Hứa có thật không? Con cháu chú Hỏa nói gì | Phần cuối",
+    "text": "Chú Hỏa mất trước khi tòa nhà được xây, và con cháu nói ông không mang họ Hứa. Vậy cô gái trên gác từ đâu ra?\n\nBạn tin lời đồn hay tin giấy tờ?"
+   },
+   "scenes": [
+    {
+     "title": "Khoảng trống hai mươi ba năm",
+     "voiceover": "Hai mươi ba năm. Người đã mất thì không thể khóa cửa một căn nhà chưa xây.",
+     "camera": "Wide shot",
+     "action": "a man in a dark old-fashioned long Chinese robe, seen only from behind, half transparent like mist, stands on bare empty ground at night with an iron key in his hand, behind him only the faint outline of the mansion in fog",
+     "characters": [],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "He reaches out with the key toward a door that is only fog",
+      "He has dissolved and the iron key lies alone on the ground while the mansion behind becomes solid"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Hai mươi ba năm. [serious] Người đã mất thì không thể khóa cửa một căn nhà chưa xây."
+      ]
+     ]
+    },
+    {
+     "title": "Ba mốc xây",
+     "voiceover": "Các nguồn ghi năm xây không giống nhau, từ một chín hai bốn tới một chín ba bốn. Nhưng mốc nào cũng sau khi ông mất.",
+     "camera": "Medium shot",
+     "action": "Workers in old plain clothes, seen only from behind, build the mansion wall on bamboo scaffolding by lantern light",
+     "characters": [],
+     "location": "san",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The wall is one storey higher and a worker hands up a basket of bricks",
+      "The roof with green tiles is on, the scaffolding is being taken down and the last lantern is carried away"
+     ],
+     "may_quay": "len",
+     "doc": [
+      [
+       "ke",
+       "[thoughtful] Các nguồn ghi năm xây không giống nhau, từ một chín hai bốn tới một chín ba bốn. [firm] Nhưng mốc nào cũng sau khi ông mất."
+      ]
+     ]
+    },
+    {
+     "title": "Không phải họ Hứa",
+     "voiceover": "Lạ hơn nữa, con cháu nói ông không hề mang họ Hứa. Ông họ Huỳnh, tên Huỳnh Văn Hoa.",
+     "camera": "Close shot over the desk",
+     "action": "Khai holds two blank old name cards side by side under the lamp, one red, one white",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He turns the red card face down on the desk",
+      "He lifts only the white card into the lamp light and looks over it at the viewer"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[surprised] Lạ hơn nữa, con cháu nói ông không hề mang họ Hứa. [slowly] Ông họ Huỳnh, tên Huỳnh Văn Hoa."
+      ]
+     ]
+    },
+    {
+     "title": "Người từ Pháp về",
+     "voiceover": "Tháng bảy năm 2006, con cháu từ Pháp về thăm. Một người khẳng định: Chú Hỏa không có người con gái nào.",
+     "camera": "Medium wide shot",
+     "action": "Three visitors in modern light summer clothes with a suitcase, seen only from behind, stand at the foot of the stone staircase and look up at the old mansion",
+     "characters": [],
+     "location": "san",
+     "mood": "dem",
+     "motion": [
+      "The oldest visitor, seen only from behind, lays one hand on the stone railing",
+      "The oldest visitor shakes his head slowly while the light in the top-floor window goes out"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[calm] Tháng bảy năm 2006, con cháu từ Pháp về thăm. Một người khẳng định: [firm] Chú Hỏa không có người con gái nào."
+      ]
+     ]
+    },
+    {
+     "title": "Nguồn trái nhau",
+     "voiceover": "Nhưng loạt bài của báo Tuổi Trẻ năm 2025 lại nhắc tới các chị em gái trong nhà. Hai nguồn trái nhau.",
+     "camera": "Medium shot at the desk",
+     "action": "Khai sits between two separate stacks of blurred newspaper cuttings and holds one cutting in each hand",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He raises the left cutting and lowers the right one like a pair of scales",
+      "He lays both cuttings down next to each other and rests his chin on his folded hands"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[doubtful] Nhưng loạt bài của báo Tuổi Trẻ năm 2025 lại nhắc tới các chị em gái trong nhà. [tense] Hai nguồn trái nhau."
+      ]
+     ]
+    },
+    {
+     "title": "Không có mộ",
+     "voiceover": "Có con gái, chưa chắc đã có cô gái trên gác. Trong các nguồn đã đọc, không nơi nào đưa ra được mộ, ảnh hay giấy tờ của cô.",
+     "camera": "Medium shot",
+     "action": "Khai walks along the corridor with his lamp and stops before the locked door at the far end",
+     "characters": [
+      "khai"
+     ],
+     "location": "gac",
+     "mood": "am-phu",
+     "motion": [
+      "He pushes the door and it opens by a hand's width, a narrow strip of moonlight on his face",
+      "The door is wide open, the room behind is empty, only dust turns in the moonlight"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[low voice] Có con gái, chưa chắc đã có cô gái trên gác. [sad] Trong các nguồn đã đọc, không nơi nào đưa ra được mộ, ảnh hay giấy tờ của cô."
+      ]
+     ]
+    },
+    {
+     "title": "Một giai thoại cũ",
+     "voiceover": "Vậy chuyện từ đâu ra? Có tư liệu nói giai thoại oan hồn này đã lưu truyền từ lâu ở Chợ Lớn.",
+     "camera": "Medium shot by lantern light",
+     "action": "An old storyteller in a dark shirt, seen only from behind, sits on a low stool in the courtyard with children and neighbours seated around him, one lantern in the middle",
+     "characters": [],
+     "location": "san",
+     "mood": "am-ap",
+     "motion": [
+      "The storyteller raises both arms high and the children lean back",
+      "His long shadow on the mansion wall has the shape of a woman with long hair, the children huddle together"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[curious] Vậy chuyện từ đâu ra? Có tư liệu nói giai thoại oan hồn này đã lưu truyền từ lâu ở Chợ Lớn."
+      ]
+     ]
+    },
+    {
+     "title": "Lên màn ảnh",
+     "voiceover": "Năm 1963, chuyện thành vở kịch. Năm 1973, thành phim, và được kể lại là gây cơn sốt vé ở Sài Gòn.",
+     "camera": "Wide shot from the back of the theatre",
+     "action": "A full theatre, the audience seen only from behind as dark heads, the projector beam falls on a blank white screen between the red curtains with the silhouette of a woman in a white dress",
+     "characters": [],
+     "location": "rap",
+     "mood": "am-phu",
+     "motion": [
+      "The silhouette on the screen raises one arm and the whole audience ducks down",
+      "Half of the audience has jumped up from the seats, hands over their mouths, the screen flickers white"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[excited] Năm 1963, chuyện thành vở kịch. Năm 1973, thành phim, và được kể lại là gây cơn sốt vé ở Sài Gòn."
+      ]
+     ]
+    },
+    {
+     "title": "Lời đồn lớn lên",
+     "voiceover": "Mỗi lần kể, chuyện lại thêm một chi tiết: khe cửa, quan tài, búp bê, rồi chín mươi chín cánh cửa.",
+     "camera": "Long shot down the corridor",
+     "action": "The long corridor with its row of tall wooden doors all closed, a small cloth doll sits on the floor in the middle",
+     "characters": [],
+     "location": "gac",
+     "mood": "am-phu",
+     "motion": [
+      "Every second door has opened by a hand's width with pale light behind it",
+      "All the doors stand wide open in an endless row that fades into the dark, the doll has fallen on its side"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[amused] Mỗi lần kể, chuyện lại thêm một chi tiết:"
+      ],
+      [
+       "ba-ke",
+       "[whispers] khe cửa, quan tài, búp bê, [ominous] rồi chín mươi chín cánh cửa."
+      ]
+     ]
+    },
+    {
+     "title": "Còn tiếng khóc",
+     "voiceover": "Còn tiếng khóc trên gác? Trong các bài đã đọc, không nhân viên bảo tàng nào kể là từng gặp.",
+     "camera": "Medium shot",
+     "action": "Khai stands in the empty bedroom with his lamp beside the shuttered window and listens, his head tilted",
+     "characters": [
+      "khai"
+     ],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "He lays his palm on a shutter and the wind moves it, the slats trembling",
+      "He holds the shutter still with his hand and breathes out, his shoulders sinking"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Còn tiếng khóc trên gác? [calm] Trong các bài đã đọc, không nhân viên bảo tàng nào kể là từng gặp."
+      ]
+     ]
+    },
+    {
+     "title": "Điều đã biết",
+     "voiceover": "Điều đã biết: tòa nhà có thật, ông chủ có thật. Còn cô gái trên gác thì chưa ai chứng minh được.",
+     "camera": "Medium shot",
+     "action": "Khai sits on the stone steps of the mansion with the small cloth doll in his hands",
+     "characters": [
+      "khai"
+     ],
+     "location": "san",
+     "mood": "dem",
+     "motion": [
+      "He sets the doll down next to him on the step",
+      "He stands up and walks down the steps while the doll stays behind alone, facing the mansion"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[confident] Điều đã biết: tòa nhà có thật, ông chủ có thật. [softly] Còn cô gái trên gác thì chưa ai chứng minh được."
+      ]
+     ]
+    },
+    {
+     "title": "Bạn dám lên không",
+     "voiceover": "Một cô gái có lẽ chưa từng tồn tại, mà cả thành phố vẫn nhớ. Nếu tới đó, bạn dám lên tầng trên cùng không?",
+     "camera": "Medium shot",
+     "action": "Khai stands in the foreground of the courtyard and looks at the viewer with his lamp, all the windows of the mansion behind him are dark",
+     "characters": [
+      "khai"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "Behind him the single top-floor window on the right lights up",
+      "In the lit window stands a slender young woman in a long plain white dress with long loose black hair, seen only from behind so that her face is never visible, and Khai begins to turn his head toward it"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[sorrowful] Một cô gái có lẽ chưa từng tồn tại, mà cả thành phố vẫn nhớ. [whispers] Nếu tới đó, bạn dám lên tầng trên cùng không?"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "giong": {
+  "ke": {
+   "giong": "Bin - Playful, Friendly & Expressive",
+   "tuoi": 34,
+   "vai": "Khải, người kể"
+  },
+  "quan-gia": {
+   "giong": "Hai Ly - Deep, Serious and Resonant",
+   "tuoi": 55,
+   "vai": "quản gia, nghiêm và lạnh"
+  },
+  "ba-ke": {
+   "giong": "Andea Vu - Mature, Warm, & Profound",
+   "tuoi": 65,
+   "vai": "bà cụ kể chuyện ở Chợ Lớn, chậm và bí hiểm"
+  },
+  "nguoi-hau": {
+   "giong": "Nari - Bright, Lively and Youthful",
+   "tuoi": 22,
+   "vai": "người hầu gái, nhút nhát rồi hoảng loạn"
+  }
+ },
+ "phim_chinh": [
+  "canh-01",
+  "canh-02",
+  "canh-07",
+  "canh-09",
+  "canh-13",
+  "canh-14",
+  "canh-18",
+  "canh-19",
+  "canh-20",
+  "canh-21",
+  "canh-23",
+  "canh-24"
+ ]
+}

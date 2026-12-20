@@ -11,21 +11,24 @@ from .common import StudioError, STORIES, now, parse_time, read_json, write_json
 
 LOG = STORIES / "nhat-ky" / "chay.jsonl"
 LOCK = STORIES / "nhat-ky" / "dang-chay.json"
+POSTING = LOCK.with_name("dang-hen.json")  # uploading works beside the main run, but two uploads at once would post twice
 STALE_MINUTES = 180   # a run that never called `end` stops blocking after this long
 KEEP_VIDEO_DAYS = 7   # videos of posted episodes are kept this long, in case the owner wants them again
 
 
-def begin(label="chạy"):
-    current = read_json(LOCK)
+def begin(label="chạy", lock=None):
+    lock = lock or LOCK
+    current = read_json(lock)
     if current and (now() - parse_time(current["at"])).total_seconds() < STALE_MINUTES * 60:
         raise StudioError(f"Đang có lượt chạy khác ({current['label']}, từ {parse_time(current['at']):%H:%M}); không chạy chen")
-    write_json(LOCK, {"label": label, "at": now().isoformat()})
+    write_json(lock, {"label": label, "at": now().isoformat()})
     note("bat-dau", label)
 
 
-def end():
-    note("ket-thuc", (read_json(LOCK) or {}).get("label", ""))
-    LOCK.unlink(missing_ok=True)
+def end(lock=None):
+    lock = lock or LOCK
+    note("ket-thuc", (read_json(lock) or {}).get("label", ""))
+    lock.unlink(missing_ok=True)
 
 
 def note(kind, text=""):

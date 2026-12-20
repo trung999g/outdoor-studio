@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-from .common import CONFIG, STORIES, StudioError
+from .common import CONFIG, STORIES, StudioError, read_json
 
 FPS = 30
 WIDTH, PHOTO, SHOT, HEIGHT = 1080, 1350, 1560, 1920  # SHOT: picture height inside the 9:16 video
@@ -78,7 +78,52 @@ def scene_card(size, scene):
     return canvas
 
 
-def cover_card(size, title, highlight, episode, chap=""):
+def subtitles(text, most=11):
+    """Cut the narration into film subtitles: whole sentences or clauses, at most about `most` words each."""
+    parts = []
+    for clause in re.findall(r"[^.,?!:;…]+[.,?!:;…]*[\"”]?(?=\s|$)|\S+", text):
+        words = clause.split()
+        if parts and len(parts[-1]) + len(words) <= most and not parts[-1][-1].endswith((".", "?", "!")):
+            parts[-1] += words
+        else:
+            pieces = -(-len(words) // most)
+            size = -(-len(words) // pieces) if pieces else 0
+            parts += [words[start:start + size] for start in range(0, len(words), size or 1)]
+    return [" ".join(part) for part in parts if part]
+
+
+def subtitle_card(size, text):
+    """One film subtitle over a full-frame picture, above the buttons and titles of TikTok and Shorts."""
+    canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+    face = font("bold", 54)
+    lines = wrap(draw, text, face, 800)
+    y = 1385 - 72 * len(lines)
+    for line in lines:
+        draw.text((500, y), line, font=face, fill=WHITE, anchor="ma", stroke_width=5, stroke_fill=(6, 8, 12))
+        y += 72
+    return canvas
+
+
+def closing_card(size, step):
+    """The last card: asks for a like (step 0), then also for a subscription (step 1). Left of the buttons of TikTok and Shorts."""
+    canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+    fade(canvas, 860, 330)
+    draw = ImageDraw.Draw(canvas)
+    y = 1120
+    for line in wrap(draw, "Cho mình động lực kể chuyện mới mỗi ngày", font("serif", 62), 800):
+        draw.text((500, y), line, font=font("serif", 62), fill=WHITE, anchor="ma")
+        y += 80
+    for number, (word, left, right, colour) in enumerate((("LIKE", 120, 420, CORAL), ("ĐĂNG KÝ", 460, 880, (204, 32, 38)))):
+        lit = number <= step
+        draw.rounded_rectangle((left, 1330, right, 1440), 55, fill=colour if lit else (46, 50, 60))
+        ink = (PANEL if not number else WHITE) if lit else (150, 154, 164)
+        draw.text(((left + right) // 2, 1384), word, font=font("bold", 54), fill=ink, anchor="mm")
+    return canvas
+
+
+def cover_card(size, title, highlight, episode, chap="", film=False):
+    """film: the cover of a long video. The picture fills the whole frame and only a soft shade sits under the lower title."""
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     tag, face = font("bold", 30), font("serif", 80)
@@ -87,7 +132,12 @@ def cover_card(size, title, highlight, episode, chap=""):
     blocks = [(line, colour) for text, colour in ((before, WHITE), (mark, CORAL), (after, WHITE))
               for line in wrap(draw, text, face, 860 if size[1] == HEIGHT else 940)]
     top = min(850, 1260 - len(blocks) * 92) + (0 if size[1] == HEIGHT else 0)
-    fade(canvas, top - 260, 420)
+    if film:
+        top = 1090
+        shade = Image.linear_gradient("L").resize((size[0], 1040)).point(lambda value: round(value * .93))
+        canvas.paste(Image.new("RGBA", shade.size, (*PANEL, 255)), (0, size[1] - 1040), shade)
+    else:
+        fade(canvas, top - 260, 420)
     draw = ImageDraw.Draw(canvas)
     brand = CONFIG["channel"]["brand"]
     width = draw.textlength(brand, font=tag)
@@ -101,10 +151,11 @@ def cover_card(size, title, highlight, episode, chap=""):
     # A solid badge: the episode number must be readable in the small grid of a profile page.
     number = font("bold", 60)
     half, middle = draw.textlength(episode, font=number) / 2 + 44, y + 30
-    draw.rounded_rectangle((size[0] / 2 - half, middle - 46, size[0] / 2 + half, middle + 46), 46, fill=CORAL)
-    draw.text((size[0] / 2, middle - 2), episode, font=number, fill=PANEL, anchor="mm")
+    if episode:  # a long video's first cover has no number: it is one story
+        draw.rounded_rectangle((size[0] / 2 - half, middle - 46, size[0] / 2 + half, middle + 46), 46, fill=CORAL)
+        draw.text((size[0] / 2, middle - 2), episode, font=number, fill=PANEL, anchor="mm")
     if chap:  # the chapter's own name, so every episode of a story is named on its cover
-        draw.text((size[0] / 2, middle + 92), chap.upper(), font=font("serif", 54), fill=WHITE, anchor="mm",
+        draw.text((size[0] / 2, middle + (92 if episode else 20)), chap.upper(), font=font("serif", 54), fill=WHITE, anchor="mm",
                   stroke_width=3, stroke_fill=(8, 8, 12))
     return canvas
 
@@ -129,6 +180,14 @@ def inspect(path):
         raise StudioError(f"Không đọc được video {path.name}")
     hours, minutes, seconds = clock.groups()
     return int(hours) * 3600 + int(minutes) * 60 + float(seconds), tuple(map(int, size.groups()))
+
+
+def length(path):
+    """Seconds of any sound or video file."""
+    found = re.search(r"Duration: (\d+):(\d+):([\d.]+)", ffmpeg("-i", path, capture=True))
+    if not found:
+        raise StudioError(f"Không đọc được độ dài {path}")
+    return int(found[1]) * 3600 + int(found[2]) * 60 + float(found[3])
 
 
 def fit(path, height):
@@ -177,7 +236,24 @@ def browser(root):
     return []
 
 
-def render(props, public, target):
+def helpers(root):
+    """Remotion's own programs, copied to a short folder when this project sits too deep for Windows to start them."""
+    own = root / "node_modules" / "@remotion" / "compositor-win32-x64-msvc"
+    if os.name != "nt" or len(str(own / "remotion.exe")) < 250:
+        return []
+    import tempfile
+    long = "\\\\?\\" + str(own)
+    version = read_json(root / "node_modules" / "remotion" / "package.json", {}).get("version", "0")
+    short = Path(tempfile.gettempdir()) / f"outdoor-studio-remotion-{version}"
+    names = [name for name in os.listdir(long) if name.endswith((".exe", ".dll"))]
+    short.mkdir(exist_ok=True)
+    for name in names:
+        if not (short / name).is_file() or (short / name).stat().st_size != os.stat(f"{long}\\{name}").st_size:
+            shutil.copyfile(f"{long}\\{name}", short / name)
+    return [f"--binaries-directory={short}"]
+
+
+def render(props, public, target, crf=20):
     """Render a whole video with Remotion (the video/ project). props is the composition's input, public the folder of its pictures."""
     npx, root = shutil.which("npx"), Path(__file__).resolve().parent.parent / "video"
     public, target = Path(public).resolve(), Path(target).resolve()  # remotion runs inside video/
@@ -185,10 +261,10 @@ def render(props, public, target):
         raise StudioError("Chưa cài Remotion: chạy `npm install` trong thư mục video/")
     (public / "props.json").write_text(json.dumps(props), encoding="utf-8")
     command = [npx, "remotion", "render", "src/index.ts", "Story", str(target), f"--props={public / 'props.json'}",
-               f"--public-dir={public}", "--codec=h264", "--crf=20", "--pixel-format=yuv420p", "--log=error", *browser(root)]
+               f"--public-dir={public}", "--codec=h264", f"--crf={crf}", "--pixel-format=yuv420p", "--concurrency=4", "--offthreadvideo-video-threads=2", "--offthreadvideo-cache-size-in-bytes=800000000", "--log=error", *browser(root), *helpers(root)]
     done = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3600)
     if done.returncode or not target.is_file():
-        raise StudioError("Remotion dựng lỗi: " + (done.stderr or done.stdout)[-400:])
+        raise StudioError("Remotion dựng lỗi: " + (done.stderr or done.stdout)[:500])
 
 
 def frames(name, index, count=8):

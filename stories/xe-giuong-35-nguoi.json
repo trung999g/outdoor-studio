@@ -1,0 +1,886 @@
+{
+ "series": "xe-giuong-35-nguoi",
+ "name": "Chuyến Xe Ba Mươi Lăm",
+ "niche": "Chuyện ma xe khách đêm dàn dựng như phim",
+ "thu_nghiem": true,
+ "title": "Xe 34 giường, tài xế đếm được 35 người",
+ "title_highlight": "đếm được 35 người",
+ "summary": "Chuyến xe giường nằm 34 chỗ rời bến lúc 19 giờ đêm hai mươi tám Tết. Qua trạm dừng chân, chị phụ xe đếm khách và ra con số 35, mỗi lần tiếng đáp có thứ 35 lại vang từ một giường khác. Muốn xe tới bến, cả xe phải lần lượt đáp một tiếng có thật to.",
+ "rules": [
+  "Ai được đếm mà đáp có thì thuộc về chuyến đi này; ai không đáp thì chưa tới bến.",
+  "Qua trạm dừng chân phải đếm đầu cho đủ rồi xe mới được chạy tiếp.",
+  "Đêm cuối năm nhà xe không bán giường mười bảy."
+ ],
+ "cover": {
+  "characters": [
+   "ngan",
+   "lua"
+  ],
+  "location": "khoang",
+  "mood": "am-phu",
+  "action": "Seen from the back of the dark sleeper coach cabin down the aisle between two rows of berths, Ngan holds a torn half ticket under a small reading lamp while on berth seventeen Lua sits with her back turned wearing a palm-leaf hat in a faint pale light"
+ },
+ "characters": [
+  {
+   "id": "ngan",
+   "name": "Chị Ngân",
+   "age": 31,
+   "role": "Phụ xe, thuộc từng khách, hay đùa để át sợ, rất kỹ chuyện đếm số",
+   "que_quan": "Cần Thơ, miền Nam (Tây Nam Bộ)",
+   "face": "small round friendly face, quick bright brown eyes, a button nose, a small dimple on the right cheek, tired smile lines",
+   "hair": "black hair tied in a high ponytail with a few loose strands",
+   "outfit": "a blue bus-company jacket zipped over a white shirt, black trousers, flat canvas shoes",
+   "signature_prop": "a cross-body ticket bag with a red ballpoint pen tucked behind the ear",
+   "voice": "Nữ miền Nam (Cần Thơ), 28-33 tuổi, giọng nhanh, thân thiện, hay đùa"
+  },
+  {
+   "id": "thuc",
+   "name": "Bác Thức",
+   "age": 54,
+   "role": "Tài xế 25 năm, mê tín nhẹ, giữ luật nhà xe không nói ra",
+   "que_quan": "Nghệ An, miền Trung",
+   "face": "broad weathered face, red tired eyes with heavy lids, a grey stubble beard, deep lines beside the mouth, thick eyebrows",
+   "hair": "short greying hair under a faded grey baseball cap",
+   "outfit": "a worn dark brown jacket over a checked shirt, loose black trousers, old leather shoes",
+   "signature_prop": "a wooden prayer bead chain hanging from the rear-view mirror and held in his hand",
+   "voice": "Nam Nghệ An, 50-58 tuổi, giọng Nghệ trầm, chậm"
+  },
+  {
+   "id": "minh",
+   "name": "Minh",
+   "age": 22,
+   "role": "Sinh viên năm cuối về quê, duy lý, hay ghi âm bằng điện thoại",
+   "que_quan": "Huế, miền Trung",
+   "face": "thin pale face, round thin-framed glasses, calm dark eyes, a straight nose, a faint shadow of a moustache",
+   "hair": "short messy black hair",
+   "outfit": "a grey hoodie, dark jeans, white sneakers, a black backpack on the shoulders",
+   "signature_prop": "white wired earphones around the neck and a small wooden fish keychain on the backpack",
+   "voice": "Nam Huế, 20-24 tuổi, giọng Huế nhẹ, nói ít, điềm tĩnh"
+  },
+  {
+   "id": "hoa",
+   "name": "Cô Hòa",
+   "age": 63,
+   "role": "Về quê giỗ chồng, hay nhắc chuyện cũ, người đầu tiên nghe tiếng có thứ 35",
+   "que_quan": "Nam Định, miền Bắc",
+   "face": "gentle lined face, soft sad dark eyes, a small mole near the chin, thin pale lips, a kind slow expression",
+   "hair": "silver hair pinned in a neat bun",
+   "outfit": "a thick brick-coloured knitted cardigan, dark loose trousers, cloth shoes",
+   "signature_prop": "a red-brick woollen scarf and a woven basket of banh chung tied with bamboo strips",
+   "voice": "Nữ miền Bắc (Nam Định), 60-65 tuổi, giọng từ tốn, chậm"
+  },
+  {
+   "id": "khanh",
+   "name": "Anh Khánh",
+   "age": 38,
+   "role": "Công nhân về quê vợ, đa nghi, bộc trực, người đòi xuống xe giữa đường",
+   "que_quan": "Bình Dương, miền Nam",
+   "face": "broad stocky face, sharp suspicious eyes, thick eyebrows, a short stubble, a small anchor tattoo on the back of the hand",
+   "hair": "short cropped black hair",
+   "outfit": "a faded denim jacket over a dark t-shirt, work trousers, worn sneakers",
+   "signature_prop": "an old wristwatch with a worn leather strap whose hands stand at ten past two",
+   "voice": "Nam miền Nam (Bình Dương), 35-40 tuổi, giọng to, bộc trực, nóng tính"
+  },
+  {
+   "id": "lua",
+   "name": "Chị Lụa",
+   "age": 35,
+   "role": "Người thứ 35: đi về cúng 100 ngày của mẹ, chưa tới bến, chỉ cần được gọi tên",
+   "que_quan": "Quảng Ngãi, miền Trung",
+   "face": "calm quiet face, pale skin, soft tired dark eyes, a straight small nose, a faint sad mouth",
+   "hair": "shoulder-length straight black hair under a faded conical palm-leaf hat",
+   "outfit": "a grey ba ba blouse with dark trousers, bare simple sandals",
+   "signature_prop": "an old paper bus ticket torn in half held in one hand with a blurred seat number",
+   "voice": "Nữ Quảng Ngãi, khoảng 35 tuổi, giọng Quảng mộc, nhẹ như hơi thở"
+  }
+ ],
+ "locations": [
+  {
+   "id": "khoang",
+   "name": "Khoang xe giường nằm ban đêm",
+   "look": "the inside of a night sleeper coach with two rows of double-deck sleeper berths, small curtains, warm yellow reading lights, cold air conditioning, a rubber floor in the narrow aisle, a small screen at the front"
+  },
+  {
+   "id": "lai",
+   "name": "Buồng lái và lối đi giữa xe",
+   "look": "the driver's cab and front aisle of a sleeper coach at night, a big steering wheel, a prayer bead chain swinging from the rear-view mirror that shows the whole cabin, a dashboard with dim lights, a plastic floor"
+  },
+  {
+   "id": "tram",
+   "name": "Trạm dừng chân km 212",
+   "look": "a roadside rest stop at night with a wide corrugated tin roof, a closed rice eatery, a flickering fluorescent tube, a far toilet block, gravel yard, thick fog, a parked sleeper coach with all windows lit"
+  },
+  {
+   "id": "dao",
+   "name": "Đèo sương và am thờ ven đường",
+   "look": "a winding mountain pass road at night in thin fog, a small roadside shrine with a tiny roof and a wind chime, damp asphalt, steep dark slope, a sleeper coach stopped on the road with its lights on"
+  },
+  {
+   "id": "ben",
+   "name": "Bến xe lúc rạng sáng",
+   "look": "a bus station at dawn with warm gold light, a covered boarding bay, a sleeper coach arriving, early motorbikes in the distance, a loudspeaker on a pole, a calm hopeful morning"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Vé thứ ba mươi lăm",
+   "youtube": {
+    "title": "Xe 34 giường, chị phụ xe đếm ra 35 người | Truyện ma xe khách",
+    "text": "Chuyến xe giường nằm rời bến lúc 19 giờ đêm hai mươi tám Tết. Chị Ngân đếm khách và ra ba mươi lăm, dù xe chỉ có ba mươi tư giường.\n\nNếu là bạn, bạn có dám đáp có trên chuyến xe đêm ấy không?"
+   },
+   "scenes": [
+    {
+     "title": "Ba mươi lăm",
+     "voiceover": "Xe ba mươi tư giường. Chị phụ xe đếm ba lần, và cả ba lần đều ra ba mươi lăm người.",
+     "camera": "Dark wide shot of the coach cabin",
+     "action": "Ngan stands in the dark aisle of the sleeper coach pointing at a berth by the light of a small reading lamp, one berth with a dent in its blanket behind her",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "A pale reading lamp flickers once as her hand points at the empty berth"
+    },
+    {
+     "title": "Bác Thức",
+     "voiceover": "Chiều hai mươi tám Tết, bến xe đông nghẹt. Bác Thức lau gương chiếu hậu, chỉnh chuỗi hạt gỗ, như đã làm suốt hai mươi lăm năm nay.",
+     "camera": "Medium shot in the driver's cab",
+     "action": "Thuc wipes the rear-view mirror with his sleeve and straightens the wooden bead chain hanging from it",
+     "characters": [
+      "thuc"
+     ],
+     "location": "lai",
+     "mood": "dem"
+    },
+    {
+     "title": "Soát vé",
+     "voiceover": "Chị Ngân đứng ở cửa xe, bắt tay từng khách, bấm bút đỏ vào sổ. Ba mươi tư vé, ba mươi tư người, con số chị thuộc như tên mình.",
+     "camera": "Medium shot at the coach door",
+     "action": "Ngan at the coach door ticking names in a ticket book with a red pen and shaking hands with boarding passengers",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Minh lên xe",
+     "voiceover": "Minh lên xe, chọn giường sát cửa sổ, chụp ảnh tấm vé rồi nhét tai nghe vào tai. Cậu sinh viên năm cuối chỉ muốn về nhà ăn Tết.",
+     "camera": "Medium shot",
+     "action": "Minh in a grey hoodie photographs his ticket with his phone at a window-side berth, earphones in his hands",
+     "characters": [
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Giỏ bánh chưng",
+     "voiceover": "Cô Hòa xếp giỏ bánh chưng buộc dây lạt xuống chân giường. “Cô về giỗ chồng. Ba năm rồi, năm nay mới thu xếp được.”",
+     "camera": "Medium two-shot",
+     "action": "Hoa tucks a woven basket of banh chung tied with bamboo strips beside her berth while telling Ngan quietly",
+     "characters": [
+      "hoa",
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Khánh càu nhàu",
+     "voiceover": "Anh Khánh lên sau cùng, ném ba lô xuống giường. “Xe gì mà trễ nửa tiếng! Tôi còn phải về quê vợ trước giao thừa đấy!”",
+     "camera": "Medium shot",
+     "action": "Khanh in a denim jacket throws his bag onto a berth and grumbles at the coach staff, arms wide",
+     "characters": [
+      "khanh",
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Rời bến",
+     "voiceover": "Mười chín giờ, xe rời bến. Đèn thành phố lùi xa sau cửa kính, tiếng động cơ diesel ù đều như một bài ru.",
+     "camera": "Wide shot from behind the driver",
+     "action": "Thuc drives the coach out of the bus station through a rear-view mirror showing the cabin, city lights sliding away",
+     "characters": [
+      "thuc"
+     ],
+     "location": "lai",
+     "mood": "dem"
+    },
+    {
+     "title": "Luật của bác",
+     "voiceover": "“Qua trạm dừng chân, nhớ đếm đầu cho đủ. Đếm đủ mới đi tiếp, cháu nhé.” Bác Thức dặn rất khẽ, mắt không rời con đường.",
+     "camera": "Close shot in the cab",
+     "action": "Thuc speaks quietly to Ngan beside him, eyes on the road, his hand on the bead chain",
+     "characters": [
+      "thuc",
+      "ngan"
+     ],
+     "location": "lai",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chuyện đi xe đò",
+     "voiceover": "“Hồi xưa đi xe đò, ai cũng gọi tên nhau trước khi xuống. Xuống mà không ai gọi, là lạc nhau như chơi.” Cô Hòa kể, mắt nhìn chiếc khăn len đỏ gạch.",
+     "camera": "Medium two-shot",
+     "action": "Hoa tells an old story to Minh in the berth beside her, folding her red-brick scarf on her knees",
+     "characters": [
+      "hoa",
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Ghi âm thử",
+     "voiceover": "“Em thu tiếng xe cho vui thôi, cô đừng ngại.” Minh bấm nút ghi âm trên điện thoại, tiếng bíp nhỏ vang lên trong khoang tối.",
+     "camera": "Close shot of the phone",
+     "action": "Minh presses record on his phone with a small smile while Hoa watches, a tiny red recording light glowing",
+     "characters": [
+      "minh",
+      "hoa"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Đồng hồ dừng",
+     "voiceover": "“Cái đồng hồ này dừng từ hôm qua, lạ thật. Hai giờ mười, không nhúc nhích.” Anh Khánh gõ gõ mặt đồng hồ cũ dây da, rồi cười xòa.",
+     "camera": "Close shot on the wristwatch",
+     "action": "Khanh taps the glass of his old leather-strap wristwatch frozen at ten past two",
+     "characters": [
+      "khanh"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Đếm lần đầu",
+     "voiceover": "“Em đếm khách nhé! Giường một có không ạ?” Chị Ngân đi dọc lối đi, chỉ từng giường, nghe đủ ba mươi tư tiếng có.",
+     "camera": "Medium shot along the aisle",
+     "action": "Ngan walks down the aisle pointing at each berth with her red pen, passengers raising hands from the berths",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Thừa một tiếng",
+     "voiceover": "Chị đếm lại cho chắc, và lần này con số thành ba mươi lăm. “Chắc mình đếm trùng ai thôi. Đếm lại nào.”",
+     "camera": "Close shot",
+     "action": "Ngan stops mid-aisle with a puzzled face, red pen over her ticket book, counting on her fingers again",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Sau lưng cô Hòa",
+     "voiceover": "Cô Hòa khẽ quay lại. Tiếng có thứ ba mươi lăm vừa vang lên ngay sau lưng cô, mà sau lưng chỉ có tấm rèm.",
+     "camera": "Over-the-shoulder close shot",
+     "action": "Hoa turns her head slowly toward a closed small curtain behind her berth, her scarf clutched in both hands",
+     "characters": [
+      "hoa"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The small curtain behind her stirs very slightly although the air is still"
+    },
+    {
+     "title": "Bản ghi âm",
+     "voiceover": "Đêm xuống, Minh nghe lại bản ghi âm. Giữa tiếng xe có một tiếng có thật khô, mà lúc ấy không ai trong khoang nói cả.",
+     "camera": "Close shot",
+     "action": "Minh in the dim berth listens with earphones to his phone, a waveform glowing on the screen, his eyes widening",
+     "characters": [
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The phone screen glow trembles over his glasses"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 2: Trạm dừng chân km 212",
+   "youtube": {
+    "title": "Trạm dừng chân km 212, ba mươi tư người và một tiếng có | Truyện ma xe khách",
+    "text": "Xe dừng ở trạm giữa sương. Đếm ngoài sân đủ ba mươi tư, đếm lại thì thừa một người. Giường mười bảy chưa ai mua vé mà chăn lún xuống.\n\nNếu là bạn, bạn có dám đáp có trên chuyến xe đêm ấy không?"
+   },
+   "scenes": [
+    {
+     "title": "Vào trạm",
+     "voiceover": "Xe vào trạm dừng chân cây số hai trăm mười hai. Sương xuống dày, phanh hơi xì một tiếng dài, rồi cửa xe mở ra.",
+     "camera": "Wide shot",
+     "action": "The sleeper coach pulls into a rest stop under a tin roof in thick fog, its door opening with a puff of air, Ngan stepping out",
+     "characters": [
+      "ngan"
+     ],
+     "location": "tram",
+     "mood": "am-phu",
+     "motion": "Fog drifts slowly under the tin roof around the coach's lit windows"
+    },
+    {
+     "title": "Bác Thức ở lại",
+     "voiceover": "Khách bước xuống duỗi chân, mua nước. Chỉ có bác Thức ở lại buồng lái, không xuống, tay nắm chặt chuỗi hạt gỗ.",
+     "camera": "Medium shot through the windscreen",
+     "action": "Thuc stays alone in the driver's seat gripping the wooden bead chain, eyes fixed on the foggy yard",
+     "characters": [
+      "thuc"
+     ],
+     "location": "lai",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Đếm ngoài sân",
+     "voiceover": "“Em đếm ngoài sân nhé, mọi người đứng gần lại.” Dưới mái tôn, chị Ngân đếm đủ ba mươi tư người.",
+     "camera": "Wide shot under the tin roof",
+     "action": "Ngan counts passengers gathered in a loose group under the tin roof, Khanh, Hoa and Minh among them, flickering tube light above",
+     "characters": [
+      "ngan",
+      "khanh",
+      "hoa",
+      "minh"
+     ],
+     "location": "tram",
+     "mood": "dem"
+    },
+    {
+     "title": "Giường mười bảy",
+     "voiceover": "Chị lên xe đếm lại giường. Giường mười bảy chưa ai mua vé, mà tấm chăn hơi lún xuống như có người vừa nằm.",
+     "camera": "Medium close shot",
+     "action": "Ngan shines her phone light on a berth where the blanket is slightly pressed down as if someone lay there",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The pressed blanket seems to rise very slowly as if breathing"
+    },
+    {
+     "title": "Khánh nổi nóng",
+     "voiceover": "“Đếm tới đếm lui làm gì! Đưa danh sách vé đây tôi xem!” Anh Khánh giật cuốn sổ trên tay chị Ngân.",
+     "camera": "Medium two-shot",
+     "action": "Khanh angrily snatches the ticket book from Ngan's hand under the flickering tube light",
+     "characters": [
+      "khanh",
+      "ngan"
+     ],
+     "location": "tram",
+     "mood": "dem"
+    },
+    {
+     "title": "Danh sách vé",
+     "voiceover": "Danh sách có đúng ba mươi tư tên. Không tên nào ở giường mười bảy, cũng không ai nhớ đã thấy ai nằm ở đó.",
+     "camera": "Close shot of the ticket book",
+     "action": "Ngan and Khanh bend over the open ticket book under the lamp, a finger tracing the list of names",
+     "characters": [
+      "ngan",
+      "khanh"
+     ],
+     "location": "tram",
+     "mood": "dem"
+    },
+    {
+     "title": "Phát lại",
+     "voiceover": "“Mọi người nghe thử đi. Em thu lúc xe chạy.” Minh phát bản ghi âm. Có một tiếng có, mà giọng không giống ai trên xe.",
+     "camera": "Medium group shot",
+     "action": "Minh holds his phone out to the others under the tin roof, Hoa and Khanh leaning in with uneasy faces",
+     "characters": [
+      "minh",
+      "hoa",
+      "khanh"
+     ],
+     "location": "tram",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Luật xe cũ",
+     "voiceover": "“Xe này trước kia có người lái khác. Ông dặn, đếm đủ mới đi.” Bác Thức nói lơ lửng, mắt nhìn xa vào màn sương.",
+     "camera": "Medium shot",
+     "action": "Thuc stands at the coach door speaking to Ngan with his eyes on the fog beyond the yard",
+     "characters": [
+      "thuc",
+      "ngan"
+     ],
+     "location": "tram",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Dây lạt",
+     "voiceover": "Cô Hòa trở lại giường lấy giỏ. Dây lạt quanh giỏ bánh chưng bị ai buộc lại ngay ngắn, nút buộc rất cũ, rất quen.",
+     "camera": "Close shot of hands",
+     "action": "Hoa touches the knot of a bamboo strip around her basket that has been neatly retied, her hands trembling",
+     "characters": [
+      "hoa"
+     ],
+     "location": "khoang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Đồng hồ chạy lại",
+     "voiceover": "“Toàn trò dọa nhau thôi!” Anh Khánh cười gạt đi. Nhưng chiếc đồng hồ cũ chợt chạy lại vài nhịp, rồi dừng đúng hai giờ mười.",
+     "camera": "Close shot on the wristwatch",
+     "action": "Khanh laughs nervously while his wristwatch hands twitch and stop again at ten past two",
+     "characters": [
+      "khanh"
+     ],
+     "location": "tram",
+     "mood": "am-phu",
+     "motion": "The watch's second hand jerks forward then freezes"
+    },
+    {
+     "title": "Chiếc bàn nhỏ",
+     "voiceover": "Quán cơm đã đóng cửa, thế mà một chiếc bàn nhỏ chợt sáng đèn. Chén đũa bày sẵn, một chỗ ngồi, một đôi đũa.",
+     "camera": "Wide shot",
+     "action": "Ngan and Minh look across the yard at a single small table lit under the dark rice eatery's eave, a bowl and chopsticks set out",
+     "characters": [
+      "ngan",
+      "minh"
+     ],
+     "location": "tram",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Đếm lần ba",
+     "voiceover": "Chị Ngân đếm lần ba ngoài sân. Chị ra ba mươi lăm, mà ai nhìn quanh cũng chỉ thấy đúng ba mươi tư người.",
+     "camera": "Wide shot",
+     "action": "Ngan counts again with her pen raised while Hoa, Minh and Khanh look around the yard in confusion",
+     "characters": [
+      "ngan",
+      "hoa",
+      "minh",
+      "khanh"
+     ],
+     "location": "tram",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Đòi xuống xe",
+     "voiceover": "“Tôi đi nhờ xe khác! Tôi không ở lại đây!” Nhưng ngoài quốc lộ không một chiếc xe nào chạy qua, chỉ có sương và tiếng côn trùng.",
+     "camera": "Medium shot at the edge of the yard",
+     "action": "Khanh with his bag over one shoulder stands at the empty foggy roadside waving at nothing",
+     "characters": [
+      "khanh"
+     ],
+     "location": "tram",
+     "mood": "dem"
+    },
+    {
+     "title": "Tắt máy",
+     "voiceover": "Bác Thức tắt máy. Cả xe im phăng phắc, rồi từ khoang giường trống vọng ra một tiếng có, nhỏ mà rất rõ.",
+     "camera": "Wide shot inside the coach",
+     "action": "Ngan, Hoa and Minh stand frozen in the dark aisle, the engine off, all faces turned toward the empty berth",
+     "characters": [
+      "ngan",
+      "hoa",
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The reading lights dim one by one as the air conditioning dies"
+    },
+    {
+     "title": "Nửa tấm vé",
+     "voiceover": "Chị Ngân soi đèn vào khe giường mười bảy. Một tấm vé giấy cũ, xé đôi, rơi ra và chạm sàn nhựa khô khốc.",
+     "camera": "Close shot",
+     "action": "Ngan's phone light shows a torn old paper ticket half dropping from the gap of the berth onto the rubber floor",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The torn ticket half settles on the floor and its edge curls slightly"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 3: Danh sách trên vé",
+   "youtube": {
+    "title": "Nửa tấm vé trong sổ tài xế bị giấu nhiều năm | Truyện ma xe khách",
+    "text": "Tấm vé xé đôi dẫn tới người khách thứ ba mươi lăm: chị Lụa, người chưa kịp lên chuyến xe năm xưa. Hai nửa vé ghép lại, tiếng có vang lên giữa đèo.\n\nNếu là bạn, bạn có dám đáp có trên chuyến xe đêm ấy không?"
+   },
+   "scenes": [
+    {
+     "title": "Tấm vé cũ",
+     "voiceover": "“Vé này in từ nhiều năm trước. Tên chuyến mờ rồi, nhưng ngày thì còn đọc được.” Minh nhặt tấm vé lên, soi dưới đèn điện thoại.",
+     "camera": "Close shot of the ticket",
+     "action": "Minh holds the torn old ticket under his phone light, Ngan beside him leaning in",
+     "characters": [
+      "minh",
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Giống vé chồng",
+     "voiceover": "“Giường mười bảy. Chồng cô cũng từng giữ một tấm vé như thế này.” Cô Hòa nhận ra con số, tay run lên.",
+     "camera": "Close shot",
+     "action": "Hoa stares at the old ticket in Minh's hand with wet eyes, her scarf at her mouth",
+     "characters": [
+      "hoa",
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Thú nhận",
+     "voiceover": "“Nhà xe nhiều năm nay không bán giường mười bảy vào đêm cuối năm.” Bác Thức thú nhận, giọng trầm xuống.",
+     "camera": "Medium two-shot",
+     "action": "Thuc turns in the driver's seat toward Ngan, shoulders heavy, the bead chain swinging",
+     "characters": [
+      "thuc",
+      "ngan"
+     ],
+     "location": "lai",
+     "mood": "dem"
+    },
+    {
+     "title": "Vì sao",
+     "voiceover": "“Vì sao hả bác? Bác nói đi, cả xe đang đi chung.” “Năm xưa xe cũng đỗ ở trạm này, vì đèo lở.”",
+     "camera": "Close two-shot",
+     "action": "Ngan pleads with Thuc across the cab, Thuc staring ahead at the dark road, hands on the wheel",
+     "characters": [
+      "ngan",
+      "thuc"
+     ],
+     "location": "lai",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chuyến năm xưa",
+     "voiceover": "“Hôm đó tài xế cũ đếm đủ rồi cho xe chạy. Có một người chưa lên kịp, mà xe không đợi.”",
+     "camera": "Medium shot, faded flashback",
+     "action": "Faded flashback of the same rest stop where a coach pulls away while a woman in a palm-leaf hat stands small in the yard far behind",
+     "characters": [
+      "thuc"
+     ],
+     "location": "tram",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Chị Lụa",
+     "voiceover": "Người ấy là chị Lụa, đi về nhà dự cúng một trăm ngày của mẹ. Chuyến của chị đã dừng ở đây từ năm xưa.",
+     "camera": "Medium shot, flashback",
+     "action": "Lua in a grey ba ba blouse and a palm-leaf hat stands alone in the foggy rest stop yard holding a half paper ticket",
+     "characters": [
+      "lua"
+     ],
+     "location": "tram",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Khánh lặng đi",
+     "voiceover": "Anh Khánh định cãi, rồi chợt lặng đi. “Tôi cũng từng bỏ nhà đi không nói lấy một lời. Người ở nhà đợi, tôi biết.”",
+     "camera": "Close shot",
+     "action": "Khanh lowers his head in the aisle, the anger gone from his face, his hand over the frozen watch",
+     "characters": [
+      "khanh"
+     ],
+     "location": "khoang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Lên đèo",
+     "voiceover": "Xe chạy lại, bò lên đèo. Mỗi lần chị Ngân đếm, tiếng có thứ ba mươi lăm lại gần hơn một chút.",
+     "camera": "Wide shot on the mountain road",
+     "action": "The sleeper coach climbs a winding foggy pass at night with all windows lit, Ngan visible counting at a window",
+     "characters": [
+      "ngan",
+      "thuc"
+     ],
+     "location": "dao",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Bóng nón lá",
+     "voiceover": "Trên giường mười bảy hiện ra bóng một người ngồi quay lưng, đội nón lá, lặng như tượng.",
+     "camera": "Medium shot from the aisle",
+     "action": "Lua sits with her back turned on berth seventeen wearing a palm-leaf hat under a faint reading light, very still",
+     "characters": [
+      "lua"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "Her silhouette seems to hold perfectly still while the coach sways around her"
+    },
+    {
+     "title": "Lạnh hơn",
+     "voiceover": "“Quanh giường mười bảy lạnh hơn hẳn. Điều hòa vẫn y nguyên mà nhiệt độ cứ tụt xuống.” Minh đưa điện thoại lại gần.",
+     "camera": "Close shot",
+     "action": "Minh holds his phone toward berth seventeen, frost-like mist on the screen, breath visible",
+     "characters": [
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chỉ vào vé",
+     "voiceover": "Chị Lụa không nói. Chị chỉ chỉ vào tấm vé xé đôi trên tay chị Ngân, rồi khẽ gật đầu.",
+     "camera": "Two-shot",
+     "action": "Lua pointing at the torn ticket held in Ngan's hand, Ngan looking at her without fear",
+     "characters": [
+      "lua",
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Nửa vé kia",
+     "voiceover": "“Còn nửa vé còn lại. Nó phải nằm trong sổ vé của nhà xe, chưa ai đối chiếu.” Chị Ngân chợt hiểu ra.",
+     "camera": "Medium shot",
+     "action": "Ngan realises something and turns toward Thuc at the front, holding the torn half ticket",
+     "characters": [
+      "ngan",
+      "thuc"
+     ],
+     "location": "lai",
+     "mood": "dem"
+    },
+    {
+     "title": "Ngăn tủ",
+     "voiceover": "Bác Thức lục ngăn tủ buồng lái, tiếng ngăn kéo kim loại rít lên. Nửa vé kia kẹp trong cuốn sổ cũ.",
+     "camera": "Close shot of hands",
+     "action": "Thuc pulls out a metal drawer in the cab and lifts an old notebook with a torn ticket half stuck inside",
+     "characters": [
+      "thuc"
+     ],
+     "location": "lai",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Ghép vé",
+     "voiceover": "Hai nửa vé ghép lại khít nhau. Chữ mực hiện rõ: Lụa, Quảng Ngãi, giường mười bảy.",
+     "camera": "Extreme close shot",
+     "action": "Ngan fits two halves of an old ticket together on her palm, Thuc and Hoa watching, blurred ink letters appearing",
+     "characters": [
+      "ngan",
+      "thuc",
+      "hoa"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The blurred ink on the joined ticket slowly sharpens"
+    },
+    {
+     "title": "Tiếng có to",
+     "voiceover": "Đèn khoang tắt phụt. Tiếng có thứ ba mươi lăm vang lên to lần đầu, rồi xe chậm dần, dừng bên am thờ ven đèo.",
+     "camera": "Wide shot",
+     "action": "All the lights in the cabin go out as Ngan, Minh, Khanh and Hoa stand still in the dark aisle, a faint glow of a roadside shrine through the window",
+     "characters": [
+      "ngan",
+      "minh",
+      "khanh",
+      "hoa"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The cabin lights cut out and the roadside shrine glow slides across the windows"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 4: Đáp một tiếng có",
+   "youtube": {
+    "title": "Cả xe đáp có bằng năm giọng quê cho một người | Truyện ma xe khách",
+    "text": "Cả xe lần lượt đáp có bằng giọng quê mình rồi gọi tên chị Lụa. Hai nửa vé ghép liền, xe xuống đèo, nhưng tiếng có lạ vẫn còn ở chuyến sau.\n\nNếu là bạn, bạn có dám đáp có trên chuyến xe đêm ấy không?"
+   },
+   "scenes": [
+    {
+     "title": "Am thờ ven đèo",
+     "voiceover": "Xe dừng bên am thờ nhỏ ven đèo. Sương dày đặc, chuông gió khẽ rung, và không ai dám bước xuống.",
+     "camera": "Wide shot",
+     "action": "The sleeper coach stopped beside a tiny roadside shrine on a foggy mountain pass, a wind chime swaying, Thuc and Ngan faces in the windshield",
+     "characters": [
+      "thuc",
+      "ngan"
+     ],
+     "location": "dao",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Điều bác giữ",
+     "voiceover": "“Luật xe này, ai được gọi tên mà đáp có thì thuộc về chuyến đi. Ai không đáp thì chưa tới bến.” Bác Thức nói ra điều ông giữ bao năm.",
+     "camera": "Medium group shot",
+     "action": "Thuc stands in the aisle speaking to Ngan and Minh, the cabin lights dim and warm",
+     "characters": [
+      "thuc",
+      "ngan",
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Gọi chị Lụa trước",
+     "voiceover": "“Mình gọi tên chị Lụa trước. Cả xe phải đáp nhé, ai cũng phải đáp.”",
+     "camera": "Medium group shot",
+     "action": "Ngan stands in the aisle addressing Hoa, Khanh and Minh who sit on their berths, listening",
+     "characters": [
+      "ngan",
+      "hoa",
+      "khanh",
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "dem"
+    },
+    {
+     "title": "Khánh làm gương",
+     "voiceover": "“Được, tôi làm gương. Khánh, Bình Dương. Có!” Anh Khánh miễn cưỡng đứng lên, giọng bớt cộc.",
+     "camera": "Medium shot",
+     "action": "Khanh stands from his berth and answers loudly with one hand raised, a reluctant half-smile",
+     "characters": [
+      "khanh"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Minh tắt máy",
+     "voiceover": "Minh ghi âm lại, rồi tự bấm tắt. Cậu không muốn bắt lấy tiếng của một người không phải để thu.",
+     "camera": "Close shot",
+     "action": "Minh looks at his phone and presses the stop button, then slips it into his pocket",
+     "characters": [
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Đọc tên",
+     "voiceover": "Cô Hòa đọc tên từng người như đọc mâm giỗ, chậm rãi và trang trọng, chẳng sót một ai.",
+     "camera": "Close shot",
+     "action": "Hoa reads names aloud in her warm brick-coloured cardigan, her scarf in her hands, a soft amber light on her face",
+     "characters": [
+      "hoa"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Năm giọng quê",
+     "voiceover": "Từng người đáp có bằng giọng quê mình: Cần Thơ, Nghệ An, Huế, Nam Định, Bình Dương. Tiếng nào cũng rõ và to.",
+     "camera": "Wide shot",
+     "action": "Ngan, Thuc, Minh and Khanh each answering in turn, faces lit with warm light along the aisle",
+     "characters": [
+      "ngan",
+      "thuc",
+      "minh",
+      "khanh"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Gọi lần đầu",
+     "voiceover": "“Chị Lụa ơi! Chị Lụa Quảng Ngãi, chị có đó không?” Chị Ngân gọi lần đầu, không ai đáp.",
+     "camera": "Close shot",
+     "action": "Ngan calls toward berth seventeen with her hands cupped, her voice shaking, the berth seemingly empty",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Gọi lần hai",
+     "voiceover": "Chị Ngân gọi lần hai. Bóng ngồi quay lưng ở giường mười bảy khẽ ngẩng đầu lên, chiếc nón lá nghiêng đi.",
+     "camera": "Medium shot",
+     "action": "Lua on berth seventeen raises her head slightly, the palm-leaf hat tilting, Ngan watching hopefully",
+     "characters": [
+      "ngan",
+      "lua"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "The palm-leaf hat tilts slowly as she lifts her head"
+    },
+    {
+     "title": "Giọng Quảng",
+     "voiceover": "“Lụa ơi, về thôi con. Mẹ con đợi, nhà đợi.” Cô Hòa gọi lần ba, bằng giọng Quảng học lõm từ một người bạn cũ.",
+     "camera": "Two-shot",
+     "action": "Hoa reaches a hand gently toward Lua on the berth, tears on her cheeks, Lua facing her at last",
+     "characters": [
+      "hoa",
+      "lua"
+     ],
+     "location": "khoang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Chị Lụa đáp",
+     "voiceover": "“Dạ, có. Em đây.” Chị Lụa đáp bằng giọng Quảng Ngãi, nhẹ như hơi thở. Cả xe nghe rõ từng chữ.",
+     "camera": "Close shot",
+     "action": "Lua gives a small peaceful smile and answers softly, Ngan beside her with eyes full of tears",
+     "characters": [
+      "lua",
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Vé liền lại",
+     "voiceover": "Hai nửa tấm vé ghép liền, chữ mực nhòe đi. Giường mười bảy trống, tấm chăn phẳng phiu như chưa từng có ai nằm.",
+     "camera": "Close shot then wide",
+     "action": "A joined old ticket lies on berth seventeen's smooth blanket, the berth empty, soft warm reading light on it",
+     "characters": [
+      "ngan"
+     ],
+     "location": "khoang",
+     "mood": "am-ap",
+     "motion": "The ticket's ink fades gently and a wind chime glints in the window"
+    },
+    {
+     "title": "Xuống đèo",
+     "voiceover": "Xe chạy xuống đèo, êm và chậm. Đồng hồ trên tay anh Khánh tích tắc trở lại, đều như nhịp thở.",
+     "camera": "Close shot",
+     "action": "Khanh looks at his wristwatch whose second hand ticks again, a warm glow in the cabin, a small relieved smile",
+     "characters": [
+      "khanh"
+     ],
+     "location": "khoang",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bến xe cuối",
+     "voiceover": "Bến xe lúc rạng sáng. Chị Ngân đếm ba mươi tư, không thừa ai, và mọi người đáp có như một lời chào.",
+     "camera": "Wide shot",
+     "action": "Ngan stands at the coach door in the warm dawn counting passengers stepping down, Hoa, Minh and Khanh smiling",
+     "characters": [
+      "ngan",
+      "hoa",
+      "minh",
+      "khanh"
+     ],
+     "location": "ben",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Chuyến sau",
+     "voiceover": "Tối hôm sau, chuyến khác đếm ba mươi tư. Bản ghi âm của Minh có thêm tiếng cảm ơn rất khẽ, rồi một tiếng có lạ từ giường chín.",
+     "camera": "Close shot",
+     "action": "Minh in a dark berth listens to a new recording with earphones, a waveform on his phone, his glasses reflecting the screen, a faint nod and uneasy smile",
+     "characters": [
+      "minh"
+     ],
+     "location": "khoang",
+     "mood": "am-phu",
+     "motion": "A tiny extra waveform spike flickers on the phone screen"
+    }
+   ],
+   "khung_dong": 8
+  }
+ ]
+}

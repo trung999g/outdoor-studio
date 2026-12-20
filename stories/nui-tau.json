@@ -1,0 +1,390 @@
+{
+ "series": "nui-tau",
+ "name": "Hồ Sơ Núi Tàu",
+ "niche": "Giải mã bí ẩn có thật",
+ "title": "Hai mươi năm đào tìm bốn nghìn tấn vàng",
+ "title_highlight": "bốn nghìn tấn vàng",
+ "summary": "Hồ sơ cuộc tìm kho báu ở núi Tàu (Tuy Phong, Bình Thuận cũ): lời đồn từ đâu ra, người ta đã đào những gì, và một phép tính cùng các lần xác minh cho thấy điều gì có thật.",
+ "rules": [
+  "Việc được báo chí, chính quyền ghi nhận thì kể như sự việc.",
+  "Lời kể của nhóm tìm kiếm luôn nói rõ là lời kể.",
+  "Không nêu tên, không vẽ mặt người có thật.",
+  "Chưa chứng minh được thì nói là chưa."
+ ],
+ "sources": [
+  {
+   "name": "Pháp Luật TP.HCM",
+   "url": "https://plo.vn/kho-bau-nui-tau-ky-1-giac-mo-hai-the-ky-post315655.html"
+  },
+  {
+   "name": "Pháp Luật TP.HCM",
+   "url": "https://plo.vn/kho-bau-nui-tau-ky-ii-mot-kho-tang-hai-giac-mo-post315692.html"
+  },
+  {
+   "name": "Pháp Luật TP.HCM",
+   "url": "https://plo.vn/kho-bau-nui-tau-cach-bien-chi-vai-chuc-met-post380694.html"
+  },
+  {
+   "name": "VOV",
+   "url": "https://vov.vn/tin-24h/thong-tin-moi-ve-kho-bau-nui-tau-o-binh-thuan-485722.vov"
+  },
+  {
+   "name": "VietTimes",
+   "url": "https://viettimes.vn/hanh-trinh-di-tim-kho-bau-chon-duoi-ba-gieng-nuoc-post21922.html"
+  },
+  {
+   "name": "VietTimes",
+   "url": "https://viettimes.vn/sau-vo-mong-4000-tan-vang-o-nui-tau-lai-ro-tin-kho-bau-duoi-song-ca-ty-post174162.html"
+  },
+  {
+   "name": "Giáo dục Việt Nam",
+   "url": "https://giaoduc.net.vn/tieu-diem/mit-mo-kho-vang-4-000-tan-post63687.gd"
+  }
+ ],
+ "cover": {
+  "characters": [
+   "khai"
+  ],
+  "location": "doi",
+  "mood": "am-phu",
+  "action": "Khai stands in the foreground holding up his brass compass on its cord, behind him a wide raw excavation pit cut into the dry thorny hill, with loose orange-brown earth piled on its edge, and deep inside the pit a faint warm golden glow"
+ },
+ "characters": [
+  {
+   "id": "khai",
+   "name": "Khải",
+   "age": 34,
+   "role": "Người dẫn chuyện, lật hồ sơ và kiểm chứng (nhân vật dẫn, không phải người thật)",
+   "que_quan": "Sài Gòn (TP.HCM), miền Nam",
+   "face": "long calm face, high cheekbones, sharp dark brown eyes, straight eyebrows, a small mole on the chin, clean shaven",
+   "hair": "medium length black hair swept back with a few loose strands over the forehead",
+   "outfit": "a dark olive field jacket over a plain charcoal t-shirt, dark grey trousers, brown boots",
+   "signature_prop": "a round brass compass hanging on a brown leather cord around the neck",
+   "voice": "Người kể cố định: Bin - Playful, Friendly & Expressive"
+  }
+ ],
+ "locations": [
+  {
+   "id": "doi",
+   "name": "Núi Tàu",
+   "look": "a low dry hill near the sea in south central Vietnam at night, covered with thorny grey-green bushes and scattered big rounded rocks, a bare slope of orange-brown earth on the right, no tall trees, a faint dark sea horizon far away on the left, moonlight through clouds"
+  },
+  {
+   "id": "ban",
+   "name": "Bàn hồ sơ",
+   "look": "a small dark study at night, a heavy wooden desk in the centre covered with blurred old newspaper cuttings and folders, a desk lamp with a green glass shade on the left as the only light, a wall of plain cork board with pinned blank papers behind, a closed window on the right"
+  },
+  {
+   "id": "vinh",
+   "name": "Vịnh Cà Ná trong lời đồn",
+   "look": "a wide dark bay at night with calm black water, low rocky hills on the left and right, a pale moon behind thin clouds, light fog over the water"
+  },
+  {
+   "id": "ham",
+   "name": "Kho vàng trong tưởng tượng",
+   "look": "an imagined huge sealed underground chamber with rough rock walls, rows of closed plain wooden crates along the left and right, a dusty flat floor, one narrow beam of pale light from a crack in the ceiling"
+  },
+  {
+   "id": "bien",
+   "name": "Ba giếng cũ ven biển",
+   "look": "a dark sandy shore at night with three old wells in a row, the nearest one with a square grey stone rim, the two behind it with low round rims, dry grass around them, black sea with small waves at the back"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Ngọn núi bị đào",
+   "youtube": {
+    "title": "Hơn 20 năm đào núi Tàu tìm 4.000 tấn vàng: chuyện gì đã xảy ra? | Phần 1",
+    "text": "Một ngọn núi ở Bình Thuận cũ bị đào xới hơn hai mươi năm vì lời đồn về bốn nghìn tấn vàng. Lời đồn bắt đầu từ đâu, và ai đã đi kiểm chứng?\n\nTheo bạn, dưới núi có gì?"
+   },
+   "scenes": [
+    {
+     "title": "Hơn hai mươi năm",
+     "voiceover": "Ngọn núi này bị đào xới hơn hai mươi năm, lúc đào lúc dừng. Người ta tìm bốn nghìn tấn vàng. Dưới đáy hố chỉ có đất.",
+     "camera": "Medium shot from the edge of the pit",
+     "action": "Khai crouches at the edge of a wide raw excavation pit cut into the dry thorny hill, with loose orange-brown earth piled on its edge, looking down into its empty bottom, his brass compass hanging from his neck",
+     "characters": [
+      "khai"
+     ],
+     "location": "doi",
+     "mood": "am-phu",
+     "motion": "A thin stream of loose earth slides from the pit edge beside his hand down into the empty hole",
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Núi Tàu",
+     "voiceover": "Núi Tàu, huyện Tuy Phong, Bình Thuận cũ. Gọi là núi, thật ra chỉ như một ngọn đồi sát quốc lộ, phủ đầy bụi gai.",
+     "camera": "Wide shot at dusk",
+     "action": "The low dry hill covered with thorny bushes stands alone under a dark cloudy sky, its slope filling the upper half of the picture, one tiny light at its foot",
+     "characters": [],
+     "location": "doi",
+     "mood": "dem",
+     "may_quay": "sang-phai"
+    },
+    {
+     "title": "Lời đồn về hạm đội",
+     "voiceover": "Lời đồn kể rằng cuối thế chiến, tám mươi tư con tàu Nhật chở vàng vào vịnh Cà Ná. Đó là lời kể, chưa ai kiểm chứng được.",
+     "camera": "Wide shot over the bay",
+     "action": "A long line of dark old wartime cargo ships with no flags and no marks glides into the bay under a pale moon",
+     "characters": [],
+     "location": "vinh",
+     "mood": "hoi-tuong",
+     "motion": "The nearest dark ship moves one ship length further into the bay and a single lamp on its deck lights up",
+     "may_quay": "sang-trai"
+    },
+    {
+     "title": "Kho báu Yamashita",
+     "voiceover": "Người ta gọi đó là kho báu Yamashita, theo tên một vị tướng Nhật. Chuyện này được kể khắp Đông Nam Á, và tới nay vẫn còn tranh cãi.",
+     "camera": "Close shot on the desk",
+     "action": "Khai lays an old blank sepia sea chart under the green desk lamp, one finger resting on a curved coastline, his face lit from below",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "may_quay": "xuong"
+    },
+    {
+     "title": "Người tin câu chuyện",
+     "voiceover": "Một cụ ông ở Sài Gòn tin câu chuyện ấy. Năm 1993, cụ bắt đầu đào. Cụ kể đã thế chấp cả căn nhà để tìm vàng.",
+     "camera": "Medium shot from behind",
+     "action": "A thin elderly man seen only from behind, in a pale shirt and a wide cloth hat, his face never visible, stands on the thorny hill holding a shovel and looking at the bare slope",
+     "characters": [],
+     "location": "doi",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Nổ mìn phá đá",
+     "voiceover": "Cuối năm 1994, tỉnh ra lệnh dừng. Năm sau lại cho nổ mìn phá đá. Đến năm 1999, kế hoạch bị chấm dứt.",
+     "camera": "Wide shot of the slope",
+     "action": "A tall column of grey dust and broken rock rises from the top of the thorny hill, tiny distant workers seen from behind crouching far below",
+     "characters": [],
+     "location": "doi",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The dust column rises to twice its height above the hill top",
+      "The dust spreads sideways and hides the whole hill top behind a grey cloud"
+     ],
+     "may_quay": "rung"
+    },
+    {
+     "title": "Nắp hầm bí ẩn",
+     "voiceover": "Rồi năm 2000, có người báo đã thấy nắp hầm. Họ kể ở đó radio mất sóng, kim đồng hồ thì giật liên hồi.",
+     "camera": "Extreme close shot",
+     "action": "An old black portable radio with a bent antenna and a round steel pocket watch with a blank dial lie side by side on a flat grey rock slab half buried in the earth",
+     "characters": [],
+     "location": "doi",
+     "mood": "am-phu",
+     "motion": "The thin hand of the watch jumps a quarter turn to the left and the small red light of the radio goes out",
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Công an xác minh",
+     "voiceover": "Công an đi xác minh. Nhóm người lạ trên núi hóa ra là dân lượm đá. Chuyện radio và đồng hồ bị kết luận là không đáng tin.",
+     "camera": "Medium shot",
+     "action": "Khai sits at the desk and places a small plain grey stone on top of a stack of blurred newspaper cuttings, one eyebrow raised",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem"
+    },
+    {
+     "title": "Dải đất bất thường",
+     "voiceover": "Câu chuyện vẫn chưa chết. Năm 2010, nhóm tìm kiếm nói máy đo từ trường thấy một dải bất thường, dài một trăm mét.",
+     "camera": "High angle shot",
+     "action": "Two distant surveyors seen from behind walk in a line across the bare hill slope, one carrying a long thin metal survey pole, a faint long straight strip of darker earth running ahead of them",
+     "characters": [],
+     "location": "doi",
+     "mood": "am-phu",
+     "motion": "The long strip of earth ahead of the surveyors begins to glow with a faint cold blue light",
+     "may_quay": "len"
+    },
+    {
+     "title": "Hầm nhân tạo?",
+     "voiceover": "Một nơi khác được thuê đo còn báo có khối nhân tạo, sâu từ tám tới mười lăm mét. Đó là lời của nhóm tìm kiếm.",
+     "camera": "Wide shot of an imagined place",
+     "action": "The imagined sealed underground chamber lies in deep darkness, rows of closed wooden crates fading into black, one narrow beam of light falling from above",
+     "characters": [],
+     "location": "ham",
+     "mood": "am-phu",
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Năm trăm triệu ký quỹ",
+     "voiceover": "Năm 2011, tỉnh cho phép tìm thêm một lần nữa. Điều kiện là ký quỹ năm trăm triệu đồng, để sau này trả lại ngọn núi.",
+     "camera": "Close shot",
+     "action": "Khai holds a blurred official paper with a plain red round stamp mark under the green desk lamp and reads it closely",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem"
+    },
+    {
+     "title": "Một phép tính tại nhà",
+     "voiceover": "Nhưng có một phép tính ai cũng làm được tại nhà. Bốn nghìn tấn vàng, thật ra to chừng nào? Con số ấy sẽ làm bạn bất ngờ.",
+     "camera": "Close shot, facing the viewer",
+     "action": "Khai leans over the desk toward the viewer, holding a small plain brass cube between two fingers close to the lamp",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": "His eyes lift from the small cube and look straight at the viewer",
+     "may_quay": "day-vao"
+    }
+   ],
+   "khung_dong": 6
+  },
+  {
+   "arc": "Bài 2: Phép tính bốn nghìn tấn",
+   "youtube": {
+    "title": "4.000 tấn vàng núi Tàu: phép tính làm lộ lỗ hổng | Phần 2",
+    "text": "Bốn nghìn tấn vàng to chừng nào? Máy đo từ trường có tìm được vàng không? Hồ sơ núi Tàu còn lại những gì khi bỏ hết lời đồn?\n\nVì sao sau tất cả, người ta vẫn tin?"
+   },
+   "scenes": [
+    {
+     "title": "Một khối vuông sáu mét",
+     "voiceover": "Vàng rất nặng. Bốn nghìn tấn chỉ là một khối vuông, mỗi cạnh gần sáu mét. Cao chừng một căn nhà hai tầng.",
+     "camera": "Low angle wide shot",
+     "action": "Khai stands small at the foot of a perfectly square solid block of plain dull gold as tall as a two-storey house in the imagined underground chamber, looking up at its top edge",
+     "characters": [
+      "khai"
+     ],
+     "location": "ham",
+     "mood": "am-ap",
+     "may_quay": "len"
+    },
+    {
+     "title": "Nhiều hơn cả nước Đức",
+     "voiceover": "Nhưng bốn nghìn tấn nhiều hơn dự trữ vàng của nước Đức. Theo số liệu công bố, chỉ nước Mỹ giữ nhiều hơn thế.",
+     "camera": "Medium shot",
+     "action": "An old iron balance scale stands on a wooden crate, one pan holding a small model of a perfectly square solid block of plain dull gold as tall as a two-storey house, the other pan holding a few small gold bars and hanging higher",
+     "characters": [],
+     "location": "ham",
+     "mood": "dem",
+     "motion": "The pan with the gold block sinks lower and the pan with the small bars rises to the top"
+    },
+    {
+     "title": "Lỗ hổng đầu tiên",
+     "voiceover": "Một chuyến hàng lớn như vậy, mà các bài báo tôi đọc không dẫn được cuốn sổ nào ghi lại. Đó là lỗ hổng đầu tiên.",
+     "camera": "Close shot",
+     "action": "Khai opens an old thick ledger on the desk and finds only empty yellowed pages, the green lamp lighting his frowning face",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": "One empty page of the ledger lifts and turns over to the left, showing another empty page"
+    },
+    {
+     "title": "Vàng không hút nam châm",
+     "voiceover": "Còn dải từ trường bất thường? Vàng không hút nam châm. Máy chỉ cho biết đất đá ở đó khác xung quanh, không chỉ ra được vàng.",
+     "camera": "Extreme close shot on the desk",
+     "action": "A red horseshoe magnet stands between a heap of iron nails clinging to it on the left and a plain gold ring lying untouched on the right",
+     "characters": [],
+     "location": "ban",
+     "mood": "dem",
+     "motion": "Three more iron nails jump from the desk and stick to the left end of the magnet while the gold ring stays still",
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Ba nghìn mét vuông",
+     "voiceover": "Người ta đào khoảng ba nghìn mét vuông. Điểm cắm mốc chính dài hai mươi mét, rộng mười mét, sâu ba mét. Không có gì cả.",
+     "camera": "High angle wide shot",
+     "action": "Seen from above, a wide raw excavation pit cut into the dry thorny hill, with loose orange-brown earth piled on its edge, rectangular and empty, small wooden stakes with string around its edge, two tiny distant workers seen from behind leaning on their shovels",
+     "characters": [],
+     "location": "doi",
+     "mood": "dem",
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Bộ xương trong hang",
+     "voiceover": "Cụ ông từng kể trong hang có bộ xương người. Tổ giám sát, tuần nào cũng lên kiểm tra, nói chưa từng nghe chuyện đó.",
+     "camera": "Medium shot toward a cave mouth",
+     "action": "Khai points his small lamp into a narrow dark crack between two big rocks on the hill, and the light shows only bare stone",
+     "characters": [
+      "khai"
+     ],
+     "location": "doi",
+     "mood": "am-phu",
+     "motion": "The lamp beam moves from the left rock wall to the right and shows the crack is empty to its end",
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Ngày dừng lại",
+     "voiceover": "Giấy phép được gia hạn hai lần, tới hết năm 2014. Đầu năm 2015, cuộc tìm kiếm chính thức chấm dứt. Không có vàng.",
+     "camera": "Wide shot",
+     "action": "The thin elderly man in a pale shirt and a wide cloth hat, seen only from behind, his face never visible, walks away down the thorny hill at dusk, leaving a shovel standing upright in the earth",
+     "characters": [],
+     "location": "doi",
+     "mood": "hoi-tuong",
+     "motion": "The elderly man takes two steps further down the path and becomes smaller",
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Trả lại ngọn núi",
+     "voiceover": "Những cái hố trên núi được lấp lại. Vài năm sau, báo chí cho biết cụ ông đã qua đời. Nhưng lời đồn thì không.",
+     "camera": "Medium shot",
+     "action": "A long patch of freshly levelled earth lies between the thorny bushes on the hill, and small green shoots push up through it",
+     "characters": [],
+     "location": "doi",
+     "mood": "dem"
+    },
+    {
+     "title": "Lại có người trình báo",
+     "voiceover": "Tháng 3 năm 2016, một người khác tới xã trình báo. Lần này, vàng được cho là nằm gần bờ biển, cách núi chừng một cây số.",
+     "camera": "Wide shot on the shore",
+     "action": "A lone man seen only from behind, his face never visible, stands on the dark shore near the three old wells and points toward the sand",
+     "characters": [],
+     "location": "bien",
+     "mood": "am-phu",
+     "may_quay": "sang-trai"
+    },
+    {
+     "title": "Ba cái giếng cũ",
+     "voiceover": "Gần đó có ba cái giếng, bị đồn là cửa vào kho báu. Phóng viên tới nơi thì biết giếng đã có từ trước năm 1975.",
+     "camera": "High angle close shot",
+     "action": "Khai leans over the square stone rim of the nearest old well and lowers his small lamp into it, the light reflecting on still black water",
+     "characters": [
+      "khai"
+     ],
+     "location": "bien",
+     "mood": "am-phu",
+     "motion": [
+      "Small round ripples spread across the black water from the centre",
+      "The ripples stop and the water shows the clear reflection of his own lamp"
+     ],
+     "may_quay": "xuong"
+    },
+    {
+     "title": "Câu chuyện đổi chỗ",
+     "voiceover": "Năm 2024, lại có người xin tìm ba tấn vàng dưới sông Cà Ty, Phan Thiết. Mỗi lần kể, kho báu lại đổi chỗ một chút.",
+     "camera": "High angle close shot",
+     "action": "Khai moves a small brass pin across the old blank sepia sea chart on the desk, a thin red thread joining three earlier pins",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": "The red thread is pulled tight from the third pin to a new fourth pin under his fingers"
+    },
+    {
+     "title": "Điều còn lại",
+     "voiceover": "Sự thật tới giờ: có hố, có giấy phép, có tiền, không có vàng. Vậy vì sao người ta vẫn tin? Bạn nghĩ sao?",
+     "camera": "Medium shot facing the viewer",
+     "action": "Khai closes a thick file of blurred papers and rests both hands on it, his brass compass lying open on top, looking at the viewer",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": "The needle of the brass compass turns slowly from the left side to the right side",
+     "may_quay": "keo-ra"
+    }
+   ],
+   "khung_dong": 8
+  }
+ ]
+}

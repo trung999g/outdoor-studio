@@ -1,0 +1,480 @@
+{
+ "series": "nhaxac",
+ "name": "Bệnh viện huyện",
+ "title": "Đừng mở cửa nhà xác khi chuông reo ba hồi",
+ "title_highlight": "chuông reo ba hồi",
+ "niche": "Kinh dị nghề nghiệp ca đêm",
+ "summary": "Tâm là bảo vệ trực đêm ở bệnh viện huyện, nơi chuông nhà xác reo ba hồi lúc hai giờ mười và có một cô y tá đã chết giữ cửa thay người sống.",
+ "rules": [
+  "Chuông nhà xác reo ba hồi sau hai giờ sáng là tiếng gọi nhầm: đừng mở cửa, thổi còi ba tiếng.",
+  "Người đã bước qua cửa chỉ người sống gọi tên ba lần mới đón về được. Lộ ở bài 2."
+ ],
+ "cover": {
+  "characters": [
+   "tam",
+   "thu"
+  ],
+  "location": "hanhlang",
+  "action": "Tam stands in front facing the viewer, gripping the silver whistle at his chest; Thu stands behind his left shoulder looking at the viewer with calm eyes, her pale hand resting on his shoulder",
+  "mood": "am-phu"
+ },
+ "characters": [
+  {
+   "id": "tam",
+   "name": "Tâm",
+   "age": 29,
+   "role": "Nhân vật chính, bảo vệ trực đêm bệnh viện huyện",
+   "face": "square jaw, tired narrow dark eyes with shadows beneath, thick straight eyebrows, a thin scar through the left eyebrow, stubble on the chin",
+   "hair": "short messy black hair, slightly spiky",
+   "outfit": "a dark-grey security guard uniform shirt with a patch on the shoulder, black trousers, black boots, a flashlight at the belt",
+   "signature_prop": "a silver metal whistle hanging on a green cord around his neck"
+  },
+  {
+   "id": "tam20",
+   "name": "Tâm at twenty",
+   "age": 20,
+   "role": "Tâm chín năm trước, chỉ dùng cho hồi tưởng",
+   "same_face_as": "tam",
+   "face": "square jaw, frightened wide dark eyes, thick straight eyebrows, thin scar through the left eyebrow, smooth clean-shaven face",
+   "hair": "short neat black hair",
+   "outfit": "an oversized grey security shirt too big for him, black trousers, sandals",
+   "signature_prop": "a green cord around his neck with no whistle on it yet"
+  },
+  {
+   "id": "hanh",
+   "name": "Bà Hạnh",
+   "age": 58,
+   "role": "Bà lao công hiền lành, mẹ của một người đã mất",
+   "face": "round soft face, deep smile lines, gentle brown eyes, a mole on the right cheek",
+   "hair": "grey hair in a low bun covered by a faded blue headscarf",
+   "outfit": "a pale-green cleaner smock, black loose trousers, rubber sandals",
+   "signature_prop": "a small tin lunch bowl with a lid carried in both hands"
+  },
+  {
+   "id": "thu",
+   "name": "Y tá Thu",
+   "age": 26,
+   "role": "Hồn y tá giữ luật nhà xác, không phải kẻ gọi chuông",
+   "face": "pale oval face with no shadow under the eyes, calm dark eyes, a faint blue tint on the lips, thin eyebrows",
+   "hair": "black hair pinned up under a white nurse cap with a blue stripe",
+   "outfit": "an old-fashioned pale-blue nurse dress with a white apron, white stockings, white flat shoes",
+   "signature_prop": "a nurse watch pinned upside down on her chest with hands stopped at 2:10"
+  },
+  {
+   "id": "chusau",
+   "name": "Chú Sáu",
+   "age": 62,
+   "role": "Cha của Tâm, bảo vệ cũ",
+   "face": "weathered long face, deep wrinkles, grey stubble, kind heavy-lidded eyes",
+   "hair": "thin white hair combed back",
+   "outfit": "a faded cream cardigan over a plain shirt, brown trousers, house slippers",
+   "signature_prop": "a wooden walking stick with a small brass bicycle bell tied to the top"
+  }
+ ],
+ "locations": [
+  {
+   "id": "chotruc",
+   "name": "Chốt trực cổng",
+   "look": "a small guard booth at a rural hospital gate at night, a wooden desk with a green desk lamp and a red wall bell on the left, a window facing the dark yard on the right, a rusty iron gate outside, a yellow bulb above the door"
+  },
+  {
+   "id": "hanhlang",
+   "name": "Hành lang nhà xác",
+   "look": "a long narrow hospital corridor leading to the morgue at night, peeling pale-green walls, a row of flickering fluorescent tubes on the ceiling, a wet cracked tile floor, a steel double door at the far end with a red bell button on the right wall"
+  },
+  {
+   "id": "nhaxac",
+   "name": "Trong nhà xác",
+   "look": "the inside of a small morgue, a steel wall of numbered cold drawers on the left, a tiled floor with a drain, one bare bulb hanging from the ceiling, drawer number 7 in the middle of the wall with a handwritten card, cold white breath in the air"
+  },
+  {
+   "id": "phongbenh",
+   "name": "Phòng bệnh",
+   "look": "a small hospital ward with one iron bed under a mosquito net, a white sheet, a window with a blue curtain on the right, a bedside table on the left with a glass of water, soft grey dawn light"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Ba hồi chuông",
+   "scenes": [
+    {
+     "title": "Chuông reo năm hai mươi",
+     "voiceover": "Năm hai mươi tuổi, tôi trực thay cha ở bệnh viện huyện. Hai giờ mười sáng, chuông nhà xác reo ba hồi.",
+     "camera": "Medium shot from the doorway of the booth",
+     "action": "Tam20 sits rigid at the desk staring at the red wall bell that is swinging",
+     "characters": [
+      "tam20"
+     ],
+     "location": "chotruc",
+     "mood": "dem",
+     "label": "02:10",
+     "motion": "The bell swings hard and his shoulders jump"
+    },
+    {
+     "title": "Cánh cửa thép",
+     "voiceover": "Tôi cầm đèn pin đi dọc hành lang. Cánh cửa nhà xác hé ra, hơi lạnh phả vào mặt.",
+     "camera": "Low angle from behind Tam20 looking down the corridor",
+     "action": "Tam20 walks slowly with a flashlight toward the steel double door that stands slightly open, white mist leaking out",
+     "characters": [
+      "tam20"
+     ],
+     "location": "hanhlang",
+     "mood": "dem"
+    },
+    {
+     "title": "Bàn tay trong khe cửa",
+     "voiceover": "Có một bàn tay xanh xám thò ra, nắm cổ tay tôi kéo vào. Tôi hét không thành tiếng.",
+     "camera": "Close-up on the door gap",
+     "action": "A grey-blue hand reaches out of the door gap and grips Tam20's wrist; he pulls back with his mouth open",
+     "characters": [
+      "tam20"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "The grey hand tightens and drags his wrist an inch toward the dark"
+    },
+    {
+     "title": "Y tá áo xanh",
+     "voiceover": "Rồi một bàn tay khác đặt lên vai tôi. Cô y tá áo xanh đứng sau lưng, bàn tay kia buông ra.",
+     "camera": "Medium two-shot over Tam20's shoulder",
+     "action": "Thu stands behind Tam20 resting a pale hand on his shoulder while the grey hand slips back into the gap",
+     "characters": [
+      "tam20",
+      "thu"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Lời dặn",
+     "voiceover": "Cô đeo vào cổ tôi chiếc còi bạc. Cô nói: ba hồi chuông là tiếng gọi nhầm, đừng mở cửa, hãy thổi còi ba tiếng.",
+     "camera": "Close medium shot from the front",
+     "action": "Thu hangs a silver whistle on a green cord around Tam20's neck with both hands, her lips moving",
+     "characters": [
+      "tam20",
+      "thu"
+     ],
+     "location": "hanhlang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Chín năm sau",
+     "voiceover": "Giờ tôi hai mươi chín, vẫn trực đêm ở bệnh viện này. Chiếc còi chưa bao giờ rời cổ tôi.",
+     "camera": "Wide shot from outside the booth window",
+     "action": "Tam sits at the desk under the green lamp, one hand resting on the whistle at his chest",
+     "characters": [
+      "tam"
+     ],
+     "location": "chotruc",
+     "mood": "am-phu",
+     "label": "9 năm sau"
+    },
+    {
+     "title": "Bát chè của bà Hạnh",
+     "voiceover": "Bà Hạnh lao công hay mang chè sang cho tôi. Bà là người hiền nhất tôi từng gặp ở bệnh viện này.",
+     "camera": "Medium two-shot from the side",
+     "action": "Hanh holds out the lidded tin bowl with both hands, smiling; Tam takes it with a grateful nod",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "chotruc",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Chuông ba hồi",
+     "voiceover": "Hai giờ mười, chuông lại reo ba hồi. Tôi đứng dậy, tay nắm chặt còi.",
+     "camera": "Medium shot from the booth corner",
+     "action": "Tam stands up fast, knocking the chair back, staring at the red bell shaking on the wall, whistle gripped in his fist",
+     "characters": [
+      "tam"
+     ],
+     "location": "chotruc",
+     "mood": "dem",
+     "label": "02:10"
+    },
+    {
+     "title": "Tiếng con gọi",
+     "voiceover": "Bà Hạnh run run nói: tôi nghe tiếng thằng Út gọi mẹ ơi trong nhà xác. Nó mất ở đó mười năm rồi.",
+     "camera": "Close-up two-shot",
+     "action": "Hanh clutches her tin bowl against her chest with tears running down her cheeks while Tam shakes his head",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Tôi nói không",
+     "voiceover": "Tôi giữ tay bà lại. Tôi bảo bà đó không phải con bà, đó là cái bẫy.",
+     "camera": "Medium shot from the side",
+     "action": "Tam holds Hanh's forearm firmly, his face stern, while she looks toward the steel door",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem"
+    },
+    {
+     "title": "Tôi mềm lòng",
+     "voiceover": "Nhưng nhìn bà khóc, tôi mềm lòng. Tôi quay đi một giây, và bà đã bước tới đẩy cánh cửa.",
+     "camera": "Wide shot down the corridor",
+     "action": "Tam turns his face away with shut eyes while Hanh pushes the steel door open and steps into the white mist",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Hanh's silhouette steps through the doorway and the mist swallows her legs"
+    },
+    {
+     "title": "Cô Thu hiện ra",
+     "voiceover": "Thu xuất hiện giữa cửa, chặn tôi lại. Cô nói: luật không dùng để cấm, luật dùng để giữ người ta.",
+     "camera": "Medium shot from the corridor",
+     "action": "Thu stands in the doorway with one arm stretched across it blocking Tam, her calm eyes fixed on him",
+     "characters": [
+      "tam",
+      "thu"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Kỳ hạn bảy đêm",
+     "voiceover": "Bà đã bước qua rồi. Cô nói tôi có bảy đêm để đón bà về, nếu không bà ở lại luôn.",
+     "camera": "Close-up on Thu's chest",
+     "action": "Thu points to the upside-down nurse watch on her chest, its hands stopped at 2:10, her other hand raised with seven fingers",
+     "characters": [
+      "tam",
+      "thu"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu",
+     "label": "7 đêm"
+    },
+    {
+     "title": "Mái tóc bạc",
+     "voiceover": "Sáng hôm sau, bà Hạnh nằm trên giường bệnh, tóc bạc trắng chỉ sau một đêm. Bà không tỉnh.",
+     "camera": "High angle from the foot of the bed",
+     "action": "Hanh lies unconscious in the iron bed with fully white hair on the pillow, Tam stands at the bedside gripping the bed rail",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "phongbenh",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Ngăn số bảy",
+     "voiceover": "Tôi lục sổ nhà xác. Ngăn số bảy ghi tên Nguyễn Thị Thu, y tá, mất năm một chín chín chín. Cô ấy chưa từng gọi chuông.",
+     "camera": "Close-up top-down on the log book",
+     "action": "Tam holds an old morgue log open under a flashlight; the line for drawer 7 reads Nguyen Thi Thu, nurse, with the year 1999, and a blue-tinted hand rests on the page edge",
+     "characters": [
+      "tam"
+     ],
+     "location": "nhaxac",
+     "mood": "am-phu",
+     "label": "Ngăn số 7"
+    }
+   ],
+   "youtube": {
+    "title": "Đừng mở cửa nhà xác khi chuông reo ba hồi | Tập 1",
+    "text": "“Chuông nhà xác reo ba hồi sau hai giờ sáng là tiếng gọi nhầm. Đừng mở cửa. Thổi còi ba tiếng.”\n\nTâm trực đêm bệnh viện huyện chín năm. Một đêm, bà lao công hiền nhất viện nghe thấy tiếng con mình gọi.\n\nNếu nghe tiếng người thân đã mất gọi sau cánh cửa, bạn có mở không?"
+   }
+  },
+  {
+   "arc": "Bài 2: Ngăn số bảy",
+   "scenes": [
+    {
+     "title": "Cuốn sổ năm 1999",
+     "voiceover": "Trang cuối của cuốn sổ có chữ viết tay của cha tôi. Cha tôi từng trực đêm đó, năm một chín chín chín.",
+     "camera": "Top-down close-up",
+     "action": "Tam reads the last page of the old morgue log; a line in blue ink signed Sau, the guard, is underlined",
+     "characters": [
+      "tam"
+     ],
+     "location": "nhaxac",
+     "mood": "hoi-tuong",
+     "label": "1999"
+    },
+    {
+     "title": "Cha kể",
+     "voiceover": "Tôi gọi điện về hỏi. Cha im rất lâu, rồi nói ông đã mở cửa vì nghe tiếng gọi tên mình.",
+     "camera": "Medium shot from the front",
+     "action": "Chusau sits on a stool holding an old phone to his ear, his heavy eyes closed in shame, the wooden stick across his knees",
+     "characters": [
+      "chusau"
+     ],
+     "location": "phongbenh",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Người chết thay",
+     "voiceover": "Cô Thu lao vào cứu cha tôi và bị cánh cửa đóng lại. Từ đó cô giữ cửa thay những người như ông.",
+     "camera": "Wide shot from inside the morgue",
+     "action": "Thu pushes Chusau out through the steel door with both hands as the door slams toward her; Chusau falls onto the corridor floor",
+     "characters": [
+      "chusau",
+      "thu"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "The steel door slams shut across Thu's pale outstretched arm"
+    },
+    {
+     "title": "Cái giá của cha",
+     "voiceover": "Cha tôi đã hứa với cô sẽ không để ai gọi nhầm nữa. Ông gửi lại cái còi, và gửi cả tôi.",
+     "camera": "Close-up from the side",
+     "action": "Chusau presses the silver whistle into Tam's palm and closes his son's fingers around it",
+     "characters": [
+      "chusau",
+      "tam"
+     ],
+     "location": "chotruc",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Đêm thứ sáu",
+     "voiceover": "Đến đêm thứ sáu, tóc bà Hạnh bạc thêm, hơi thở chậm lại. Tôi hỏi Thu có cách nào đón bà về không.",
+     "camera": "Medium two-shot from the doorway",
+     "action": "Tam leans over Hanh's bed, holding her limp hand; Thu stands at the foot of the bed with calm eyes",
+     "characters": [
+      "tam",
+      "hanh",
+      "thu"
+     ],
+     "location": "phongbenh",
+     "mood": "hoi-tuong",
+     "label": "Đêm thứ 6"
+    },
+    {
+     "title": "Việc chỉ người sống làm được",
+     "voiceover": "Thu nói người chết không gọi được người sống. Chỉ người sống mới gọi được tên bà về, ba lần, bằng giọng của mình.",
+     "camera": "Close-up on Thu from the front",
+     "action": "Thu holds up three pale fingers, her lips parted mid-sentence, her eyes steady on Tam",
+     "characters": [
+      "tam",
+      "thu"
+     ],
+     "location": "phongbenh",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Đêm cuối cùng",
+     "voiceover": "Đêm thứ bảy, tôi đi một mình dọc hành lang nhà xác. Hai giờ mười, những tiếng gọi bắt đầu.",
+     "camera": "Long shot from behind Tam",
+     "action": "Tam walks alone down the long corridor toward the steel door, flashlight beam trembling on the wet floor",
+     "characters": [
+      "tam"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "label": "02:10"
+    },
+    {
+     "title": "Trăm tiếng gọi",
+     "voiceover": "Hàng trăm giọng gọi tên tôi từ sau cánh cửa. Có cả giọng cha, giọng mẹ, giọng của chính tôi.",
+     "camera": "Close-up on Tam's face",
+     "action": "Tam stands with his hands clamped over his ears and his eyes wide, mist curling around his head",
+     "characters": [
+      "tam"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Tam's eyes dart sideways toward the door as the mist thickens around his face"
+    },
+    {
+     "title": "Ba tiếng còi",
+     "voiceover": "Tôi thổi còi ba tiếng thật dài. Cả hành lang im bặt, chỉ còn tiếng nước nhỏ giọt trên nền gạch.",
+     "camera": "Medium shot from the front",
+     "action": "Tam blows the silver whistle with his cheeks puffed and his eyes shut, the flickering lights going still behind him",
+     "characters": [
+      "tam"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Gọi tên bà",
+     "voiceover": "Tôi bước vào nhà xác, nhìn ngăn số bảy và gọi: bà Hạnh, bà Hạnh, bà Hạnh ơi, con đến đón bà đây.",
+     "camera": "Over-the-shoulder shot toward the drawers",
+     "action": "Tam stands before the steel drawer wall with one hand stretched toward drawer 7, calling with an open mouth",
+     "characters": [
+      "tam"
+     ],
+     "location": "nhaxac",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Bàn tay bà",
+     "voiceover": "Một bàn tay gầy thò ra từ làn sương, nắm lấy tay tôi. Bàn tay ấm, và bà đang thở.",
+     "camera": "Close-up on joined hands",
+     "action": "Hanh's thin warm hand emerges from white mist and clasps Tam's hand, a mole visible on her cheek in the background",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "nhaxac",
+     "mood": "am-ap",
+     "motion": "Her fingers close around his and the mist peels away from her wrist"
+    },
+    {
+     "title": "Bà tỉnh dậy",
+     "voiceover": "Sáng ra, bà Hạnh mở mắt. Tóc bà vẫn bạc, nhưng bà nhận ra tôi và hỏi chè đã nguội chưa.",
+     "camera": "Medium shot from the bedside",
+     "action": "Hanh sits up in bed with white hair, smiling weakly and holding out the tin bowl to Tam, who laughs with wet eyes",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "phongbenh",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Lời chào của Thu",
+     "voiceover": "Thu đứng ở cuối hành lang, đồng hồ trên ngực vẫn dừng ở hai giờ mười. Cô khẽ cúi đầu cảm ơn tôi.",
+     "camera": "Wide shot down the corridor in dawn light",
+     "action": "Thu stands at the far end of the corridor, bowing her head slightly toward Tam, pale dawn light on her white cap",
+     "characters": [
+      "tam",
+      "thu"
+     ],
+     "location": "hanhlang",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Ngăn trống",
+     "voiceover": "Cô tan vào ánh sáng sớm. Ngăn số bảy mở ra, bên trong trống rỗng, chỉ còn cái đồng hồ nhỏ.",
+     "camera": "Close-up on the open drawer",
+     "action": "Drawer 7 slides open empty with only a small upside-down nurse watch lying on the steel, soft white light inside",
+     "characters": [
+      "tam"
+     ],
+     "location": "nhaxac",
+     "mood": "hoi-tuong",
+     "label": "Ngăn số 7"
+    },
+    {
+     "title": "Chuông bốn hồi",
+     "voiceover": "Đêm sau, chuông nhà xác reo. Không phải ba hồi. Bốn hồi, và cánh cửa đã tự mở sẵn.",
+     "camera": "Medium shot from the booth corner",
+     "action": "Tam sits at the desk with the whistle in his hand, staring at the red bell ringing while behind the window a far steel door stands open in the yard",
+     "characters": [
+      "tam"
+     ],
+     "location": "chotruc",
+     "mood": "dem",
+     "label": "4 hồi",
+     "motion": "The red bell shakes and the far door in the window opens wider"
+    }
+   ],
+   "youtube": {
+    "title": "Ngăn số bảy và tiếng chuông thứ tư | Tập 2",
+    "text": "Cha của Tâm từng mở cánh cửa nhà xác năm 1999. Có người đã chết thay ông.\n\nChỉ người sống mới gọi được người sống về.\n\nVì sao hôm nay chuông reo bốn hồi?"
+   }
+  }
+ ]
+}

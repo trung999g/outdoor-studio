@@ -1,0 +1,532 @@
+{
+ "series": "ao-phoi-dem",
+ "name": "Chiếc Áo Phơi Đêm",
+ "niche": "Luật cấm trong sinh hoạt",
+ "title": "Đừng phơi áo qua đêm, có người mặc thử",
+ "title_highlight": "có người mặc thử",
+ "summary": "Nhi giữ tiệm sửa đồ ở xóm biển, nơi ngoại cấm phơi áo qua đêm vì có người mặc thử. Cô phá luật đúng một lần với chiếc áo cưới của anh Phúc, và chỉ còn ba đêm sương để tìm ra người mặc thử áo đang tìm chiếc áo nào.",
+ "rules": [
+  "Trời tối phải gom đồ vào: áo phơi qua đêm sẽ có người mặc thử.",
+  "Áo có thêu tên trong cổ thì không ai mượn được. Đây cũng là cách giải ở bài 2.",
+  "Hai người mặc chung một áo thì sau ba đêm sương phải đi chung một đường."
+ ],
+ "cover": {
+  "characters": [
+   "nhi",
+   "khiem"
+  ],
+  "location": "san",
+  "mood": "am-phu",
+  "action": "Nhi stands in the foreground on the left looking back over her shoulder in fear, holding a wooden clothes peg, while behind her on the right Khiem stands under the clothesline with his head bowed, buttoning a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern that he has put on over his grey undershirt",
+  "changes": {
+   "khiem": [
+    "a faded grey crew-neck undershirt",
+    "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern, worn over a grey undershirt,"
+   ]
+  }
+ },
+ "characters": [
+  {
+   "id": "nhi",
+   "name": "Nhi",
+   "age": 27,
+   "role": "Chủ tiệm sửa đồ ở xóm biển, người kể chuyện",
+   "que_quan": "Bà Rịa, miền Nam",
+   "face": "heart-shaped face, long dark brown eyes, soft straight eyebrows, a small mole under the left eye, a small rounded nose",
+   "hair": "long black hair in one loose low braid with wisps over the forehead",
+   "outfit": "a mustard yellow button blouse with sleeves rolled to the elbows, dark brown loose trousers, flat sandals",
+   "signature_prop": "a yellow cloth measuring tape hanging around her neck",
+   "voice": "Nữ Nam Bộ, 25-30 tuổi, giọng ấm, kể chậm"
+  },
+  {
+   "id": "nhi18",
+   "name": "Nhi năm mười tám tuổi",
+   "age": 18,
+   "same_face_as": "nhi",
+   "role": "Nhi trong đêm bão chín năm trước",
+   "que_quan": "Bà Rịa, miền Nam",
+   "face": "younger heart-shaped face with fuller cheeks, long dark brown frightened eyes, soft straight eyebrows, a small mole under the left eye, a small rounded nose",
+   "hair": "wet black hair cut at the shoulders, loose strands on the cheeks",
+   "outfit": "a thick dark green sweater and long black trousers",
+   "signature_prop": "a red yarn cord tied around the neck with a tiny silver thimble",
+   "voice": "Nữ Nam Bộ, 18 tuổi, giọng hoảng"
+  },
+  {
+   "id": "khiem",
+   "name": "Cậu Khiêm",
+   "age": 25,
+   "role": "Người mặc thử áo, con trai ngoại, đi biển ba mươi năm trước không về",
+   "que_quan": "Bà Rịa, miền Nam",
+   "face": "pale long gentle face, large sorrowful grey-brown eyes, straight thick eyebrows, bluish lips, a small dent in the chin",
+   "hair": "wet wavy black hair falling to the eyebrows and over the ears",
+   "outfit": "a faded grey crew-neck undershirt and rolled-up dark blue fisherman trousers, barefoot",
+   "signature_prop": "a small brass fish hook pendant on a short cord around the neck",
+   "voice": "Nam Nam Bộ, 25 tuổi, giọng nhỏ, buồn"
+  },
+  {
+   "id": "ngoai",
+   "name": "Ngoại Tư",
+   "age": 76,
+   "role": "Bà ngoại của Nhi, thợ may, giấu chiếc áo may dở suốt ba mươi năm",
+   "que_quan": "Bà Rịa, miền Nam",
+   "face": "small round wrinkled face, kind deep-set dark eyes, thin grey eyebrows, sunken cheeks",
+   "hair": "silver white hair combed back into a small neat bun",
+   "outfit": "a dark purple traditional southern button blouse with long sleeves and black silk trousers",
+   "signature_prop": "one dark wooden button hanging on a black cord around her neck",
+   "voice": "Nữ Nam Bộ, trên 70 tuổi, giọng run, hiền"
+  },
+  {
+   "id": "phuc",
+   "name": "Anh Phúc",
+   "age": 31,
+   "role": "Tài xế xe ôm hiền lành, chú rể mặc nhầm chiếc áo đã có người mặc thử",
+   "que_quan": "Bà Rịa, miền Nam",
+   "face": "broad friendly tanned face, round warm eyes, thick short eyebrows, a wide nose, faint dimples",
+   "hair": "short neat black hair parted on the right",
+   "outfit": "a light blue open jacket over a plain grey t-shirt and dark grey trousers",
+   "signature_prop": "a small round jade pendant on a brown cord around the neck",
+   "voice": "Nam Nam Bộ, 30 tuổi, giọng hiền, hơi khàn"
+  }
+ ],
+ "locations": [
+  {
+   "id": "san",
+   "name": "Sân sau nhìn ra biển",
+   "look": "a small cement back yard behind an old house by the sea at night, one long clothesline tied between a wooden post on the left and a rusty iron pole on the right, a low mossy stone sea wall at the back with the dark sea and a faint moon beyond it, a green wooden back door of the house at the left edge, one weak yellow bulb above the door"
+  },
+  {
+   "id": "san-bao",
+   "name": "Sân sau đêm bão chín năm trước",
+   "look": "the same small cement back yard by the sea during a night storm, the long clothesline between a wooden post on the left and a rusty iron pole on the right whipping in the wind with a few dark clothes on it, the low stone sea wall at the back with huge black waves and white spray behind it, heavy slanting rain, cold blue lightning light"
+  },
+  {
+   "id": "tiem",
+   "name": "Tiệm sửa đồ của ngoại",
+   "look": "a narrow old tailor shop, an old black cast-iron sewing machine on a wooden table in the middle with a brass desk lamp on its right, shelves of folded fabric and thread spools on the left wall, a wooden counter in front, a green wooden back door in the rear wall, warm dim lamp light"
+  },
+  {
+   "id": "buong",
+   "name": "Buồng của ngoại",
+   "look": "a small old bedroom at night, a dark wooden plank bed on the right with a folded blanket, a large carved wooden chest open on the floor on the left, an oil lamp on a stool beside it giving orange light, a small window with wooden shutters on the back wall"
+  },
+  {
+   "id": "dam-cuoi",
+   "name": "Sân nhà đám cưới",
+   "look": "a small sunny courtyard of a modest village house on a wedding day, red paper decorations without any writing hanging from a blue awning above, round tables with red cloths on the right, a pale plain plaster wall on the left, potted yellow flowers by the door at the back, hazy morning sunlight"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Người mặc thử",
+   "khung_dong": 4,
+   "youtube": {
+    "title": "Đừng phơi áo qua đêm, sáng ra cúc áo đã cài kín | Truyện ma xóm biển",
+    "text": "Sáng ra chiếc áo phơi qua đêm vẫn còn ấm, năm chiếc cúc cài kín tới cổ, mà bên trong không có ai. Nhi phá lời ngoại dặn đúng một lần, và chú rể hiền nhất xóm chỉ còn ba đêm sương.\n\nNhà bạn có kiêng phơi đồ qua đêm không: có hay không?"
+   },
+   "scenes": [
+    {
+     "title": "Chiếc áo còn ấm",
+     "voiceover": "Sáng ra, chiếc áo tôi phơi đêm qua vẫn còn ấm. Năm chiếc cúc cài kín tới cổ. Mà bên trong không có ai.",
+     "camera": "Medium close shot",
+     "action": "Nhi stands at the clothesline at blue dawn pressing one palm against a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern, which hangs fully buttoned and puffed out in the shape of a chest, as if someone invisible were still inside it",
+     "characters": [
+      "nhi"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": "the empty chest of the white shirt sinks flat under her palm",
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Đêm bão năm đó",
+     "voiceover": "Chín năm trước, tôi mười tám tuổi. Giữa đêm bão, tôi chạy ra sân sau gom đồ. Một con sóng trùm qua bờ kè.",
+     "camera": "Wide shot",
+     "action": "Young Nhi reaches for flapping clothes on the line in the storm while a tall dark wave rises over the low sea wall behind her",
+     "characters": [
+      "nhi18"
+     ],
+     "location": "san-bao",
+     "mood": "hoi-tuong",
+     "may_quay": "rung"
+    },
+    {
+     "title": "Ống tay áo trống",
+     "voiceover": "Sóng kéo tôi ra mép kè. Rồi có thứ gì nắm chặt cổ tay tôi. Một ống tay áo ướt sũng, bên trong trống không.",
+     "camera": "Close shot from above the sea wall",
+     "action": "Young Nhi hangs on the outer side of the low sea wall, one arm stretched up, her wrist wrapped tightly by the long empty sleeve of a soaked cream linen shirt coming down from above, dark waves below her",
+     "characters": [
+      "nhi18"
+     ],
+     "location": "san-bao",
+     "mood": "hoi-tuong",
+     "motion": "the empty cream sleeve tightens one more turn around her wrist",
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Lời ngoại dặn",
+     "voiceover": "Ngoại lau tóc cho tôi, tay ngoại run. “Trời tối là phải gom đồ vô. Áo phơi qua đêm, có người mặc thử đó con.”",
+     "camera": "Medium two-shot",
+     "action": "Ngoai Tu dries young Nhi's wet hair with a towel inside the tailor shop, looking past her toward the dark back door",
+     "characters": [
+      "ngoai",
+      "nhi18"
+     ],
+     "location": "tiem",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Tiệm sửa đồ",
+     "voiceover": "Giờ tôi hai mươi bảy tuổi, giữ tiệm sửa đồ của ngoại. Áo nào ngoại cũng thêu tên chủ vào trong cổ. “Áo có tên thì không ai mượn được.”",
+     "camera": "Medium shot",
+     "action": "Nhi sits at the old black sewing machine stitching the inside of a shirt collar with red thread, Ngoai Tu standing beside her and pointing at the collar",
+     "characters": [
+      "nhi",
+      "ngoai"
+     ],
+     "location": "tiem",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Anh Phúc",
+     "voiceover": "Anh Phúc chạy xe ôm đầu hẻm, hiền nhất xóm. Mai anh cưới vợ. Anh đem chiếc áo trắng mượn tới nhờ tôi giặt, sửa gấp.",
+     "camera": "Medium two-shot across the counter",
+     "action": "Phuc smiles shyly and hands a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern, neatly folded, across the shop counter to Nhi",
+     "characters": [
+      "phuc",
+      "nhi"
+     ],
+     "location": "tiem",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Một đêm thôi",
+     "voiceover": "Mười một giờ đêm áo vẫn còn ướt. Tôi nghĩ một đêm thôi, chắc không sao. Tôi quên cả thêu tên.",
+     "camera": "Medium shot from behind",
+     "action": "Nhi clips a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern onto the empty clothesline at night, glancing over her shoulder at the dark sea wall",
+     "characters": [
+      "nhi"
+     ],
+     "location": "san",
+     "mood": "dem",
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Người mặc thử",
+     "voiceover": "Hai giờ sáng, tôi nhìn qua khe cửa. Có một người đứng quay lưng dưới dây phơi. Anh ta đang cài từng chiếc cúc.",
+     "camera": "Shot through the narrow gap of the back door",
+     "action": "Seen through a half-open wooden door from inside the dark house, Khiem stands with his back to the viewer under the clothesline, putting a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern on over his grey undershirt, his head bowed over the buttons, a dark puddle of sea water around his bare feet",
+     "characters": [
+      "khiem"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "his head lifts slowly until he is looking straight ahead at the sea",
+      "his head turns to the left until one pale eye looks back at the viewer"
+     ],
+     "may_quay": "dung-yen",
+     "changes": {
+      "khiem": [
+       "a faded grey crew-neck undershirt",
+       "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern, worn over a grey undershirt,"
+      ]
+     }
+    },
+    {
+     "title": "Ngày cưới",
+     "voiceover": "Sáng tôi sợ quá, không dám nói. Anh Phúc mặc áo vào, khen ấm. Giữa đám cưới, hơi thở anh bay ra thành khói trắng.",
+     "camera": "Medium shot",
+     "action": "At his small wedding Phuc stands under the red paper decorations wearing a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern instead of his jacket, white frosty breath coming out of his mouth while sunlight falls behind him, Nhi watching him in alarm from the side",
+     "characters": [
+      "phuc",
+      "nhi"
+     ],
+     "location": "dam-cuoi",
+     "mood": "am-ap",
+     "motion": "a longer cloud of white breath drifts out of his mouth to the right",
+     "changes": {
+      "phuc": [
+       "a light blue open jacket over a plain grey t-shirt",
+       "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern"
+      ]
+     }
+    },
+    {
+     "title": "Cái bóng cài cúc",
+     "voiceover": "Tay anh lạnh như nước biển. Dưới nắng, tay anh buông thõng. Nhưng cái bóng của anh vẫn đang chậm rãi cài cúc cổ.",
+     "camera": "Low wide shot",
+     "action": "Phuc stands in the sunlit courtyard with both arms hanging straight down at his sides, while his long dark shadow on the pale wall beside him holds both hands up at its collar",
+     "characters": [
+      "phuc"
+     ],
+     "location": "dam-cuoi",
+     "mood": "am-phu",
+     "may_quay": "sang-phai",
+     "changes": {
+      "phuc": [
+       "a light blue open jacket over a plain grey t-shirt",
+       "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern"
+      ]
+     }
+    },
+    {
+     "title": "Ba đêm sương",
+     "voiceover": "Đêm đó tôi ra sân chờ. Người kia hiện ra bên dây phơi. “Áo không có tên, tôi tưởng của tôi. Ba đêm sương nữa, anh ấy theo tôi ra biển.”",
+     "camera": "Medium two-shot",
+     "action": "Nhi faces Khiem across the empty clothesline at night, he stands still with sea water dripping from his hair and his open hands held out to show they are empty",
+     "characters": [
+      "nhi",
+      "khiem"
+     ],
+     "location": "san",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Người giữ luật",
+     "voiceover": "“Tôi đâu muốn lấy ai. Nhưng hai người mặc chung một áo thì phải đi chung một đường.” Mắt anh ta buồn như trẻ lạc.",
+     "camera": "Close shot",
+     "action": "Khiem looks at the viewer with wet sorrowful eyes, one hand touching the bare base of his throat where a collar button should be",
+     "characters": [
+      "khiem"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Bức hình trong rương",
+     "voiceover": "Tôi lục rương của ngoại tìm cách cứu. Dưới đáy có tấm hình cũ. Người trong hình chính là người mặc thử áo. Phía sau ghi: con trai của má.",
+     "camera": "Close shot",
+     "action": "Nhi kneels by the open wooden chest holding up a small faded portrait photograph of the young man Khiem smiling, her eyes wide, her other hand over her mouth",
+     "characters": [
+      "nhi"
+     ],
+     "location": "buong",
+     "mood": "am-phu",
+     "may_quay": "day-vao"
+    }
+   ]
+  },
+  {
+   "arc": "Bài 2: Chiếc cúc thứ năm",
+   "khung_dong": 5,
+   "youtube": {
+    "title": "Ba mươi năm đi tìm chiếc áo má may dở | Truyện ma xóm biển",
+    "text": "Đêm nào cậu cũng về thử từng chiếc áo trên dây phơi. Muốn cứu anh Phúc, Nhi phải may xong chiếc áo mà ngoại giấu suốt ba mươi năm, trước đêm sương thứ ba.\n\nNếu sáng ra có chiếc áo lạ thêu tên bạn, bạn mặc thử hay đem đốt?"
+   },
+   "scenes": [
+    {
+     "title": "Cậu Khiêm",
+     "voiceover": "“Cậu Khiêm là anh của má con.” Ngoại ôm tấm hình. “Ba mươi năm trước nó đi biển, hẹn ngoại sáng về mặc áo mới.”",
+     "camera": "Medium two-shot",
+     "action": "Ngoai Tu sits on the edge of the wooden bed pressing a small faded photograph to her chest, Nhi kneeling in front of her and holding her knee",
+     "characters": [
+      "ngoai",
+      "nhi"
+     ],
+     "location": "buong",
+     "mood": "dem"
+    },
+    {
+     "title": "Chiếc áo may dở",
+     "voiceover": "Ngoại lấy ra chiếc áo may dở. Thiếu đúng một chiếc cúc cổ. “May xong là phải cúng cho nó. Ngoại không chịu tin nó chết.”",
+     "camera": "Close shot",
+     "action": "Ngoai Tu holds up an old cream linen long-sleeve shirt with a round stand collar, four dark wooden buttons and one empty buttonhole at the top with trembling hands in the lamp light above the open chest",
+     "characters": [
+      "ngoai"
+     ],
+     "location": "buong",
+     "mood": "dem",
+     "may_quay": "len"
+    },
+    {
+     "title": "Ba mươi năm đi tìm",
+     "voiceover": "Vậy là ba mươi năm nay, đêm nào cậu cũng về. Cậu thử từng chiếc áo trên dây phơi, tìm chiếc má may cho mình.",
+     "camera": "Wide shot",
+     "action": "Khiem walks slowly along a long clothesline full of plain shirts at night, lifting one empty sleeve with his fingertips and looking at it closely",
+     "characters": [
+      "khiem"
+     ],
+     "location": "san",
+     "mood": "hoi-tuong",
+     "motion": "the shirt sleeve slips down out of his fingertips",
+     "may_quay": "sang-trai"
+    },
+    {
+     "title": "Đêm thứ hai",
+     "voiceover": "Đêm thứ hai, anh Phúc không cài được cúc áo nữa. Tóc anh nhỏ nước mặn xuống nền nhà. Anh hỏi tôi sao nghe tiếng sóng hoài.",
+     "camera": "Medium shot",
+     "action": "Phuc sits hunched on a chair in the tailor shop at night wearing a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern, hair dripping, a small puddle around his feet, staring at nothing while Nhi wraps a blanket around his shoulders",
+     "characters": [
+      "phuc",
+      "nhi"
+     ],
+     "location": "tiem",
+     "mood": "am-phu",
+     "motion": "a drop of water falls from his hair onto the back of his hand",
+     "changes": {
+      "phuc": [
+       "a light blue open jacket over a plain grey t-shirt",
+       "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern"
+      ]
+     }
+    },
+    {
+     "title": "Áo có tên",
+     "voiceover": "Tôi nhớ lời ngoại: áo có tên thì không ai mượn được. Vậy áo có tên cậu thì cậu khỏi phải mượn của ai nữa.",
+     "camera": "Close shot",
+     "action": "Nhi looks up from the sewing machine with sudden resolve, a needle with red thread raised between her fingers, the lamp lighting half of her face",
+     "characters": [
+      "nhi"
+     ],
+     "location": "tiem",
+     "mood": "dem",
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Chiếc cúc cuối",
+     "voiceover": "Chỉ bà mới có chiếc cúc gỗ thứ năm. Ngoại đeo nó trên cổ suốt ba mươi năm. Ngoại tháo ra, đặt vào tay tôi.",
+     "camera": "Close two-shot of the hands at chest height",
+     "action": "Ngoai Tu places a small dark wooden button on a loosened black cord into Nhi's open palm, both faces close above their hands",
+     "characters": [
+      "ngoai",
+      "nhi"
+     ],
+     "location": "tiem",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Mũi chỉ đỏ",
+     "voiceover": "Đêm thứ ba, tôi thêu tên cậu vào cổ áo. Cứ mỗi mũi chỉ, đèn lại tối đi một chút. Ngoài sân đã có tiếng chân ướt.",
+     "camera": "Close shot",
+     "action": "Nhi sews with red thread on the round stand collar of an old cream linen long-sleeve shirt with a round stand collar, four dark wooden buttons and one empty buttonhole at the top, now complete, bent close under the dimming lamp, the dark back door slightly open behind her",
+     "characters": [
+      "nhi"
+     ],
+     "location": "tiem",
+     "mood": "am-phu",
+     "motion": "the wooden back door behind her opens inward by a hand's width",
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Phơi áo giữa khuya",
+     "voiceover": "Hai giờ sáng, lần đầu tiên sau ba mươi năm, ngoại tự tay phơi một chiếc áo ngoài trời tối.",
+     "camera": "Wide shot",
+     "action": "Ngoai Tu stretches up to hang the cream linen long-sleeve shirt with a round stand collar and five dark wooden buttons on the empty clothesline at night, Nhi holding up an oil lamp beside her",
+     "characters": [
+      "ngoai",
+      "nhi"
+     ],
+     "location": "san",
+     "mood": "dem",
+     "may_quay": "keo-ra",
+     "changes": {
+      "ngoai": [
+       "one dark wooden button hanging on a black cord around her neck",
+       "a bare neck without any necklace"
+      ]
+     }
+    },
+    {
+     "title": "Má kêu con về",
+     "voiceover": "Phúc lảo đảo bước ra mép kè. Ngoại gọi lớn: “Khiêm ơi! Áo của con đây. Má may xong rồi, về mặc đi con!”",
+     "camera": "Wide dramatic shot",
+     "action": "Phuc stands with his back to everyone on top of the low sea wall facing the black sea, while Ngoai Tu reaches both arms out and calls toward the darkness beside the clothesline",
+     "characters": [
+      "phuc",
+      "ngoai"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "may_quay": "rung",
+     "changes": {
+      "phuc": [
+       "a light blue open jacket over a plain grey t-shirt",
+       "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern"
+      ],
+      "ngoai": [
+       "one dark wooden button hanging on a black cord around her neck",
+       "a bare neck without any necklace"
+      ]
+     }
+    },
+    {
+     "title": "Vừa như in",
+     "voiceover": "Cậu Khiêm bước ra từ sau chiếc áo. Cậu xỏ tay, cài từng chiếc cúc. Tới chiếc cuối, cậu khựng lại rồi mỉm cười. Vừa như in.",
+     "camera": "Medium shot",
+     "action": "Khiem stands under the clothesline now wearing the cream linen long-sleeve shirt with a round stand collar and five dark wooden buttons over his grey undershirt, both hands at the top button, head bowed",
+     "characters": [
+      "khiem"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "his fingers close the top wooden button at his throat",
+      "his face lifts up and he smiles gently at the viewer"
+     ],
+     "may_quay": "dung-yen",
+     "changes": {
+      "khiem": [
+       "a faded grey crew-neck undershirt",
+       "an old cream linen long-sleeve shirt with a round stand collar and five dark wooden buttons"
+      ]
+     }
+    },
+    {
+     "title": "Hơi ấm trở lại",
+     "voiceover": "Anh Phúc khuỵu xuống, thở ra một hơi dài. Hơi thở không còn khói. Chiếc áo trắng trên người anh khô và ấm trở lại.",
+     "camera": "Medium shot",
+     "action": "Phuc sits on the ground against the inner side of the low sea wall wearing a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern, breathing with relief, Nhi holding his hand with both of hers",
+     "characters": [
+      "phuc",
+      "nhi"
+     ],
+     "location": "san",
+     "mood": "dem",
+     "changes": {
+      "phuc": [
+       "a light blue open jacket over a plain grey t-shirt",
+       "a white cotton short-sleeve shirt with five small round white buttons and a pointed collar, no pocket and no pattern"
+      ]
+     }
+    },
+    {
+     "title": "Con đi nghen má",
+     "voiceover": "Ngoại vuốt lại cổ áo cho cậu, y như tiễn con đi làm. “Con đi nghen má.” Trời hừng sáng, trên dây chỉ còn chiếc móc trống.",
+     "camera": "Close two-shot",
+     "action": "Ngoai Tu smooths the round stand collar of the cream linen shirt on Khiem with both hands, smiling through tears, he bows his head toward her at first blue light",
+     "characters": [
+      "ngoai",
+      "khiem"
+     ],
+     "location": "san",
+     "mood": "am-ap",
+     "may_quay": "day-vao",
+     "changes": {
+      "khiem": [
+       "a faded grey crew-neck undershirt",
+       "an old cream linen long-sleeve shirt with a round stand collar and five dark wooden buttons"
+      ],
+      "ngoai": [
+       "one dark wooden button hanging on a black cord around her neck",
+       "a bare neck without any necklace"
+      ]
+     }
+    },
+    {
+     "title": "Chiếc áo dư",
+     "voiceover": "Sáng đó tôi ra gom đồ. Trên dây dư một chiếc áo tôi chưa từng may. Trong cổ thêu tên tôi, chỉ còn ướt. Bạn có dám mặc thử không?",
+     "camera": "Medium close shot",
+     "action": "At grey dawn Nhi stands frozen in front of a single dark red long-sleeve shirt hanging on the clothesline, turning its collar outward with two fingers to reveal fresh wet red stitches inside",
+     "characters": [
+      "nhi"
+     ],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": "the right sleeve of the dark red shirt lifts toward her hand by itself",
+     "may_quay": "day-vao"
+    }
+   ]
+  }
+ ]
+}

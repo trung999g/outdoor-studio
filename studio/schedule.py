@@ -6,9 +6,15 @@ fixed hours there is nothing left to choose, and the views of each post are now 
 """
 import datetime as dt
 
-from .common import CONFIG, now
+from .common import CONFIG, now, parse_time
 
 RULES = CONFIG["schedule"]
+FILM_HOUR = "19:00"  # the long film of the day
+LEAD_MINUTES = 30     # the platforms refuse a time that is too close, and the upload itself takes a while
+
+
+def youtube_time(moment):
+    return (parse_time(moment) + dt.timedelta(minutes=RULES["youtube_after_minutes"])).isoformat()
 
 
 def run(own=()):
@@ -23,7 +29,7 @@ def next_slots(chosen, count, taken=()):
         for clock in chosen:
             hour, minute = map(int, clock.split(":"))
             moment = day.replace(hour=hour, minute=minute, second=0)
-            if moment > now() and moment.isoformat() not in taken:
+            if moment > now() + dt.timedelta(minutes=LEAD_MINUTES) and moment.isoformat() not in taken:
                 found.append(moment.isoformat())
         day += dt.timedelta(days=1)
     return found[:count]

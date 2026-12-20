@@ -1,0 +1,923 @@
+{
+ "series": "ben-tuong",
+ "name": "Chung cư Mây Xanh",
+ "niche": "Chuyện chung cư dàn dựng như phim (thử nghiệm)",
+ "thu_nghiem": true,
+ "title": "Căn hộ bên cạnh vọng lại lời tôi sau một phút",
+ "title_highlight": "sau một phút",
+ "summary": "Hạnh thuê căn 1307 giá rẻ ở chung cư Mây Xanh. Bức tường chung với căn 1308 bị niêm phong bắt đầu nói lại lời cô, nhưng nói trước đúng một phút. Truyện kể như một bộ phim kinh dị ngắn, đi từ điềm nhỏ đến bí mật tám năm của hai chị em.",
+ "rules": [
+  "Ba điều cô Diệu dặn: sau mười giờ đêm đừng ngân nga, nghe ba tiếng gõ tường đừng gõ lại, đừng đáp giọng nào vọng từ tường bên kia.",
+  "Lệ không đòi mạng, chỉ đòi được trả lời. Ai đáp bằng tiếng nói thì bị lấy giọng, vì chị chỉ đói tiếng người. Câu trả lời đúng là ba tiếng gõ của người sống, do ba người ở ba chỗ khác nhau gõ cùng lúc.",
+  "Giọng trong tường luôn đi trước giọng Hạnh đúng sáu mươi giây."
+ ],
+ "cover": {
+  "characters": [
+   "hanh",
+   "le"
+  ],
+  "location": "phongngu",
+  "mood": "am-phu",
+  "action": "Hanh sits on the bed with her palm flat on the white wall behind the headboard, while the pale figure of Le stands faintly on the other side of the wall as a glowing silhouette"
+ },
+ "characters": [
+  {
+   "id": "hanh",
+   "name": "Hạnh",
+   "age": 29,
+   "role": "Nhân vật chính, biên tập podcast tự do, thuê căn 1307",
+   "face": "narrow oval face, warm dark-brown eyes with faint fatigue shadows beneath, a small mole under the left eye, thin straight eyebrows, a small straight nose",
+   "hair": "chin-length straight black hair with a side part",
+   "outfit": "an oversized grey hoodie, black leggings, white house slippers",
+   "signature_prop": "black over-ear headphones resting around her neck",
+   "voice": "Nữ miền Nam, 27-30 tuổi, giọng trầm ấm, hơi thở rõ, nhịp vừa; càng về sau càng khàn và thì thầm"
+  },
+  {
+   "id": "diu",
+   "name": "Cô Diệu",
+   "age": 61,
+   "role": "Bà chủ căn hộ 1307 và 1308, chị ruột của Lệ",
+   "face": "round soft face with deep smile lines, small dark eyes behind thin gold-rimmed round glasses, thick greying eyebrows, a small mole on the right cheek",
+   "hair": "short grey-black permed hair",
+   "outfit": "a dark purple buttoned silk blouse, loose black trousers, black cloth slippers",
+   "signature_prop": "a string of dark wooden prayer beads hanging around her neck",
+   "voice": "Nữ miền Nam, 58-65 tuổi, giọng chậm, buôn bán lâu năm, hơi cứng; cuối truyện run và nghẹn"
+  },
+  {
+   "id": "tam",
+   "name": "Bác Tâm",
+   "age": 58,
+   "role": "Bảo vệ ca đêm của tòa nhà, mười hai năm",
+   "face": "square tanned face with deep forehead lines, thick grey eyebrows, tired kind eyes, a grey moustache, a short vertical scar above the left eyebrow",
+   "hair": "short grey crew cut",
+   "outfit": "a navy security uniform shirt with a black badge on the chest, dark trousers, black boots",
+   "signature_prop": "a silver whistle on a lanyard around his neck",
+   "voice": "Nam miền Nam, 55-60 tuổi, giọng khàn nhẹ, chậm rãi, hay ngừng giữa câu như người nhớ lại"
+  },
+  {
+   "id": "quang",
+   "name": "Quang",
+   "age": 34,
+   "role": "Thợ kỹ thuật điện nước của tòa nhà",
+   "face": "angular face with high cheekbones, sharp dark eyes, light stubble on the jaw, a small gap between the two front teeth",
+   "hair": "short messy black hair",
+   "outfit": "a faded orange technician vest over a grey t-shirt, olive cargo trousers, brown work boots",
+   "signature_prop": "a yellow headlamp strapped around his forehead",
+   "voice": "Nam miền Nam, 32-36 tuổi, nhanh, thực tế, hay dùng số đo; sợ thì cười gượng"
+  },
+  {
+   "id": "vy",
+   "name": "Vy",
+   "age": 27,
+   "role": "Bạn thân của Hạnh, nhân viên văn phòng",
+   "face": "heart-shaped face with big round dark eyes, a dimple on the left cheek, thick short eyebrows, a small button nose",
+   "hair": "long black hair tied in a high ponytail with a red scrunchie",
+   "outfit": "a pastel yellow knit sweater, light blue jeans, white sneakers",
+   "signature_prop": "a pink silicone phone lanyard around her neck holding a small phone",
+   "voice": "Nữ miền Nam, 25-28 tuổi, giọng sáng, nói nhanh, hay thốt cảm thán; lúc sợ thì nhỏ và run"
+  },
+  {
+   "id": "le",
+   "name": "Lệ",
+   "age": 35,
+   "role": "Người từng ở căn 1308, đọc sách nói thuê, đã mất; tiếng gõ tường ba tiếng",
+   "face": "long pale face, large dark sad eyes with faint grey shadows, high thin eyebrows, a thin pale mouth, a tiny mole at the corner of the lips",
+   "hair": "very long straight black hair parted in the middle falling over both shoulders",
+   "outfit": "a pale blue long-sleeved cotton nightgown, bare feet",
+   "signature_prop": "a small vintage silver microphone brooch pinned at the collar",
+   "voice": "Nữ, 33-37 tuổi, giọng đọc sách nói dịu và trong, tròn vành chữ, hơi vọng như qua tường; không dọa, chỉ buồn"
+  }
+ ],
+ "locations": [
+  {
+   "id": "can1307",
+   "name": "Phòng khách căn 1307",
+   "look": "a modern small Vietnamese apartment living room at night, a long wooden desk against the left white wall with two monitors and a condenser microphone on a stand, a grey fabric sofa in the middle of the room, a sliding glass balcony door on the right showing a glittering city skyline, a warm desk lamp on the desk, the left white wall is shared with the neighbouring flat"
+  },
+  {
+   "id": "phongngu",
+   "name": "Phòng ngủ căn 1307",
+   "look": "a small apartment bedroom at night, a double bed with grey sheets whose headboard stands against the left plain white wall, a bedside lamp glowing warm on the right of the bed, a narrow window with beige curtains on the right wall, an open wooden wardrobe at the far end"
+  },
+  {
+   "id": "hanhlang",
+   "name": "Hành lang tầng 13",
+   "look": "a long narrow apartment-building corridor on the thirteenth floor at night, beige floor tiles, flickering yellow ceiling lights, brown numbered doors on the left reading 1306, 1307 and 1308 in that order from near to far, the farthest door 1308 sealed with a yellowed paper notice taped across its edges, a green emergency exit sign glowing at the far end"
+  },
+  {
+   "id": "baove",
+   "name": "Sảnh tầng trệt",
+   "look": "the ground floor lobby of an apartment building at night, a curved reception desk on the left with a bank of four small CCTV monitors, a steel thermos and a paper notebook on the desk, tall glass entrance doors on the right showing wet street lights, a row of metal mailboxes on the far wall"
+  },
+  {
+   "id": "can1308",
+   "name": "Căn hộ 1308",
+   "look": "the closed interior of an old apartment, furniture draped with white dust sheets, a small home recording corner on the left with grey acoustic foam panels on the wall and a dusty microphone stand, a bare window on the right letting pale streetlight in, a pair of old slippers by the door in the foreground, thick dust on the floor"
+  },
+  {
+   "id": "thangmay",
+   "name": "Thang máy",
+   "look": "the inside of a small apartment-building elevator, brushed steel walls, a vertical panel of numbered buttons on the right with the button 13 lit, a flat yellow ceiling light, a mirrored back wall"
+  },
+  {
+   "id": "quancafe",
+   "name": "Quán cà phê tầng trệt",
+   "look": "a small cozy cafe on the ground floor of an apartment building at night, wooden tables, warm hanging bulbs, a glass wall facing the courtyard on the right, a counter with an espresso machine on the left"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Ba điều cô Diệu dặn",
+   "youtube": {
+    "title": "Căn hộ bên cạnh vọng lại lời tôi sau một phút | Tập 1",
+    "text": "“Sau mười giờ đêm đừng ngân nga. Nghe ba tiếng gõ tường đừng gõ lại. Đừng đáp giọng nào từ tường bên kia.”\n\nHạnh thuê căn 1307 rẻ bằng nửa giá. Đêm đầu tiên, bức tường hát lại câu hát của cô.\n\nBạn có dám nằm cạnh bức tường ấy không?"
+   },
+   "scenes": [
+    {
+     "title": "Căn 1307 rẻ một nửa",
+     "voiceover": "Chiều muộn tháng Mười Một, Hạnh kéo vali lên tầng mười ba chung cư Mây Xanh. Căn 1307 rẻ bằng nửa giá thị trường, và cô chủ nhà ký hợp đồng ngay trước cửa.",
+     "camera": "Medium shot down the corridor",
+     "action": "Hanh stands in front of door 1307 holding a bunch of keys and a suitcase while Co Dieu beside her unlocks the door",
+     "characters": [
+      "hanh",
+      "diu"
+     ],
+     "location": "hanhlang",
+     "mood": "am-ap",
+     "motion": "The key turns in the lock and the door of 1307 swings open a little while Hanh tightens her grip on the suitcase handle"
+    },
+    {
+     "title": "Ba điều cô Diệu dặn",
+     "voiceover": "Cô Diệu giơ ba ngón tay, giọng đều đều: “Sau mười giờ đêm, đừng ngân nga. Nghe ba tiếng gõ tường, đừng gõ lại.” Ánh mắt bà cứ liếc về cuối hành lang.",
+     "camera": "Over-the-shoulder shot from Hanh",
+     "action": "Co Dieu holds up three fingers while speaking seriously to Hanh and glances toward the far sealed door",
+     "characters": [
+      "diu",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Her eyes slide toward the sealed door at the far end and her three raised fingers tremble slightly"
+    },
+    {
+     "title": "Cánh cửa dán giấy",
+     "voiceover": "“Còn điều thứ ba, đừng đáp lời giọng nào vọng từ tường bên kia.” Bà nói như đùa. Cuối hành lang, cửa 1308 dán giấy niêm phong đã ngả vàng suốt tám năm.",
+     "camera": "Low angle toward the far door",
+     "action": "Co Dieu stands in front of the sealed door 1308 holding her prayer beads while Hanh waits behind her",
+     "characters": [
+      "diu",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Her prayer beads swing once and Hanh's gaze lifts to the paper notice on the door"
+    },
+    {
+     "title": "Đêm đầu tiên",
+     "voiceover": "Hạnh đặt micro, mở hai màn hình, lao vào cắt tập podcast dang dở. Cô bật cười với luật của người già rồi quên ngay.",
+     "camera": "Wide shot of the desk",
+     "action": "Hanh sits at the desk speaking into the microphone while a green sound waveform glows on both monitors",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "am-ap",
+     "motion": "The green waveform on both monitors spikes and Hanh leans a little closer to the microphone"
+    },
+    {
+     "title": "Câu hát cũ",
+     "voiceover": "Mười một giờ bốn mươi, Hạnh nằm xuống, ngân nga một câu ru cũ của bà ngoại cho dễ ngủ. Cô không để ý, kim đồng hồ đã qua mười giờ từ lâu.",
+     "camera": "Medium shot from the foot of the bed",
+     "action": "Hanh lies on her side in bed with her eyes closed humming softly, the bedside lamp glowing",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "am-ap",
+     "motion": "Her lips stop humming and her eyelids tighten as the lamp light wavers"
+    },
+    {
+     "title": "Câu hát từ tường",
+     "voiceover": "Đúng một phút sau, sau lưng đầu giường, câu hát ấy vang lên. Cùng nhịp, cùng chỗ ngập ngừng, chỉ khác là giọng lạnh và khàn hơn. Hạnh bật dậy, tim đập dồn.",
+     "camera": "Close shot over her shoulder toward the wall",
+     "action": "Hanh sits bolt upright in bed staring at the white wall behind the headboard, the sheet gripped in both hands",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "A long slim shadow slowly slides across the white wall toward her pillow"
+    },
+    {
+     "title": "Cửa 1308",
+     "voiceover": "Sáng hôm sau, Hạnh đi dọc hành lang đến cửa 1308. Giấy niêm phong vẫn nguyên, bụi phủ dày trước ngưỡng cửa, không một dấu giày. Căn hộ này không ai bước vào.",
+     "camera": "Slow tracking shot along the corridor",
+     "action": "Hanh walks along the corridor and stops in front of the sealed door of 1308, looking at the dust on the floor",
+     "characters": [
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Her gaze follows a faint line in the dust and she takes half a step back"
+    },
+    {
+     "title": "Bác bảo vệ ca đêm",
+     "voiceover": "Dưới sảnh, bác Tâm rót trà từ chiếc bình thép cũ. Nghe Hạnh hỏi về căn 1308, ông khựng tay, chỉ dặn nhỏ: “Đêm nào nghe gõ tường, cứ ngồi yên.”",
+     "camera": "Medium shot across the reception desk",
+     "action": "Bac Tam pours tea from the steel thermos while Hanh stands at the desk asking him a question",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "baove",
+     "mood": "dem",
+     "motion": "Steam curls up from the cup as Bac Tam's eyes drop to the whistle at his chest"
+    },
+    {
+     "title": "Máy ghi âm giữa phòng",
+     "voiceover": "Hạnh không tin chuyện tâm linh. Cô đặt máy ghi âm giữa phòng khách, hướng vào bức tường chung, quyết tìm cho ra nguồn tiếng vọng bằng số liệu như mọi khi.",
+     "camera": "High angle on the living room",
+     "action": "Hanh places a small black audio recorder on the middle of the floor facing the white wall and kneels beside it",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "am-ap",
+     "motion": "The recorder's red light turns on and Hanh lowers her hand from it slowly"
+    },
+    {
+     "title": "Một, hai, ba",
+     "voiceover": "Cô đọc to: “Một, hai, ba.” Sáu mươi giây im lặng trôi qua. Rồi bức tường trắng đáp lại bằng chính giọng cô, khàn như người lâu lắm không cất tiếng.",
+     "camera": "Close shot of the red recording light",
+     "action": "Hanh speaks into the recorder with the microphone on the desk behind her while the white wall behind her seems to listen",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "dem",
+     "motion": "The recorder's red light blinks twice while a faint ripple passes over the white wall"
+    },
+    {
+     "title": "Ba tiếng gõ",
+     "voiceover": "Đêm thứ tư, ba tiếng gõ vang lên sát đầu giường. Cốc, cốc, cốc. Hạnh nhớ lời dặn, nhưng nắm tay đã giơ lên, dừng lại chỉ cách bức tường một gang.",
+     "camera": "Close shot of her raised fist",
+     "action": "Hanh's clenched fist hovers an inch from the white wall beside her pillow while she holds her breath",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "Her fist closes tighter and a fine ripple moves across the white wall near her fingers"
+    },
+    {
+     "title": "Nửa đêm cô Diệu chạy lên",
+     "voiceover": "Nửa đêm, Hạnh gọi cô Diệu. Bà chạy lên tầng mười ba, thấy cô đứng giữa hành lang, tay run run giơ điện thoại đang ghi âm về phía cuối dãy.",
+     "camera": "Wide shot of the corridor",
+     "action": "Co Dieu hurries along the corridor toward Hanh who stands in the middle of it holding a phone toward the far door",
+     "characters": [
+      "diu",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Her steps quicken and the phone screen glow brightens on her face"
+    },
+    {
+     "title": "Tiếng nói trước tôi",
+     "voiceover": "Cô Diệu nghe đoạn ghi âm rồi lặng đi. Bà chỉ nói: “Từ nay đừng ở một mình, và tuyệt đối đừng nói theo bất cứ lời nào trong tường.”",
+     "camera": "Two-shot at the corridor wall",
+     "action": "Co Dieu listens to the phone held to her ear with a stunned face while Hanh watches her",
+     "characters": [
+      "hanh",
+      "diu"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Co Dieu's hand rises to cover her mouth as her eyes widen"
+    },
+    {
+     "title": "Sóng âm đi trước",
+     "voiceover": "Hạnh tua lại tệp ghi âm trên màn hình. Giọng khàn của bức tường nằm trước giọng cô đúng sáu mươi giây. Tường nói trước, còn cô chỉ là kẻ lặp lại.",
+     "camera": "Close shot of the monitor",
+     "action": "Hanh sits at the desk staring at an audio waveform on the monitor where a second waveform sits one minute ahead of her own",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "dem",
+     "motion": "The second waveform on the monitor shifts one notch and Hanh's hand freezes on the mouse"
+    },
+    {
+     "title": "Câu hỏi trong tường",
+     "voiceover": "Nửa đêm, ba tiếng gõ lại vang lên. Rồi chính giọng Hạnh, từ trong tường, thì thầm: “Hạnh ơi, có ai ở đó không?” Câu ấy, cô chưa hề nói.",
+     "camera": "Close shot of Hanh's face against the wall",
+     "action": "Hanh lies rigid in bed with her eyes wide open facing the wall while the lamp light trembles",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "am-phu",
+     "motion": "Her eyes slowly turn toward the wall as the bedside lamp dims a little"
+    }
+   ],
+   "khung_dong": 15
+  },
+  {
+   "arc": "Bài 2: Giọng nói đến trước",
+   "youtube": {
+    "title": "Căn hộ bên cạnh vọng lại lời tôi sau một phút | Tập 2",
+    "text": "Giọng trong tường nói trước Hạnh đúng một phút. Quang đo được một khoang rỗng không có trong bản vẽ.\n\nBác Tâm kể về người từng ở căn 1308.\n\nNếu tường đọc được ý nghĩ của bạn, bạn có tin không?"
+   },
+   "scenes": [
+    {
+     "title": "Quán cà phê buổi sáng",
+     "voiceover": "Sáng hôm sau, Hạnh kéo Vy xuống quán cà phê tầng trệt, đưa tai nghe cho bạn. Nghe hết đoạn ghi âm, bàn tay Vy lạnh ngắt, ly cà phê run nhẹ trên bàn.",
+     "camera": "Medium shot across the table",
+     "action": "Vy wearing one side of a pair of headphones listens with wide eyes while Hanh sits opposite holding her phone",
+     "characters": [
+      "vy",
+      "hanh"
+     ],
+     "location": "quancafe",
+     "mood": "am-ap",
+     "motion": "Vy's eyes widen and she presses the headphone cup closer to her ear"
+    },
+    {
+     "title": "Một phút sớm hơn",
+     "voiceover": "Hạnh chỉ cho Vy hai sóng âm trên điện thoại. Giọng trong tường luôn đi trước cô một phút. Vy hỏi nhỏ: “Sao nó biết cậu sắp nói gì?” Hạnh không trả lời được.",
+     "camera": "Close shot of the phone screen",
+     "action": "Hanh points at two waveforms on her phone placed on the cafe table while Vy leans in",
+     "characters": [
+      "hanh",
+      "vy"
+     ],
+     "location": "quancafe",
+     "mood": "dem",
+     "motion": "Hanh's fingertip slides along the two waveforms while Vy's hand covers her mouth"
+    },
+    {
+     "title": "Thang máy lên mười ba",
+     "voiceover": "Vy năn nỉ Hạnh sang ở nhà mình, nhưng cô từ chối vì còn hợp đồng sáu tháng. Thang máy ì ạch đi lên, nút số mười ba sáng lên trong căn buồng nhỏ.",
+     "camera": "Low angle inside the elevator",
+     "action": "Vy and Hanh stand side by side in the elevator, the button 13 lit, Vy gripping Hanh's sleeve",
+     "characters": [
+      "vy",
+      "hanh"
+     ],
+     "location": "thangmay",
+     "mood": "dem",
+     "motion": "The elevator light flickers once and Vy's grip on Hanh's sleeve tightens"
+    },
+    {
+     "title": "Thợ kỹ thuật",
+     "voiceover": "Quang, thợ kỹ thuật của tòa nhà, được gọi đến kiểm tra đường ống. Anh đo từng bước, đối chiếu bản vẽ: tường hai mươi phân, tường đặc, không có gì bất thường.",
+     "camera": "Medium shot in the corridor",
+     "action": "Quang rolls out a tape measure along the wall beside door 1307 while Hanh watches with her arms crossed",
+     "characters": [
+      "quang",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "am-ap",
+     "motion": "The tape measure snaps back a few inches while Hanh's arms tighten across her chest"
+    },
+    {
+     "title": "Tường rỗng",
+     "voiceover": "Quang gõ đốt ngón tay vào tường chỗ đầu giường. Tiếng dội đục và sâu, như có một khoang rỗng rất rộng. Lạ ở chỗ bản vẽ không ghi khoang rỗng nào cả.",
+     "camera": "Close shot of his knuckle on the wall",
+     "action": "Quang knocks his knuckles on the white wall above the bed headboard with his ear pressed near it while Hanh stands behind him",
+     "characters": [
+      "quang",
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "Quang's knuckles knock a second time and Hanh flinches behind him"
+    },
+    {
+     "title": "Lạnh hơn tám độ",
+     "voiceover": "Nhiệt kế chạm tường báo thấp hơn phòng tám độ. Đèn trán Quang nhấp nháy. Anh cười gượng, và cả hai cùng nghe có ai đó đang thở, rất khẽ, sau lớp thạch cao.",
+     "camera": "Close shot of the thermometer and the wall",
+     "action": "Quang holds a handheld thermometer to the wall with a nervous half-smile while Hanh covers her mouth",
+     "characters": [
+      "quang",
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "His headlamp beam flickers and a faint patch of breath mist spreads on the wall in front of him"
+    },
+    {
+     "title": "Im lặng thử tường",
+     "voiceover": "Đêm đó Hạnh quyết thử một việc. Cô nằm im, không nói, không hát, chỉ bật máy ghi âm áp vào ngực để xem bức tường có tự lên tiếng khi không ai gợi.",
+     "camera": "Wide shot of the bedroom",
+     "action": "Hanh lies stiff in bed holding a small recorder against her chest, her mouth tightly closed, the lamp turned low",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "The small lamp dims a little and Hanh's chest rises as she holds her breath"
+    },
+    {
+     "title": "Mười một giờ năm mươi chín",
+     "voiceover": "Mười một giờ năm mươi chín, tường thì thầm: “Mình sợ quá, mình sợ quá.” Hạnh nằm bất động, môi mím chặt, một chữ cũng chưa thốt ra khỏi miệng.",
+     "camera": "Close shot of the wall beside her head",
+     "action": "Hanh turns her face toward the white wall her lips pressed shut, listening with one hand over her ear",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "Her hand presses harder over her ear and a pale ripple passes across the wall"
+    },
+    {
+     "title": "Mười hai giờ đúng",
+     "voiceover": "Đúng mười hai giờ, nước mắt Hạnh trào ra và cô bật thành tiếng, đúng ba chữ ấy: “Mình sợ quá.” Bức tường đã đọc được cô trước cả khi cô tự biết.",
+     "camera": "Extreme close shot of her face",
+     "action": "Hanh weeps in the dark whispering with a hand pressed to her mouth, the wall glimmering faintly behind her",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "am-phu",
+     "motion": "A tear rolls down her cheek as the white wall behind her seems to breathe outward"
+    },
+    {
+     "title": "Một giờ sáng ở sảnh",
+     "voiceover": "Một giờ sáng, Hạnh trùm chăn xuống sảnh, mắt đỏ hoe. Bác Tâm không hỏi gì, chỉ rót cho cô tách trà nóng, rồi chậm rãi kể về người từng ở căn 1308.",
+     "camera": "Medium shot at the desk",
+     "action": "Bac Tam pours tea into a small cup and slides it across the reception desk toward Hanh who sits wrapped in a blanket",
+     "characters": [
+      "tam",
+      "hanh"
+     ],
+     "location": "baove",
+     "mood": "am-ap",
+     "motion": "The cup slides a little further across the desk and Hanh's blanket slips from one shoulder"
+    },
+    {
+     "title": "Chị Lệ đọc sách nói",
+     "voiceover": "“Chị Lệ ba mươi lăm tuổi, đọc sách nói thuê.” Chị sống một mình, ít ra khỏi nhà. Cả tầng mười ba chỉ nghe giọng chị qua tường mỗi đêm, dịu như tiếng ru.",
+     "camera": "Close shot on his tired face",
+     "action": "Bac Tam stares at the steaming cup remembering, one hand resting on the silver whistle at his chest",
+     "characters": [
+      "tam"
+     ],
+     "location": "baove",
+     "mood": "hoi-tuong",
+     "motion": "Steam from the cup thins and Bac Tam's fingers close around the whistle"
+    },
+    {
+     "title": "Tháng Bảy năm ấy",
+     "voiceover": "Tháng Bảy năm ấy, đêm nào chị cũng gõ tường ba tiếng rồi hỏi: “Có ai ở đó không?” Không ai đáp. Bác Tâm nhìn vào tách trà, nói thêm: “Tôi cũng không.”",
+     "camera": "Over-the-shoulder shot toward the elevators",
+     "action": "Bac Tam sits at the desk at night with a notebook open, looking up toward the ceiling as if hearing a distant knock",
+     "characters": [
+      "tam"
+     ],
+     "location": "baove",
+     "mood": "hoi-tuong",
+     "motion": "He raises his head toward the ceiling and his pen stops mid-line"
+    },
+    {
+     "title": "Giọng khản",
+     "voiceover": "Hạnh hiểu vì sao cô Diệu cấm gõ lại. Nhưng nghe tiếng hỏi ấy mỗi đêm, cô suýt đáp. Sáng nay giọng cô đã khản đi một nửa, nuốt nước bọt cũng thấy đau.",
+     "camera": "Medium shot of the desk",
+     "action": "Hanh sits at the desk with a hand on her throat looking tired, the microphone in front of her",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "am-ap",
+     "motion": "Her hand presses harder on her throat and the microphone stand trembles slightly"
+    },
+    {
+     "title": "Cửa niêm phong",
+     "voiceover": "Hạnh nhờ Quang mở cửa 1308. Anh bóc tờ giấy niêm phong, tra chìa khóa. Vừa xoay khóa, trong căn hộ vang lên tiếng ghế kéo lê rất chậm trên nền gạch.",
+     "camera": "Close shot of the key in the lock",
+     "action": "Quang turns a key in the sealed door lock of 1308 while the torn paper notice flutters, Hanh behind him",
+     "characters": [
+      "quang",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "The torn paper notice flutters higher and the lock gives a visible click"
+    },
+    {
+     "title": "Vệt chân trần",
+     "voiceover": "Cánh cửa hé mở, mùi ẩm và gỗ cũ phả ra. Trên lớp bụi dày, một vệt chân trần chạy thẳng ra cửa, còn mới tinh, như vừa có người bước qua họ.",
+     "camera": "Low angle at floor level",
+     "action": "Quang points his headlamp down at a line of fresh bare footprints in the dust leading out through the half-open door 1308",
+     "characters": [
+      "quang",
+      "hanh"
+     ],
+     "location": "can1308",
+     "mood": "am-phu",
+     "motion": "One more bare footprint slowly appears in the dust beside the others"
+    }
+   ],
+   "khung_dong": 15
+  },
+  {
+   "arc": "Bài 3: Căn hộ 1308",
+   "youtube": {
+    "title": "Căn hộ bên cạnh vọng lại lời tôi sau một phút | Tập 3",
+    "text": "Trong căn 1308 bụi phủ dày, một cuốn sổ ghi tháng Bảy. Cô Diệu cuối cùng cũng nói ra bí mật tám năm.\n\nHạnh bắt đầu mất giọng.\n\nBạn sẽ trả lời hay đứng im?"
+   },
+   "scenes": [
+    {
+     "title": "Căn 1308",
+     "voiceover": "Quang bước vào căn 1308 trước, đèn trán quét qua những khối đồ phủ vải trắng. Góc trái là một góc thu âm nhỏ, bụi phủ dày như lớp tuyết đầu mùa.",
+     "camera": "Wide shot of the dusty room",
+     "action": "Quang stands just inside the door of the apartment, his headlamp sweeping over white-sheeted furniture and a small recording corner",
+     "characters": [
+      "quang"
+     ],
+     "location": "can1308",
+     "mood": "dem",
+     "motion": "The headlamp beam sweeps across the sheeted furniture and a sheet corner stirs"
+    },
+    {
+     "title": "Cuốn sổ lịch đọc",
+     "voiceover": "Trên bàn thu có cuốn sổ lịch đọc sách nói. Trang cuối ghi: “Tháng Bảy, đêm mười ba. Không ai nghe cũng được, miễn ai đó đáp lại một tiếng.” Mực đã nhòe.",
+     "camera": "Close shot of the open notebook",
+     "action": "Quang bends over a dusty notebook on the desk beside the microphone stand, wiping dust off the last page",
+     "characters": [
+      "quang"
+     ],
+     "location": "can1308",
+     "mood": "hoi-tuong",
+     "motion": "A puff of dust rises as the last page of the notebook is turned"
+    },
+    {
+     "title": "Hai căn chung một tường",
+     "voiceover": "Hạnh sang theo. Chiếc micro cũ nằm đúng sau bức tường đầu giường nhà cô. Hai căn hộ chỉ cách nhau một lớp thạch cao, một khoang bịt kín và tám năm im lặng.",
+     "camera": "Medium two-shot",
+     "action": "Hanh stands in front of the dusty microphone stand touching the foam wall panel with her fingertips while Quang watches",
+     "characters": [
+      "hanh",
+      "quang"
+     ],
+     "location": "can1308",
+     "mood": "dem",
+     "motion": "Her fingertips slide across the foam panel and her breathing mists in the cold air"
+    },
+    {
+     "title": "Em gái tôi",
+     "voiceover": "Dưới quán cà phê, cô Diệu siết chuỗi hạt, cuối cùng nói ra điều giấu tám năm: “Lệ là em gái ruột của tôi.” Hạnh và Quang ngồi lặng, không ai dám ngắt lời.",
+     "camera": "Medium shot across the table",
+     "action": "Co Dieu sits at a cafe table clasping her prayer beads while Hanh and Quang listen opposite her",
+     "characters": [
+      "diu",
+      "hanh",
+      "quang"
+     ],
+     "location": "quancafe",
+     "mood": "dem",
+     "motion": "Co Dieu's prayer beads slide one bead through her fingers while her eyes glisten"
+    },
+    {
+     "title": "Cuộc điện thoại bị lỡ",
+     "voiceover": "Tháng Bảy năm ấy, Lệ gọi chị, giọng yếu lắm. Cô Diệu bận hàng ở chợ, hẹn sáng mai. Sáng mai bà đến, đứng nghe điện thoại ngoài cửa căn hộ, thì đã muộn.",
+     "camera": "Soft close shot",
+     "action": "Co Dieu in the past stands at the door of the dusty apartment holding a phone to her ear, her face tense",
+     "characters": [
+      "diu"
+     ],
+     "location": "can1308",
+     "mood": "hoi-tuong",
+     "motion": "Her face tightens and the phone slips a little from her ear"
+    },
+    {
+     "title": "Mười một ngày",
+     "voiceover": "Bảo vệ phá cửa. Lệ nằm yên cạnh bức tường, bàn tay còn áp vào đó. Mười một ngày không ai hay biết. Và suốt mười một đêm, cô đã gõ ba tiếng.",
+     "camera": "Wide shot from the doorway",
+     "action": "Co Dieu in the past kneels beside Le who lies peacefully near the wall with one hand resting against it, light from the window falling on them",
+     "characters": [
+      "diu",
+      "le"
+     ],
+     "location": "can1308",
+     "mood": "hoi-tuong",
+     "motion": "Le's resting fingers slowly slide down the wall leaving a faint pale trail"
+    },
+    {
+     "title": "Tôi tưởng là chuột",
+     "voiceover": "Đêm thứ mười một, bác Tâm nghe tiếng gõ trên tầng nhưng nghĩ là chuột. Ông ngồi một mình ở bàn trực, nắm chặt chiếc còi, hối hận đến tận bây giờ.",
+     "camera": "Close shot of his face",
+     "action": "Bac Tam sits alone at the reception desk at night with his head lowered, one hand on his silver whistle",
+     "characters": [
+      "tam"
+     ],
+     "location": "baove",
+     "mood": "hoi-tuong",
+     "motion": "His head lowers a little more and his hand tightens around the whistle"
+    },
+    {
+     "title": "Người đáp lời mất giọng",
+     "voiceover": "Từ đó, ai thuê căn 1307 cũng nghe Lệ hát nhẹ. Ai đáp lời, sáng ra mất giọng rồi bỏ đi. Cô Diệu đặt luật “đừng đáp”, vì bà sợ mất thêm người.",
+     "camera": "Medium shot toward the wall",
+     "action": "Co Dieu stands in the empty living room of 1307 with her hand on the shared white wall and her head bowed",
+     "characters": [
+      "diu"
+     ],
+     "location": "can1307",
+     "mood": "dem",
+     "motion": "Her shoulders shake once and her palm presses flat on the white wall"
+    },
+    {
+     "title": "Giọng khàn là của tôi",
+     "voiceover": "Hạnh chợt hiểu: giọng khàn trong tường chính là giọng cô, bị lấy đi từng chút. Đêm nào cô nói, tường lấy thêm một chút. Giờ cô mở miệng chỉ còn hơi gió.",
+     "camera": "Close shot on her throat and hand",
+     "action": "Hanh holds her throat with one hand in the living room trying to speak but only her lips move",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "am-phu",
+     "motion": "Her lips move without sound and her hand clenches harder on her throat"
+    },
+    {
+     "title": "Thì thào trên giấy",
+     "voiceover": "Vy đến thăm, Hạnh chỉ còn thì thào. Cô viết ra giấy: “Giọng tớ đang rời đi.” Vy hỏi sao không dọn đi, Hạnh viết: “Tớ đi thì nó giữ lại giọng tớ.”",
+     "camera": "Over-the-shoulder shot of the paper",
+     "action": "Vy reads a handwritten note on a sheet of paper that Hanh holds out, Vy's eyes tearing up",
+     "characters": [
+      "vy",
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "dem",
+     "motion": "A tear falls onto the sheet of paper and Vy's hand rises to her cheek"
+    },
+    {
+     "title": "Đĩa chưa phát",
+     "voiceover": "Trong tủ thu âm, Quang tìm thấy một chiếc đĩa chưa từng phát, nhãn viết tay: “Gửi người trả lời.” Anh cắm vào chiếc loa cũ, đầu ngón tay run bần bật.",
+     "camera": "Close shot of the disc",
+     "action": "Quang holds up a dusty disc with a handwritten label and slots it into an old speaker, Hanh watching beside him",
+     "characters": [
+      "quang",
+      "hanh"
+     ],
+     "location": "can1308",
+     "mood": "dem",
+     "motion": "The disc starts to spin in the old speaker and its amber light pulses"
+    },
+    {
+     "title": "Gửi người trả lời",
+     "voiceover": "Loa phát giọng Lệ, dịu và trong: “Nếu ai nghe được đĩa này, xin trả lời tôi. Tôi gọi suốt tám năm. Tôi không muốn lấy giọng ai, chỉ là không còn giọng mình.”",
+     "camera": "Slow push-in on the speaker",
+     "action": "The old speaker glows a faint amber on the dusty desk while the pale silhouette of Le stands very faintly in the window behind it",
+     "characters": [
+      "le"
+     ],
+     "location": "can1308",
+     "mood": "am-phu",
+     "motion": "Her faint silhouette in the window turns its head toward the speaker"
+    },
+    {
+     "title": "Đèn tắt cả tầng",
+     "voiceover": "Đêm đó đèn hành lang tắt cả tầng. Bác Tâm cầm đèn pin chạy lên, thấy cửa 1308 mở rộng, một bóng người quay lưng đứng đó, tóc chạm sàn.",
+     "camera": "Low angle along the corridor",
+     "action": "Bac Tam stands with a flashlight at the end of the corridor beam pointing at the open door of 1308 where a long-haired figure stands with her back turned",
+     "characters": [
+      "tam",
+      "le"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu",
+     "motion": "The long-haired figure's head turns slowly a few degrees while the flashlight beam wavers"
+    },
+    {
+     "title": "Người đàn bà quay lại",
+     "voiceover": "Bóng ấy quay lại. Mặt chị Lệ không đáng sợ, chỉ rất buồn. Chị giơ tay gõ vào không khí ba tiếng, trên cổ áo cài một chiếc micro bạc nhỏ.",
+     "camera": "Medium shot on Le",
+     "action": "Le stands in the doorway of 1308 with one hand raised in the air as if about to knock, facing Hanh and Co Dieu in the corridor",
+     "characters": [
+      "le",
+      "hanh",
+      "diu"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu",
+     "motion": "Le's raised hand slowly knocks the air and a pale ring of light ripples outward"
+    },
+    {
+     "title": "Giọng bay đi",
+     "voiceover": "Cô Diệu lao tới: “Lệ ơi, chị đây!” Giọng bà bật ra rồi cạn trống. Hạnh chưa kịp ngăn. Bà ôm cổ họng, môi vẫn mấp máy mà không còn một âm nào.",
+     "camera": "Close shot on Co Dieu and Le",
+     "action": "Co Dieu reaches out toward Le with a tearful face and her hand on her own throat while Hanh lunges forward too late",
+     "characters": [
+      "diu",
+      "le",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Co Dieu's reaching hand trembles forward and Hanh's lunge stretches further"
+    }
+   ],
+   "khung_dong": 15
+  },
+  {
+   "arc": "Bài cuối: Ba tiếng gõ đáp lại",
+   "youtube": {
+    "title": "Căn hộ bên cạnh vọng lại lời tôi sau một phút | Tập cuối",
+    "text": "Bốn người, ba tiếng gõ, và một câu trả lời đã chậm tám năm.\n\nNhưng từ căn 1306, giọng của Hạnh lại thì thầm.\n\nBạn có dám gõ lại không?"
+   },
+   "scenes": [
+    {
+     "title": "Giọng cô Diệu",
+     "voiceover": "Cô Diệu há miệng, không ra tiếng. Giọng bà vừa bay sang người đứng trước mặt. Chị Lệ ôm lấy cổ mình, hoảng hốt như vừa vô tình lấy nhầm đồ của ai.",
+     "camera": "Medium shot of the three",
+     "action": "Co Dieu clutches her silent throat while Le holds her own throat with a startled expression and Hanh supports Co Dieu",
+     "characters": [
+      "hanh",
+      "diu",
+      "le"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "Le's hand slides tighter on her throat and Co Dieu's mouth opens in silence"
+    },
+    {
+     "title": "Viết ra giấy",
+     "voiceover": "Cô Diệu ngồi bệt xuống sàn hành lang, viết run run vào cuốn sổ: “Em tôi đâu muốn lấy giọng ai. Tám năm nó đói tiếng người.” Hạnh ngồi xuống cạnh, đỡ vai bà.",
+     "camera": "Close shot of the notebook",
+     "action": "Co Dieu sits on the corridor floor writing in a small notebook with a shaking hand while Hanh crouches beside her",
+     "characters": [
+      "diu",
+      "hanh"
+     ],
+     "location": "hanhlang",
+     "mood": "hoi-tuong",
+     "motion": "The pen scratches a few more lines and Hanh's hand rests on the old woman's shoulder"
+    },
+    {
+     "title": "Trang đầu của cuốn sổ",
+     "voiceover": "Quang lật lại cuốn sổ của Lệ dưới đèn trán. Trang đầu ghi: “Tôi gõ tường ba tiếng để báo mình còn sống. Ai gõ lại, tôi biết có người nghe.”",
+     "camera": "Close shot of the notebook page",
+     "action": "Quang reads the notebook in the dusty recording corner his headlamp lighting a line of handwriting",
+     "characters": [
+      "quang"
+     ],
+     "location": "can1308",
+     "mood": "hoi-tuong",
+     "motion": "His headlamp beam moves along the line of handwriting and his lips part"
+    },
+    {
+     "title": "Cô Diệu dặn ngược",
+     "voiceover": "Hạnh ngồi trước bàn làm việc, nhìn ảnh trang sổ trên điện thoại. Vậy là luật cô Diệu đã dặn ngược. Lệ chưa từng xin lời nói. Chị chỉ cần ba tiếng gõ.",
+     "camera": "Medium shot at the desk",
+     "action": "Hanh sits at her desk holding a phone showing a photo of the notebook and staring at the white wall, a pencil in her hand",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "dem",
+     "motion": "The phone screen dims and Hanh's pencil taps once against her lip"
+    },
+    {
+     "title": "Kế hoạch bốn người",
+     "voiceover": "Ở quán cà phê, Quang vẽ sơ đồ tầng lên khăn giấy. Bốn người chia nhau ba vị trí: Hạnh ở đầu giường, Quang trong 1308, Vy ngoài cửa. Bác Tâm gác cầu thang.",
+     "camera": "Medium shot around the table",
+     "action": "Vy, Hanh, Quang and Bac Tam sit around a cafe table, Quang drawing a floor plan on a paper napkin",
+     "characters": [
+      "vy",
+      "hanh",
+      "quang",
+      "tam"
+     ],
+     "location": "quancafe",
+     "mood": "am-ap",
+     "motion": "Quang's pen finishes a line on the napkin while Vy leans closer"
+    },
+    {
+     "title": "Gác cầu thang",
+     "voiceover": "Bác Tâm tắt camera sảnh, khóa cửa kính, lên ngồi bậc thang cuối tầng mười ba, đèn pin đặt trên đùi. Lần này, ông không nghĩ đó là chuột nữa.",
+     "camera": "Wide shot of the corridor",
+     "action": "Bac Tam sits on the top step of the staircase at the corridor end with a flashlight in his lap looking toward door 1308",
+     "characters": [
+      "tam"
+     ],
+     "location": "hanhlang",
+     "mood": "dem",
+     "motion": "The flashlight beam on his lap flickers and his eyes narrow toward the corridor"
+    },
+    {
+     "title": "Câu hỏi đến sớm",
+     "voiceover": "Mười một giờ năm mươi chín, Hạnh áp tay lên bức tường lạnh. Giọng khàn thì thầm trước một phút: “Có ai ở đó không?” Dưới bàn tay cô, hơi lạnh bỗng ấm lên.",
+     "camera": "Close shot of her hand on the wall",
+     "action": "Hanh sits at the headboard with her palm flat against the cold white wall and her other hand over her mouth",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "am-phu",
+     "motion": "A pale hand-shaped glow appears on the other side of the wall under her palm"
+    },
+    {
+     "title": "Tiếng gõ thứ nhất",
+     "voiceover": "Hạnh nhắm mắt, gõ một tiếng lên tường. Cốc. Bên kia im bặt, như người sắp khóc. Tay cô run, sợ mất thêm giọng, nhưng không rút lại.",
+     "camera": "Close shot of her knuckles",
+     "action": "Hanh knocks once with her knuckles on the white wall at the headboard with her eyes shut tight",
+     "characters": [
+      "hanh"
+     ],
+     "location": "phongngu",
+     "mood": "dem",
+     "motion": "The knock sends a faint ripple across the white wall and her shoulders jump"
+    },
+    {
+     "title": "Tiếng gõ thứ hai",
+     "voiceover": "Trong căn 1308, Quang nghe tiếng gõ dội sang. Anh gõ tiếng thứ hai vào cánh tủ thu âm. Cốc. Đèn trán anh tắt phụt, chỉ còn ánh đèn đường qua cửa sổ.",
+     "camera": "Medium shot in the dark room",
+     "action": "Quang knocks on the wooden recording cabinet in the dusty apartment as his headlamp goes dark leaving only the window light",
+     "characters": [
+      "quang"
+     ],
+     "location": "can1308",
+     "mood": "dem",
+     "motion": "A second muffled knock echoes from the cabinet and the window light brightens slightly"
+    },
+    {
+     "title": "Tiếng gõ thứ ba",
+     "voiceover": "Ngoài hành lang, Vy gõ tiếng thứ ba lên cửa 1308. Cánh cửa tự mở nhẹ. Gió lạnh thổi qua, mang mùi hoa sữa dịu, như có ai vừa đi ngang qua cô.",
+     "camera": "Low angle at the door",
+     "action": "Vy raises her fist from knocking on the door of 1308 as the door swings open slowly and her ponytail lifts in a breeze",
+     "characters": [
+      "vy"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu",
+     "motion": "The door swings wider and white petals drift out into the corridor"
+    },
+    {
+     "title": "Ba tiếng đã đủ",
+     "voiceover": "Lệ đứng giữa căn hộ trống, dang tay. Ánh sáng nhạt rơi khỏi chị như bụi mịn, bay về phía cửa. Ba tiếng gõ đã đủ. Chị trả lại giọng cho từng người.",
+     "camera": "Soft wide shot",
+     "action": "Le stands in the middle of the dusty apartment 1308 with her arms open while pale light drifts from her like fine dust toward the door",
+     "characters": [
+      "le"
+     ],
+     "location": "can1308",
+     "mood": "am-ap",
+     "motion": "More pale light drifts from her sleeves toward the door and her hair lifts gently"
+    },
+    {
+     "title": "Em tôi cười",
+     "voiceover": "Giọng cô Diệu trở về cổ họng. Em gái bà đứng đó, gần như trong suốt. “Chị xin lỗi vì không nghe điện thoại hôm ấy.” Lệ nhìn chị, và mỉm cười.",
+     "camera": "Medium shot of the two sisters",
+     "action": "Co Dieu stands facing a translucent Le in the corridor with tears on her face while Le smiles gently",
+     "characters": [
+      "diu",
+      "le"
+     ],
+     "location": "hanhlang",
+     "mood": "hoi-tuong",
+     "motion": "Le's translucent hand rises toward Co Dieu's face as the tears fall"
+    },
+    {
+     "title": "Sáng hôm sau",
+     "voiceover": "Sáng hôm sau, bức tường im lặng. Giọng Hạnh vẫn khàn nhưng đã nói được. Cô Diệu mở cửa 1308, kéo hết vải trắng, cho nắng đầu tiên rọi vào sau tám năm.",
+     "camera": "Wide shot of the living room",
+     "action": "Hanh stands at the sunlit living room window holding a cup of tea and looking at the white wall now lit by morning light",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "am-ap",
+     "motion": "Steam rises from the cup and a soft shaft of sunlight moves across the wall"
+    },
+    {
+     "title": "Hoa trắng ở sảnh",
+     "voiceover": "Cuối tuần, cô Diệu đặt bó hoa trắng và thắp hương ở sảnh. Từ đó, mỗi đêm bác Tâm đều gõ nhẹ vào tường cầu thang ba tiếng rồi mới về.",
+     "camera": "Medium shot in the lobby",
+     "action": "Bac Tam gently knocks three times on the lobby wall beside a small altar with white flowers and burning incense",
+     "characters": [
+      "tam"
+     ],
+     "location": "baove",
+     "mood": "hoi-tuong",
+     "motion": "The incense smoke leans toward the wall as Bac Tam's knuckles knock a third time"
+    },
+    {
+     "title": "Căn bên kia",
+     "voiceover": "Một tuần sau, có tiếng gõ từ phía căn 1306. Qua mắt thần, hành lang trống. Rồi từ tường bên kia, giọng Hạnh thì thầm: “Có ai ở đó không?” Cô chưa mở miệng.",
+     "camera": "Close shot of the peephole",
+     "action": "Hanh stands at her front door of 1307 with her eye to the peephole while the corridor beyond is empty and the light flickers",
+     "characters": [
+      "hanh"
+     ],
+     "location": "can1307",
+     "mood": "am-phu",
+     "motion": "The sliver of corridor seen through the peephole shows a long pale shadow sliding along the floor"
+    }
+   ],
+   "khung_dong": 15
+  }
+ ]
+}

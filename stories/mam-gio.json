@@ -1,0 +1,702 @@
+{
+ "series": "mam-gio",
+ "name": "Nhà họ Lục",
+ "niche": "Luật cấm trong sinh hoạt",
+ "title": "Đừng ngồi vào chỗ trống trên mâm cơm giỗ",
+ "title_highlight": "chỗ trống",
+ "summary": "Mai lớn lên với lời dặn của bà: mâm giỗ phải dọn mười bộ bát đũa, bộ thứ mười dành cho một người khách không ai nhìn thấy.",
+ "rules": [
+  "Mâm giỗ nhà họ Lục dọn mười bộ bát đũa cho chín người sống: đừng ngồi vào chỗ trống, đừng dọn chén ấy khi nén hương cuối chưa tàn.",
+  "Chén của ông Khách chỉ đầy bằng tay người sống. Ông là Lục Văn Tám, người bị gạch tên khỏi gia phả, chỉ được lộ ở bài 1 và bài 2.",
+  "Ai ăn cơm của ông Khách thì ở lại bàn của ông. Chuông đồng trên cổ Mai rung khi ông đến gần."
+ ],
+ "cover": {
+  "characters": [
+   "mai",
+   "khach"
+  ],
+  "location": "gian",
+  "action": "Mai stands at the long table in front, one hand around the bronze bell at her neck; the Guest sits in the tall chair at the far end of the table behind her, head bowed over his empty white bowl",
+  "mood": "am-phu"
+ },
+ "characters": [
+  {
+   "id": "mai",
+   "name": "Mai",
+   "age": 27,
+   "role": "Nhân vật chính, nhân viên dọn tiệc nhà hàng, cháu gái bà Sáu",
+   "face": "soft oval face, calm medium-brown eyes with double eyelids, a thin pale scar on the chin, straight eyebrows, a small nose",
+   "hair": "shoulder-length wavy black hair tucked behind both ears",
+   "outfit": "a cream linen blouse with rolled sleeves, black trousers, white canvas sneakers",
+   "signature_prop": "a small bronze bell on a red cord around her neck"
+  },
+  {
+   "id": "mai9",
+   "name": "Mai at nine",
+   "age": 9,
+   "role": "Mai mười tám năm trước, chỉ dùng cho hồi tưởng",
+   "same_face_as": "mai",
+   "face": "round childlike face, wide frightened brown eyes, a small plaster on the chin, straight thin eyebrows",
+   "hair": "two short braids tied with red ribbons",
+   "outfit": "a faded yellow cotton dress with a white collar, bare feet",
+   "signature_prop": "a bare red cord around her neck with no bell"
+  },
+  {
+   "id": "basau",
+   "name": "Ba Sau, the grandmother",
+   "age": 74,
+   "role": "Bà nội của Mai, người giữ luật mâm giỗ",
+   "face": "round deeply wrinkled face, cloudy grey-brown kind eyes, a brown mole on the right cheek, thin pressed lips",
+   "hair": "thin silver hair in a tight bun fixed with a bone hairpin",
+   "outfit": "a dark brown ao ba ba blouse with a checkered scarf over the shoulders, black loose trousers, worn rubber sandals",
+   "signature_prop": "a string of dark wooden prayer beads around her neck"
+  },
+  {
+   "id": "khoa",
+   "name": "Khoa, the cousin",
+   "age": 33,
+   "role": "Anh họ hiền lành từ thành phố về giỗ, người dọn chén của ông Khách",
+   "face": "square tired face, kind round dark eyes, short stubble, thick straight eyebrows",
+   "hair": "short black hair, slightly messy",
+   "outfit": "a light blue shirt with the sleeves rolled up, grey chinos, brown leather shoes",
+   "signature_prop": "a small black camera hanging on a strap at his chest"
+  },
+  {
+   "id": "bi",
+   "name": "Bi, Khoa's daughter",
+   "age": 5,
+   "role": "Con gái anh Khoa, đứa trẻ ngồi vào ghế trống",
+   "face": "round cheeks, big bright black eyes, a tiny nose, a small gap between the front teeth",
+   "hair": "short black bob with straight bangs",
+   "outfit": "a pink dress with small white dots, red plastic sandals",
+   "signature_prop": "a small white stuffed rabbit with a blue ribbon, always hugged to her chest"
+  },
+  {
+   "id": "khach",
+   "name": "Luc Van Tam, the Guest",
+   "age": 28,
+   "role": "Ông Khách, thực thể ngồi ở chỗ trống, anh ruột của ông nội bị gạch tên",
+   "face": "long narrow very pale face, heavy-lidded half-closed dark eyes, a thin straight mouth, a short scar slicing through the left eyebrow",
+   "hair": "black hair combed back under a small black cloth turban",
+   "outfit": "a long faded grey ao dai tunic with frayed hems over loose dark trousers, bare feet",
+   "signature_prop": "a chipped white porcelain rice bowl held in both hands"
+  }
+ ],
+ "locations": [
+  {
+   "id": "gian",
+   "name": "Gian chính nhà họ Lục",
+   "look": "the main hall of an old rural northern Vietnamese house at dusk, a long dark-wood table covered with a white cloth and set for a memorial feast with ten pairs of white bowls and chopsticks, a tall carved wooden chair standing empty at the far end of the table facing the door, a bowl and chopsticks in front of it, a hanging yellow bulb above the table, a wooden door to the yard on the right, an altar alcove glowing orange on the back wall"
+  },
+  {
+   "id": "bantho",
+   "name": "Gian thờ",
+   "look": "a small altar alcove of a rural house, a dark red lacquered altar, a framed black-and-white portrait of an old man in the center, a brass incense burner with three burning sticks on the right, a plate of fruit on the left, a red candle on each side, a red-bound family ledger lying on the altar table, warm orange candlelight"
+  },
+  {
+   "id": "bep",
+   "name": "Bếp củi",
+   "look": "a rural kitchen, a wood-fired clay stove on the left with a steaming pot, a row of copper pots hanging on the back wall, a wooden prep table in the center covered with food bowls, a small window on the right showing blue evening light, one bare bulb overhead"
+  },
+  {
+   "id": "sanvuon",
+   "name": "Sân trước và giếng",
+   "look": "the front yard of a rural house at night, a stone-ringed old well in the center, a frangipani tree on the left, a rusty iron gate at the back opening onto a dark dirt road, a single bulb on a wooden porch pole on the right, cold blue moonlight"
+  },
+  {
+   "id": "phongba",
+   "name": "Phòng bà Sáu",
+   "look": "a small old bedroom, a wooden plank bed with a white mosquito net on the left, a wooden wardrobe with a round mirror on the right, a tiny shuttered window at the back with moonlight, a kerosene lamp on a stool beside the bed"
+  },
+  {
+   "id": "nhahang",
+   "name": "Sảnh tiệc nhà hàng",
+   "look": "a modern restaurant banquet hall at night, round tables with white cloths and rows of bowls and chopsticks, tall glass windows on the left showing city lights, gold chandeliers overhead, a service door on the right"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Chén của người khách",
+   "youtube": {
+    "title": "Đừng ngồi vào chỗ trống trên mâm cơm giỗ | Tập 1",
+    "text": "“Mâm giỗ dọn mười bộ. Đừng ngồi chỗ trống. Đừng dọn chén ấy khi hương chưa tàn.”\n\nMai nhớ lời bà từ năm chín tuổi. Cho đến khi một người hiền lành dọn chén của ông Khách.\n\nNếu nhà bạn có một chỗ trống trên mâm cơm giỗ, bạn có dám ngồi vào không?"
+   },
+   "scenes": [
+    {
+     "title": "Chỗ trống năm chín tuổi",
+     "voiceover": "Năm chín tuổi, tôi cãi lời bà, trèo lên chiếc ghế trống đầu mâm giỗ. Cả nhà tưởng tôi nghịch.",
+     "camera": "Wide shot from the door looking down the table",
+     "action": "Mai at nine climbs onto the tall empty carved chair at the end of the table while the adults laugh and Ba Sau reaches out too late",
+     "characters": [
+      "mai9",
+      "basau"
+     ],
+     "location": "gian",
+     "mood": "hoi-tuong",
+     "label": "Mười tám năm trước"
+    },
+    {
+     "title": "Cơn sốt",
+     "voiceover": "Đêm ấy tôi sốt cao rồi ngừng thở. Bà ôm tôi khóc, cả nhà bảo hết cách.",
+     "camera": "High angle over the bed",
+     "action": "Mai at nine lies stiff and pale on the plank bed under the net while Ba Sau cradles her and weeps, the kerosene lamp guttering",
+     "characters": [
+      "mai9",
+      "basau"
+     ],
+     "location": "phongba",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Người ngồi chân giường",
+     "voiceover": "Tôi thấy một người lạ ngồi chân giường, bưng chén cơm trắng. Ông nói: đừng ăn, bà cháu đã trả giá cho cháu về.",
+     "camera": "Low angle from the pillow looking at the foot of the bed",
+     "action": "The Guest sits at the foot of the plank bed holding the white rice bowl toward the dying girl, steam rising from it, while Mai at nine lies looking at him",
+     "characters": [
+      "mai9",
+      "khach"
+     ],
+     "location": "phongba",
+     "mood": "am-phu",
+     "motion": "His half-closed eyes slowly open and the rice steam curls toward the girl"
+    },
+    {
+     "title": "Chiếc chuông đồng",
+     "voiceover": "Sáng ra tôi tỉnh dậy. Bà đeo vào cổ tôi chiếc chuông đồng nhỏ, rồi dặn những điều tôi nhớ suốt đời.",
+     "camera": "Warm medium shot at the altar",
+     "action": "Ba Sau kneels in front of Mai at nine and ties the small bronze bell onto the red cord around her neck",
+     "characters": [
+      "basau",
+      "mai9"
+     ],
+     "location": "bantho",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Ba lời dặn",
+     "voiceover": "Mâm giỗ dọn mười bộ. Đừng ngồi chỗ trống. Đừng dọn chén ấy khi hương chưa tàn. Chén chỉ đầy bằng tay người sống.",
+     "camera": "Close two-shot at the table",
+     "action": "Ba Sau holds up three fingers in front of Mai at nine and points at the tenth bowl at the end of the table",
+     "characters": [
+      "basau",
+      "mai9"
+     ],
+     "location": "gian",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Về quê",
+     "voiceover": "Mười tám năm sau, tôi về quê dự giỗ ông. Chuông đồng vẫn đeo trên cổ, chưa một lần tôi tháo ra.",
+     "camera": "Wide shot through the gate",
+     "action": "Mai stands at the rusty gate with a small travel bag and looks at the lit porch, her hand resting on the bell",
+     "characters": [
+      "mai"
+     ],
+     "location": "sanvuon",
+     "mood": "dem",
+     "label": "Giỗ ông nội"
+    },
+    {
+     "title": "Mười bộ bát đũa",
+     "voiceover": "Tôi làm nghề dọn tiệc nên bàn nào cũng xếp đều tay. Nhà này, tôi vẫn dọn mười bộ như bà dặn.",
+     "camera": "Medium shot along the table",
+     "action": "Mai places the tenth pair of chopsticks beside the white bowl at the end of the table while Ba Sau watches from the doorway",
+     "characters": [
+      "mai",
+      "basau"
+     ],
+     "location": "gian",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Anh Khoa và bé Bi",
+     "voiceover": "Anh Khoa, con bác cả, về từ thành phố với bé Bi. Anh hiền lắm, gặp ai cũng cúi chào.",
+     "camera": "Medium shot at the gate",
+     "action": "Khoa bows politely to Ba Sau on the porch while Bi hides half behind his leg",
+     "characters": [
+      "khoa",
+      "bi",
+      "basau"
+     ],
+     "location": "sanvuon",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Canh nóng",
+     "voiceover": "Khách đông, thiếu một chỗ cho Bi. Tôi còn ở bếp bưng canh, không kịp nói gì.",
+     "camera": "Over-the-shoulder shot in the kitchen",
+     "action": "Mai lifts a big steaming pot of soup off the stove, glancing anxiously toward the doorway",
+     "characters": [
+      "mai"
+     ],
+     "location": "bep",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Anh Khoa dọn chén",
+     "voiceover": "Anh Khoa nhấc chén thứ mười đặt sang bên, bế Bi ngồi vào ghế trống. Chuông trên cổ tôi bỗng kêu.",
+     "camera": "Wide shot from the kitchen door",
+     "action": "Khoa sets the tenth bowl aside on the cloth and lifts Bi into the tall empty chair, while Mai freezes in the doorway with the soup pot in both hands",
+     "characters": [
+      "khoa",
+      "bi",
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "dem"
+    },
+    {
+     "title": "Cười với khoảng không",
+     "voiceover": "Bi cười với khoảng không bên cạnh. Sau lưng con bé, một người cao gầy mặc áo dài xám đã đứng đó.",
+     "camera": "Low angle behind Bi's chair",
+     "action": "Bi giggles and holds out her rabbit toward the empty air while the tall figure of the Guest stands right behind her chair holding his bowl",
+     "characters": [
+      "bi",
+      "khach"
+     ],
+     "location": "gian",
+     "mood": "am-phu",
+     "motion": "The Guest slowly lowers his head until his half-closed eyes are level with Bi's hair"
+    },
+    {
+     "title": "Luật của ông Khách",
+     "voiceover": "Bà thì thào: ông Khách không hại ai. Ông chỉ giữ luật. Ai ngồi chỗ ông, người ấy thành khách của ông.",
+     "camera": "Close shot at the altar",
+     "action": "Ba Sau grips Mai's wrist with trembling fingers, her prayer beads swinging, the three incense sticks burned almost down",
+     "characters": [
+      "basau",
+      "mai"
+     ],
+     "location": "bantho",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Chén cơm tự đầy",
+     "voiceover": "Chén cơm đầy lên từ lúc nào không ai thấy. Bi cầm đũa, miệng há ra. Nén hương cuối còn một đốt tay.",
+     "camera": "Close shot over the bowl",
+     "action": "The tenth bowl in front of Bi is piled with steaming white rice, Bi lifts her chopsticks toward her mouth, Khoa grabs her small wrist",
+     "characters": [
+      "bi",
+      "khoa"
+     ],
+     "location": "gian",
+     "mood": "dem",
+     "motion": "Bi's chopsticks rise toward her mouth as a spoon of rice trembles on them"
+    },
+    {
+     "title": "Ba đêm",
+     "voiceover": "Ông Khách cúi nhìn anh Khoa. Ông nói rất nhỏ: ba đêm nữa, ta đến lấy lại chỗ ngồi. Rồi hương tàn, ông tan vào bóng tối.",
+     "camera": "Wide shot of the hall",
+     "action": "The Guest stands behind Khoa who holds Bi tightly, the last incense stick glowing on the altar behind, Mai at the table with her fist around the bell",
+     "characters": [
+      "khach",
+      "khoa",
+      "bi",
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Tấm ảnh sau khung",
+     "voiceover": "Sau khung ảnh ông nội, tôi tìm thấy tấm ảnh hai cậu bé. Cậu lớn có vết sẹo ngang lông mày. Mặt sau ghi: Lục Văn Tám.",
+     "camera": "Close shot on the altar",
+     "action": "Mai holds up a faded old photo of two boys behind the portrait frame and turns it over to read the ink on the back, the portrait leaning beside her",
+     "characters": [
+      "mai"
+     ],
+     "location": "bantho",
+     "mood": "hoi-tuong",
+     "label": "Lục Văn Tám"
+    }
+   ]
+  },
+  {
+   "arc": "Bài 2: Cái tên bị gạch",
+   "youtube": {
+    "title": "Cái tên bị gạch đỏ trong gia phả | Tập 2",
+    "text": "Trong gia phả có một dòng bị gạch đỏ, mạnh tay đến rách giấy.\n\nMười tám năm bà trả ông Khách bằng tuổi thọ. Giờ đến lượt người đã dọn chén của ông.\n\nBạn có biết trong nhà mình có cái tên nào đã bị quên không?"
+   },
+   "scenes": [
+    {
+     "title": "Đoạn quay đêm qua",
+     "voiceover": "Anh Khoa mở đoạn quay đêm qua. Cái ghế đầu mâm trống trơn, mà chén cơm vơi dần. Có tiếng thìa gõ vào bát.",
+     "camera": "Close shot over the camera screen",
+     "action": "Khoa holds out his camera to Mai across the kitchen table, its small screen glowing with the footage of the empty chair and a steaming bowl",
+     "characters": [
+      "khoa",
+      "mai"
+     ],
+     "location": "bep",
+     "mood": "dem"
+    },
+    {
+     "title": "Bi ăn trong mơ",
+     "voiceover": "Đêm thứ nhất, Bi ngồi dậy khi mắt còn nhắm. Miệng con bé nhai chậm, như đang ăn cơm của ai.",
+     "camera": "High angle on the bed",
+     "action": "Bi sits up on the plank bed under the net hugging her rabbit with her eyes shut, her cheeks moving as if chewing",
+     "characters": [
+      "bi"
+     ],
+     "location": "phongba",
+     "mood": "dem",
+     "motion": "Her eyes stay shut while her jaw keeps chewing and her head turns toward the door"
+    },
+    {
+     "title": "Dòng bị gạch đỏ",
+     "voiceover": "Anh Khoa lật gia phả đời thứ ba. Một dòng bị gạch đỏ, mạnh tay đến rách giấy: Lục Văn Tám.",
+     "camera": "Close over-the-shoulder shot at the altar",
+     "action": "Khoa holds the red-bound ledger open on the altar table while Mai points at one line struck through with heavy red ink",
+     "characters": [
+      "khoa",
+      "mai"
+     ],
+     "location": "bantho",
+     "mood": "am-phu",
+     "label": "Gia phả họ Lục"
+    },
+    {
+     "title": "Bà lảng đi",
+     "voiceover": "Tôi hỏi bà, ông Khách là ai. Bà lắc đầu, ho khan: phần mâm cúng thôi, đừng tìm hiểu.",
+     "camera": "Warm two-shot on the bedside",
+     "action": "Ba Sau turns her face away from Mai and coughs into her sleeve while Mai kneels beside the plank bed holding the old photo",
+     "characters": [
+      "mai",
+      "basau"
+     ],
+     "location": "phongba",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Ngoài cổng",
+     "voiceover": "Đêm thứ hai, ông Khách đứng ngoài cổng. Chén trong tay ông trống không. Mỗi đêm ông lại bước vào gần hơn.",
+     "camera": "Wide shot from the porch",
+     "action": "The Guest stands just outside the rusty gate in the moonlight holding his empty bowl, the porch bulb barely reaching his bare feet",
+     "characters": [
+      "khach"
+     ],
+     "location": "sanvuon",
+     "mood": "am-phu",
+     "motion": "He lifts one bare foot and steps across the gate line into the yard"
+    },
+    {
+     "title": "Điều bà giấu",
+     "voiceover": "Bà nói thật: mười tám năm trước bà quỳ xin ông cho cháu sống. Bà đổi bằng thứ duy nhất bà có: tuổi thọ.",
+     "camera": "Close shot on the bedside lamp",
+     "action": "Ba Sau sits on the edge of the plank bed gripping her prayer beads, the lamp lighting half her face, Mai kneeling at her knees",
+     "characters": [
+      "basau",
+      "mai"
+     ],
+     "location": "phongba",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Hai cậu bé",
+     "voiceover": "Ông Tám là anh ruột ông nội. Hồi lụt năm bảy lăm, ông Bảy lên thuyền cứu cả nhà và bỏ anh ở lại. Từ đó cả nhà gạch tên ông.",
+     "camera": "Close shot on the photo",
+     "action": "Ba Sau holds the faded photo of the two boys out toward Mai with a shaking hand, her thumb on the taller boy's scarred eyebrow",
+     "characters": [
+      "basau",
+      "mai"
+     ],
+     "location": "phongba",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Mười tám năm tuổi",
+     "voiceover": "Mỗi giỗ, bà trả ông một năm tuổi thọ. Tóc bà bạc như sương, lưng còng như cây tre già.",
+     "camera": "Medium shot at the altar",
+     "action": "Ba Sau lights incense with unsteady fingers, bent over the altar table, her bun almost fully silver",
+     "characters": [
+      "basau"
+     ],
+     "location": "bantho",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Tóc bạc một mảng",
+     "voiceover": "Sáng đêm thứ hai, tóc anh Khoa bạc đi một mảng. Anh cười gượng. Tôi biết ông đang lấy lại những gì anh đã dọn đi.",
+     "camera": "Warm medium shot at the table",
+     "action": "Khoa lifts his hand to a wide streak of grey hair at his temple while Bi eats porridge beside him without noticing",
+     "characters": [
+      "khoa",
+      "bi"
+     ],
+     "location": "gian",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Anh chỉ muốn có chỗ cho con",
+     "voiceover": "Anh Khoa nghẹn giọng: anh chỉ muốn con có chỗ ngồi. Tôi nắm vai anh: không ai trách, nhưng ông đã tính phần.",
+     "camera": "Close two-shot in the kitchen",
+     "action": "Khoa sits hunched on a stool with his hands over his face while Mai stands and grips his shoulder",
+     "characters": [
+      "khoa",
+      "mai"
+     ],
+     "location": "bep",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Giữa sân",
+     "voiceover": "Đêm thứ ba, ông Khách đã đi được nửa sân. Chuông trên cổ tôi nóng rực như than.",
+     "camera": "Wide shot across the yard",
+     "action": "The Guest walks past the old well toward the porch carrying his bowl, Mai stands on the porch clutching the glowing bell",
+     "characters": [
+      "khach",
+      "mai"
+     ],
+     "location": "sanvuon",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Cây bút lông",
+     "voiceover": "Bà trao tôi cây bút lông. Bà nói: người chết không viết nổi tên mình, chỉ tay người sống mới trả được tên cho ông.",
+     "camera": "Close shot on hands",
+     "action": "Ba Sau presses a brush pen and an ink stone into Mai's hands on the bed, her prayer beads wound around her wrist",
+     "characters": [
+      "basau",
+      "mai"
+     ],
+     "location": "phongba",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Bà ngã",
+     "voiceover": "Bà chưa dứt lời đã gục xuống. Anh Khoa đỡ kịp. Ngoài sân có tiếng chén sứ gõ vào nhau.",
+     "camera": "Wide shot from the doorway",
+     "action": "Ba Sau collapses sideways off the stool and Khoa catches her, Mai whirls toward the open door of the dark hall",
+     "characters": [
+      "basau",
+      "khoa",
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "dem"
+    },
+    {
+     "title": "Ông ngồi vào ghế",
+     "voiceover": "Ông Khách đã ngồi vào ghế đầu mâm. Ông ngẩng lên, nhìn tôi: nén hương cuối, ta chờ cháu một lời.",
+     "camera": "Low angle from the table",
+     "action": "The Guest sits in the tall carved chair at the end of the table holding his empty bowl on the cloth, Mai stands at the far end facing him",
+     "characters": [
+      "khach",
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "am-phu",
+     "motion": "His head rises slowly and his half-closed eyes open fully, fixed on Mai"
+    },
+    {
+     "title": "Một nén hương",
+     "voiceover": "Chỉ còn một nén hương. Tôi mở gia phả, cầm bút lông, tay run. Cả nhà nhìn tôi, và một người chưa có tên.",
+     "camera": "Close over-the-shoulder shot",
+     "action": "Mai holds the brush pen above the open ledger at the table, ink dripping from the tip, the last incense stick glowing red in the altar behind her",
+     "characters": [
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "am-phu"
+    }
+   ]
+  },
+  {
+   "arc": "Bài cuối: Mời ông dùng cơm",
+   "youtube": {
+    "title": "Mời ông dùng cơm | Tập cuối",
+    "text": "Chén chỉ đầy bằng tay người sống. Cái tên chỉ trở về khi có người dám viết lại.\n\nMai cầm bút lông, và đêm thứ ba chỉ còn một nén hương.\n\nBạn có dám gọi tên một người mà cả nhà đã chọn quên?"
+   },
+   "scenes": [
+    {
+     "title": "Ba nét mực",
+     "voiceover": "Tôi viết từng nét: Lục, Văn, Tám. Mực đen phủ lên vệt gạch đỏ ngày xưa, và vệt đỏ rỉ ra như máu.",
+     "camera": "Extreme close shot on the ledger",
+     "action": "Mai's hand writes the name in black ink on the ledger line, a red stain bleeding up through the paper around the brush",
+     "characters": [
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "am-phu",
+     "label": "Lục Văn Tám"
+    },
+    {
+     "title": "Bằng tay người sống",
+     "voiceover": "Chén chỉ đầy bằng tay người sống. Tôi múc cơm trắng, dâng lên bằng hai tay. Cơm còn nóng.",
+     "camera": "Medium shot across the table",
+     "action": "Mai ladles white rice from a wooden rice tub into the tenth bowl at the table and lifts the bowl with both hands toward the seated Guest",
+     "characters": [
+      "mai",
+      "khach"
+     ],
+     "location": "gian",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Bát cơm được nhận",
+     "voiceover": "Ông Khách đưa hai tay ra nhận. Bàn tay ông run, hơi cơm bốc lên làm mờ cả gương mặt.",
+     "camera": "Close shot on the hands",
+     "action": "The Guest reaches both hands out and takes the full bowl from Mai's palms, steam billowing between them",
+     "characters": [
+      "khach",
+      "mai"
+     ],
+     "location": "gian",
+     "mood": "hoi-tuong",
+     "motion": "His trembling fingers close around the bowl and the steam swirls up around his face"
+    },
+    {
+     "title": "Lời mời",
+     "voiceover": "Tôi nói to, từng chữ một: ông Lục Văn Tám, mời ông dùng cơm. Cả căn nhà lặng đi.",
+     "camera": "Wide shot of the hall",
+     "action": "Mai stands straight at the table with her hands pressed together at her chest, Khoa and Ba Sau standing together at the far door, the Guest seated with the bowl",
+     "characters": [
+      "mai",
+      "khach",
+      "khoa",
+      "basau"
+     ],
+     "location": "gian",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Gương mặt cũ",
+     "voiceover": "Ông ăn chậm, từng thìa một. Gương mặt ông dần rõ lại: một chàng trai hai mươi tám tuổi, vết sẹo ngang lông mày.",
+     "camera": "Close portrait shot",
+     "action": "The Guest eats a spoon of rice from the bowl with his eyes now fully open and shining, warm colour returning to his face",
+     "characters": [
+      "khach"
+     ],
+     "location": "gian",
+     "mood": "hoi-tuong",
+     "motion": "His pale face slowly fills with warm colour and his thin mouth curves into a small smile"
+    },
+    {
+     "title": "Anh Tám",
+     "voiceover": "Bà Sáu gọi khẽ: anh Tám. Hóa ra bà từng là người ông hẹn cưới, trước mùa lụt ấy. Năm mươi năm bà giữ chỗ cho ông.",
+     "camera": "Warm two-shot",
+     "action": "Ba Sau stands on Khoa's arm at the end of the table with tears running down her face, reaching a trembling hand toward the Guest",
+     "characters": [
+      "basau",
+      "khach"
+     ],
+     "location": "gian",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Hết nợ",
+     "voiceover": "Ông đặt chén xuống, nhìn bà thật lâu. Ông nói: bà không còn nợ ta nữa. Mái tóc anh Khoa đen lại.",
+     "camera": "Medium shot",
+     "action": "The Guest rests the empty bowl on the cloth and lays two fingers on Ba Sau's wrist, Khoa beside them touching his own hair in disbelief",
+     "characters": [
+      "khach",
+      "basau",
+      "khoa"
+     ],
+     "location": "gian",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bi vẫy tay",
+     "voiceover": "Bi vẫy tay chào ông Khách. Ông cúi xuống, đặt vào tay con bé một hạt cơm trắng nhỏ như hạt gạo cúng.",
+     "camera": "Low warm shot",
+     "action": "Bi waves with her rabbit's paw at the Guest who crouches to her height, Khoa's hand on her shoulder",
+     "characters": [
+      "bi",
+      "khach",
+      "khoa"
+     ],
+     "location": "sanvuon",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Chiếc chuông",
+     "voiceover": "Ông chạm vào chuông đồng trên cổ tôi. Từ nay ông chỉ cần một chén cơm mỗi năm, và một cái tên được gọi.",
+     "camera": "Close shot on the bell",
+     "action": "The Guest touches the bronze bell on Mai's red cord with one finger, Mai looking up at him with wet eyes",
+     "characters": [
+      "khach",
+      "mai"
+     ],
+     "location": "bantho",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Đường ra cổng",
+     "voiceover": "Ông bưng chén đi ra cổng. Mỗi bước đi, tiếng chuông trên cổ tôi kêu nhỏ dần, như tiễn một người anh.",
+     "camera": "Wide shot of the dirt road at dawn",
+     "action": "The Guest walks out through the rusty gate carrying his bowl down the dim dirt road, mist on the fields, the family watching from the porch",
+     "characters": [
+      "khach"
+     ],
+     "location": "sanvuon",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Bát đầu tiên",
+     "voiceover": "Sáng hôm sau, bà múc chén cơm đầu tiên, đặt ở đầu mâm. Lần này, không ai còn gọi đó là chỗ trống.",
+     "camera": "Warm wide shot at the table",
+     "action": "Ba Sau ladles rice into the tenth bowl at the end of the table, Mai pours tea, Khoa and Bi seated beside them in morning light",
+     "characters": [
+      "basau",
+      "mai",
+      "khoa",
+      "bi"
+     ],
+     "location": "gian",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Hai tấm ảnh",
+     "voiceover": "Anh Khoa đặt tấm ảnh hai cậu bé cạnh ảnh ông nội. Lần đầu sau năm mươi năm, hai anh em lại ngồi cạnh nhau.",
+     "camera": "Close shot on the altar",
+     "action": "Khoa stands the old photo of the two boys upright beside the portrait on the altar, Mai lighting a fresh incense stick",
+     "characters": [
+      "khoa",
+      "mai"
+     ],
+     "location": "bantho",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Chia tay bà",
+     "voiceover": "Tôi lên xe về thành phố. Bà đứng ở cổng, tay nắm chuỗi hạt. Bà nói: cháu về nhớ ăn cơm đúng bữa.",
+     "camera": "Medium shot at the gate",
+     "action": "Ba Sau stands at the rusty gate with her hand raised and her prayer beads wound in her fingers, Mai turning back from the road with her travel bag",
+     "characters": [
+      "basau",
+      "mai"
+     ],
+     "location": "sanvuon",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bi ôm chặt",
+     "voiceover": "Bi ôm chặt chân tôi không chịu buông. Con bé thì thầm: chị nhớ dọn chén cho ông nhé.",
+     "camera": "Low shot",
+     "action": "Bi hugs Mai's legs tightly at the gate, her face pressed into Mai's trousers, Khoa smiling behind",
+     "characters": [
+      "bi",
+      "mai",
+      "khoa"
+     ],
+     "location": "sanvuon",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bàn tiệc mười một bộ",
+     "voiceover": "Thành phố, tiệc cưới, bàn số chín. Mười khách, mà tôi đếm được mười một bộ bát đũa tôi chưa hề dọn.",
+     "camera": "Medium shot along the banquet table",
+     "action": "Mai stops at the end of a round banquet table and stares at an eleventh bowl and chopsticks placed before a chair that is pulled out",
+     "characters": [
+      "mai"
+     ],
+     "location": "nhahang",
+     "mood": "dem",
+     "motion": "The pulled-out chair slides one inch further back while steam rises from the bowl and the bell on Mai's neck swings",
+     "label": "Bàn số chín"
+    }
+   ]
+  }
+ ]
+}

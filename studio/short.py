@@ -9,7 +9,7 @@ import zlib
 
 from pathlib import Path
 
-from . import cards, jobs, story
+from . import cards, jobs, story, voice
 from .common import CONFIG, STORIES, StudioError, edit_json, log
 
 LIMIT = 9_500_000  # the browser tool takes less than 10 MB per upload
@@ -78,13 +78,27 @@ def lock_sound(name, track, data):
     return bool(locked.get("layers"))
 
 
+def change(name, file):
+    """The owner asked for another track: this story uses it from now on, also in episodes that are built again."""
+    track = Path(file)
+    if not story.load(name) or not track.is_file():
+        raise StudioError("Không thấy truyện hoặc tệp nhạc")
+    own = STORIES / name / "nhac.mp3"
+    if track.resolve() != own.resolve():
+        own.write_bytes(track.read_bytes())
+    (STORIES / name / "nhac.txt").unlink(missing_ok=True)  # a track that needs a credit gets its nhac.txt written again by hand
+    with edit_json(jobs.state_path(name)) as data:
+        data["sound"] = {"youtube": hashlib.sha256(own.read_bytes()).hexdigest()[:16], "layers": False}
+    log(f"{name} dùng nhạc mới: {track.name}")
+
+
 def words(made, post, index, credit):
     """Title and description. A story may carry its own under posts[].youtube: {"title", "text"}."""
     own, last = post.get("youtube", {}), index == len(made["posts"])
     title = own.get("title") or f"{made['title']} | Tập {index}{' (Cuối)' if last else ''}"
     call = "Đăng ký để lên chuyến sau." if last else f"Đăng ký để xem Tập {index + 1}."
-    tags = " ".join(CONFIG["story"]["hashtags"][:4])
-    text = "\n\n".join(filter(None, (own.get("text"), call, "Truyện hư cấu. Hình ảnh tạo bằng AI.", credit, f"#shorts {tags}")))
+    tags = " ".join(made["hashtags"][:4])
+    text = "\n\n".join(filter(None, (own.get("text"), call, made["closing"], credit, f"#shorts {tags}")))
     if len(title) > 100:
         raise StudioError(f"Tiêu đề YouTube dài {len(title)} ký tự, tối đa 100")
     return title, text
@@ -103,12 +117,21 @@ def make(name, index):
     track, credit = music(name)
     with edit_json(jobs.state_path(name)) as data:
         thick = lock_sound(name, track, data)
+    spoken = voice.wanted() and voice.path(name, index).is_file()
+    if voice.wanted() and not spoken:
+        raise StudioError("Bài chưa có giọng đọc; mọi bài phải có giọng đọc trước khi cắt Short")
     title, text = words(made, made["posts"][index - 1], index, credit)
-    if track and thick:
+    if track and thick and not spoken:  # bells and stings would fight with the words
         inputs, graph = layered(name, track)
     else:
         inputs, graph = (["-stream_loop", -1, "-i", track], "[1:a]anull[mix]") if track else ambient(name)
-    graph += f";[mix]loudnorm=I=-16:TP=-1.5:LRA=9,afade=t=in:d=1.5,afade=t=out:st={seconds - 3:.2f}:d=3,aresample=48000[a]"
+    ends = f"afade=t=in:d=0.6,afade=t=out:st={seconds - 2:.2f}:d=2"
+    if spoken:  # the music stays clearly audible on a phone, about 8-12 dB under the voice, and rises in its pauses
+        graph += (f";[0:a]aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2:LRA=8,aresample=48000,asplit[say][key];[mix]highpass=f=60,loudnorm=I=-23:TP=-5:LRA=6,aresample=48000,{ends}[bed]"
+                  ";[bed][key]sidechaincompress=threshold=0.05:ratio=1.8:attack=60:release=400[low]"
+                  ";[say][low]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=0[a]")
+    else:
+        graph += f";[mix]loudnorm=I=-16:TP=-1.5:LRA=9,{ends.replace('d=0.6', 'd=1.5')},aresample=48000[a]"
     rate = round((LIMIT * 8 / seconds - 112_000) * .93)  # bits per second left for the picture
     cards.ffmpeg("-i", source, *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
                  "-c:v", "libx264", "-preset", "slow", "-crf", 23, "-maxrate", rate, "-bufsize", rate * 2, "-pix_fmt", "yuv420p",

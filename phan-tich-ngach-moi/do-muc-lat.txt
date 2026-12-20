@@ -1,0 +1,45 @@
+C4 canh13 cuoi       @106.82s +0.6s |  -26.7/ -14.1 |  -32.3/ -20.5 | tang max +6.4 dB mean +5.6 dB
+--- vung nghi / giong (chuong 1, ban nhac vs sfx2)
+giong ke: sfx2 -15.1/-1.3  nhac -15.6/-1.2
+bia ch4 nen: sfx2 -14.5/-0.8  nhac -15.0/-1.3
+bia ch1: sfx2 -42.7/-27.2  nhac -46.3/-31.2
+--- toan bo cue lan 1: cua so ngan 0.35 s (tieng ngan) hoac 2 s (nen keo dai); 'nghi' = ban nhac khong co giong o do (max < -17 dB)
+am           4 cue,  0 trong quang nghi
+bip          1 cue,  0 trong quang nghi
+buoc        12 cue,  0 trong quang nghi
+but_may      8 cue,  0 trong quang nghi
+chen         6 cue,  1 trong quang nghi | tang max TB +15.6 dB; vi du C1 canh10 @92.2s: nhac -39.6/-29.3 -> sfx2 -31.4/-13.7
+chia_khoa    1 cue,  0 trong quang nghi
+chim         2 cue,  0 trong quang nghi
+chuong_cua   3 cue,  0 trong quang nghi
+chuong_dh    3 cue,  2 trong quang nghi | tang max TB +16.9 dB; vi du C1 canh15 @127.2s: nhac -47.5/-38.1 -> sfx2 -21.0/-12.9
+cong_tac     2 cue,  0 trong quang nghi
+cua_chup     1 cue,  0 trong quang nghi
+cuoi         2 cue,  1 trong quang nghi | tang max TB +6.4 dB; vi du C4 canh13 @106.8s: nhac -32.0/-20.5 -> sfx2 -26.2/-14.1
+dat_do       3 cue,  0 trong quang nghi
+den_long     3 cue,  0 trong quang nghi
+dong_cua     3 cue,  0 trong quang nghi
+dong_ho      1 cue,  0 trong quang nghi
+giay         4 cue,  0 trong quang nghi
+gio         12 cue,  0 trong quang nghi
+giot         1 cue,  0 trong quang nghi
+go           1 cue,  1 trong quang nghi | tang max TB +24.0 dB; vi du C1 canh15 @129.5s: nhac -44.4/-33.8 -> sfx2 -25.9/-9.8
+keo_cat      1 cue,  0 trong quang nghi
+keu_cua      1 cue,  0 trong quang nghi
+khoa         2 cue,  1 trong quang nghi | tang max TB +11.5 dB; vi du C3 canh5 @30.4s: nhac -35.2/-25.6 -> sfx2 -30.8/-14.1
+khoc         1 cue,  0 trong quang nghi
+lat_trang    6 cue,  1 trong quang nghi | tang max TB +9.0 dB; vi du C1 canh3 @26.2s: nhac -34.1/-24.0 -> sfx2 -27.2/-15.0
+lau          1 cue,  0 trong quang nghi
+lo_suoi      3 cue,  0 trong quang nghi
+lo_tat       1 cue,  0 trong quang nghi
+nghen        1 cue,  1 trong quang nghi | tang max TB +12.8 dB; vi du C4 canh4 @33.9s: nhac -35.5/-24.9 -> sfx2 -25.3/-12.1
+nuoc_rot     3 cue,  0 trong quang nghi
+nuoc_xoay    1 cue,  0 trong quang nghi
+run_dua      1 cue,  0 trong quang nghi
+rung         1 cue,  0 trong quang nghi
+suong_tham  16 cue,  0 trong quang nghi
+sut          3 cue,  0 trong quang nghi
+tho_dai     10 cue,  3 trong quang nghi | tang max TB +8.3 dB; vi du C3 canh3 @18.6s: nhac -33.7/-23.4 -> sfx2 -22.0/-10.0
+tim         13 cue,  0 trong quang nghi
+ting         1 cue,  0 trong quang nghi
+xe           2 cue,  0 trong quang nghi

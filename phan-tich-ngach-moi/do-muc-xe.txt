@@ -1,0 +1,88 @@
+cue | cua so | sfx2 mean/max | nhac mean/max
+C1 canh3 bat_tay    @18.46s +0.6s |  -15.7/  -0.7 |  -16.2/  -1.1 | tang max +0.4 dB mean +0.5 dB
+C1 canh3 bam_but    @19.58s +0.6s |  -13.9/  -0.6 |  -14.3/  -0.8 | tang max +0.2 dB mean +0.4 dB
+C1 canh7 dong_co    @51.76s +2.5s |  -15.6/  -0.5 |  -16.3/  -0.9 | tang max +0.4 dB mean +0.7 dB
+C1 canh2 chuoi_hat  @13.40s +0.6s |  -16.6/  -2.6 |  -17.6/  -2.4 | tang max -0.2 dB mean +1.0 dB
+C1 canh10 bip_ghi    @82.06s +0.6s |  -11.6/  -0.9 |  -12.4/  -1.8 | tang max +0.9 dB mean +0.8 dB
+C1 canh12 buoc       @97.74s +0.6s |  -12.8/  -1.3 |  -13.5/  -2.8 | tang max +1.5 dB mean +0.7 dB
+C1 canh14 rem        @115.82s +2.5s |  -16.2/  -1.3 |  -16.8/  -1.5 | tang max +0.2 dB mean +0.6 dB
+C1 canh15 ghi_am     @118.40s +2.5s |  -14.9/  -0.6 |  -15.7/  -1.7 | tang max +1.1 dB mean +0.8 dB
+C2 canh1 xi_hoi     @7.62s +2.5s |  -16.0/  -0.8 |  -16.7/  -1.1 | tang max +0.3 dB mean +0.7 dB
+C2 canh1 cua_xe     @9.70s +2.5s |  -15.6/  -0.1 |  -16.3/  -0.9 | tang max +0.8 dB mean +0.7 dB
+C2 canh3 den_ong    @21.78s +2.5s |  -12.4/  -0.9 |  -13.0/  -1.3 | tang max +0.4 dB mean +0.6 dB
+C2 canh5 giat       @36.00s +0.6s |  -14.4/  -2.1 |  -15.0/  -2.6 | tang max +0.5 dB mean +0.6 dB
+C2 canh10 dong_ho    @75.04s +2.5s |  -16.3/  -1.0 |  -16.8/  -1.7 | tang max +0.7 dB mean +0.5 dB
+C2 canh14 dong_co_tat @101.64s +2.5s |  -16.0/  -1.4 |  -16.7/  -2.0 | tang max +0.6 dB mean +0.7 dB
+C2 canh15 dat_do     @114.60s +0.6s |  -17.5/  -1.7 |  -18.0/  -2.1 | tang max +0.4 dB mean +0.5 dB
+C3 canh8 dong_co    @54.48s +2.5s |  -13.7/  -0.2 |  -14.3/  -0.9 | tang max +0.7 dB mean +0.6 dB
+C3 canh13 ngan_keo   @87.57s +2.5s |  -14.3/  -0.9 |  -15.0/  -1.4 | tang max +0.5 dB mean +0.7 dB
+C3 canh15 cong_tac   @99.19s +0.6s |  -18.8/  -1.2 |  -19.7/  -1.9 | tang max +0.7 dB mean +0.9 dB
+C3 canh15 chuong_gio @104.76s +2.5s |  -16.8/  -1.9 |  -18.3/  -2.9 | tang max +1.0 dB mean +1.5 dB
+C4 canh1 chuong_gio @6.42s +2.5s |  -15.6/  -0.4 |  -16.2/  -1.5 | tang max +1.1 dB mean +0.6 dB
+C4 canh5 bip_ghi    @31.10s +0.6s |  -11.8/  -1.8 |  -12.5/  -2.2 | tang max +0.4 dB mean +0.7 dB
+C4 canh13 dong_ho    @92.68s +2.5s |  -17.1/  -0.4 |  -17.7/  -1.0 | tang max +0.6 dB mean +0.6 dB
+C4 canh14 chim       @96.18s +2.5s |  -13.9/  -0.6 |  -14.5/  -0.9 | tang max +0.3 dB mean +0.6 dB
+C4 canh11 suong_tham @77.76s +2.5s |  -16.9/  -1.9 |  -17.4/  -2.3 | tang max +0.4 dB mean +0.5 dB
+C1 canh9 tho_dai    @74.13s +0.6s |  -16.6/  -0.6 |  -17.5/  -1.4 | tang max +0.8 dB mean +0.9 dB
+C4 canh14 cuoi       @101.86s +0.6s |  -24.9/ -11.8 |  -31.2/ -20.1 | tang max +8.3 dB mean +6.3 dB
+C2 canh12 bam_but    @87.34s +0.6s |  -15.1/  -1.3 |  -15.7/  -1.7 | tang max +0.4 dB mean +0.6 dB
+C3 canh5 buoc       @35.62s +0.6s |  -11.9/  -1.1 |  -12.6/  -1.8 | tang max +0.7 dB mean +0.7 dB
+--- vung nghi / giong (chuong 1, ban nhac vs sfx2)
+giong ke ch1: sfx2 -15.8/-0.9  nhac -16.2/-1.4
+giong ke ch3 (xe dung): sfx2 -16.8/-1.1  nhac -17.4/-1.6
+bia ch4 nen: sfx2 -14.4/-0.8  nhac -14.8/-1.1
+bia ch1: sfx2 -41.7/-26.9  nhac -46.3/-31.2
+--- toan bo cue lan 1: cua so ngan 0.35 s (tieng ngan) hoac 2 s (nen keo dai); 'nghi' = ban nhac khong co giong o do (max < -17 dB)
+bam_but      6 cue,  0 trong quang nghi
+bat_tay      1 cue,  0 trong quang nghi
+ben_xe       2 cue,  0 trong quang nghi
+bip_ghi      4 cue,  0 trong quang nghi
+buoc         8 cue,  0 trong quang nghi
+but_may      1 cue,  0 trong quang nghi
+chen         3 cue,  0 trong quang nghi
+chim         1 cue,  0 trong quang nghi
+chuoi_hat    5 cue,  0 trong quang nghi
+chuong_gio   6 cue,  0 trong quang nghi
+con_trung    2 cue,  0 trong quang nghi
+cong_tac     5 cue,  0 trong quang nghi
+cua_chup     1 cue,  0 trong quang nghi
+cua_xe       1 cue,  0 trong quang nghi
+cuoi         3 cue,  2 trong quang nghi | tang max TB +5.6 dB; vi du C4 canh14 @101.9s: nhac -30.9/-20.1 -> sfx2 -23.1/-11.8
+dat_do       3 cue,  0 trong quang nghi
+den_ong      2 cue,  0 trong quang nghi
+dieu_hoa     2 cue,  0 trong quang nghi
+dong_co      4 cue,  1 trong quang nghi | tang max TB +8.5 dB; vi du C2 canh1 @0.1s: nhac -49.1/-31.3 -> sfx2 -33.7/-22.8
+dong_co_cham  1 cue,  0 trong quang nghi
+dong_co_no   4 cue,  0 trong quang nghi
+dong_co_tat  2 cue,  0 trong quang nghi
+dong_ho      2 cue,  0 trong quang nghi
+dua_bat      1 cue,  0 trong quang nghi
+ghi_am       3 cue,  0 trong quang nghi
+giat         1 cue,  0 trong quang nghi
+giay        16 cue,  0 trong quang nghi
+gio          7 cue,  0 trong quang nghi
+giot         1 cue,  0 trong quang nghi
+go_kinh      1 cue,  0 trong quang nghi
+lat_trang    3 cue,  0 trong quang nghi
+lau          1 cue,  0 trong quang nghi
+lo_dat       1 cue,  0 trong quang nghi
+ngan_keo     1 cue,  0 trong quang nghi
+nghen        1 cue,  1 trong quang nghi | tang max TB +2.9 dB; vi du C3 canh7 @50.1s: nhac -34.0/-19.8 -> sfx2 -31.5/-16.9
+rem          1 cue,  0 trong quang nghi
+run_dua      1 cue,  0 trong quang nghi
+rung_xe      2 cue,  0 trong quang nghi
+suong_tham   6 cue,  0 trong quang nghi
+tho_dai     13 cue,  4 trong quang nghi | tang max TB +11.2 dB; vi du C1 canh15 @119.0s: nhac -44.6/-33.4 -> sfx2 -26.3/-16.5
+tim         16 cue,  0 trong quang nghi
+xe           1 cue,  0 trong quang nghi
+xi_hoi       3 cue,  0 trong quang nghi
+--- giong thang ma (cau 'co' ghost): cua so 0.9 s ngay sau tu, ban nhac vs sfx2
+C1 @111.84s: nhac -13.5/-1.1 -> sfx2 -12.6/-0.1 (tang max +1.0 dB)
+C1 @120.80s: nhac -17.9/-2.7 -> sfx2 -16.9/-1.7 (tang max +1.0 dB)
+C2 @50.76s: nhac -17.8/-1.7 -> sfx2 -16.0/-1.0 (tang max +0.7 dB)
+C2 @106.16s: nhac -16.7/-1.2 -> sfx2 -15.5/-1.0 (tang max +0.2 dB)
+C3 @56.40s: nhac -15.0/-1.3 -> sfx2 -14.0/-0.6 (tang max +0.7 dB)
+C3 @100.48s: nhac -13.0/-1.6 -> sfx2 -11.9/-1.2 (tang max +0.4 dB)
+C4 @73.34s: nhac -18.0/-1.8 -> sfx2 -16.2/-1.1 (tang max +0.7 dB)
+C4 @107.06s: nhac -22.2/-2.0 -> sfx2 -20.5/-1.6 (tang max +0.4 dB)
+C4 @109.22s: nhac -17.2/-3.5 -> sfx2 -16.0/-3.9 (tang max -0.4 dB)

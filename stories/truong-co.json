@@ -1,0 +1,647 @@
+{
+ "series": "truong-co",
+ "name": "Trường Cũ Có Chuyện",
+ "niche": "Tâm linh trường học Sài Gòn",
+ "chuyen_dong": "phim",
+ "title": "Tháp đồng hồ và căn phòng khóa: trường cũ có gì đáng đồn?",
+ "title_highlight": "căn phòng khóa",
+ "summary": "Hai cụm lời đồn học đường ở Sài Gòn, giấu tên trường: cô gái áo dài tím ở tháp đồng hồ và căn phòng khóa quanh năm. Mọi chi tiết đều là lời đồn, có kể cả phía phủ nhận.",
+ "rules": [
+  "Mọi chi tiết đều là lời đồn, nói rõ ai kể, không khẳng định là thật.",
+  "Giấu tên trường, chỉ để lộ những chi tiết có trong chính lời đồn.",
+  "Học sinh chỉ xuất hiện từ phía sau, không hại, không mặt.",
+  "Không nêu tên người thật, không nạn nhân, không vụ án, không tự tử, không bạo lực.",
+  "Chi tiết nguồn gọi là bịa đặt hoặc bị phủ nhận thì nói rõ là bịa hoặc bị phủ nhận."
+ ],
+ "cover": {
+  "characters": [
+   "gv"
+  ],
+  "location": "loi",
+  "mood": "am-phu",
+  "action": "Co Thu stands close in the foreground at dusk in the covered passage looking back over her shoulder toward the viewer with a worried face, behind her the clock tower of the old school rises above the roof and a faint figure in a purple ao dai stands in its small window"
+ },
+ "characters": [
+  {
+   "id": "bv",
+   "name": "Chú Sáu",
+   "age": 58,
+   "role": "Bảo vệ trường",
+   "que_quan": "Long An, miền Nam",
+   "face": "a weathered square face, deep smile lines, small calm eyes, thick short grey eyebrows, a flat nose",
+   "hair": "short grey hair cut very close, a receding hairline",
+   "outfit": "a pale blue short-sleeve security uniform shirt with dark navy trousers and a dark cap, black shoes",
+   "signature_prop": "a heavy ring of keys clipped to his belt",
+   "voice": "Nam Nam Bộ, 55-60 tuổi, trầm, chậm, hay cười"
+  },
+  {
+   "id": "gv",
+   "name": "Cô Thu",
+   "age": 43,
+   "role": "Giáo viên ở lại trực",
+   "que_quan": "Sài Gòn, miền Nam",
+   "face": "an oval face, gentle dark eyes, thin straight eyebrows, a small mole near the right corner of the mouth",
+   "hair": "shoulder-length black hair tied back in a low ponytail",
+   "outfit": "a long cream silk ao dai with a thin green pattern over white trousers, flat shoes",
+   "signature_prop": "a pair of thin gold-rimmed glasses on a chain around her neck",
+   "voice": "Nữ Nam Bộ, 40-45 tuổi, ấm, điềm tĩnh"
+  }
+ ],
+ "locations": [
+  {
+   "id": "san",
+   "name": "Sân trường cổ",
+   "look": "the courtyard of an old French-colonial school at dusk, a long two-storey yellow building with green shutters and a covered walkway, a tall slender clock tower with a pitched roof rising above the roof line with a blank clock face, old flame trees, a paved yard, no people, no writing anywhere"
+  },
+  {
+   "id": "hanh",
+   "name": "Hành lang dài",
+   "look": "a long old school corridor at night, tall arched windows on the left letting in blue moonlight, a row of closed classroom doors with fan-shaped glass above them on the right, patterned cement floor tiles, one dim ceiling light, no writing anywhere"
+  },
+  {
+   "id": "loi",
+   "name": "Lối đi giữa hai dãy",
+   "look": "a covered passage between two old school blocks at dusk, a concrete staircase going up on each side, stained yellow walls, one bare bulb, dead leaves on the floor, no writing anywhere"
+  },
+  {
+   "id": "phong",
+   "name": "Căn phòng khóa",
+   "look": "the doorway of a locked ground-floor room of an old school at night, a heavy wooden door with a big padlock, a small glass panel above it through which a faint grey light shows an iron bed with neatly folded blankets, a bookshelf and thick dust, wire mesh across the ceiling, no writing anywhere"
+  },
+  {
+   "id": "cong",
+   "name": "Chòi bảo vệ",
+   "look": "the small guard booth beside the iron gate of an old school at dusk, a wooden desk with a thermos and a small incense holder, a dim yellow lamp, the dark school yard beyond the gate, no writing anywhere"
+  }
+ ],
+ "giong": {
+  "ke": {
+   "giong": "Bin - Playful, Friendly & Expressive",
+   "tuoi": 30,
+   "vai": "người kể lại lời đồn"
+  },
+  "bv": {
+   "giong": "Quang Toan - Deep Vietnamese Storyteller",
+   "tuoi": 58,
+   "vai": "chú Sáu bảo vệ, trầm, chậm, hay cười"
+  },
+  "gv": {
+   "giong": "Lam Thanh",
+   "tuoi": 43,
+   "vai": "cô Thu, ấm, điềm tĩnh, hơi sợ"
+  },
+  "chi": {
+   "giong": "Ngoc Anh",
+   "tuoi": 22,
+   "vai": "chị khóa trên dặn lại, thì thầm"
+  }
+ },
+ "posts": [
+  {
+   "arc": "Bài 1: Tháp đồng hồ",
+   "youtube": {
+    "title": "Cô gái áo dài tím ở tháp đồng hồ: lời đồn một ngôi trường cũ | Phần 1",
+    "text": "Một ngôi trường nữ sinh lâu đời, một tháp đồng hồ luôn khóa, và những điều dặn truyền miệng: nghe ai gọi sau lưng thì đừng đáp. Tất cả chỉ là lời đồn, tôi giấu tên trường để bạn tự đoán.\\n\\nTrường bạn từng học có chuyện gì như vậy không?"
+   },
+   "scenes": [
+    {
+     "title": "Camera hành lang",
+     "voiceover": "Hai mươi hai giờ mười lăm, camera hành lang quay được một bóng áo dài tím. Đoạn ghi hình đó tôi chưa từng thấy. Nhưng cả trường kể lại như đã xem.",
+     "camera": "Static high angle security-camera view",
+     "action": "A grainy green-grey night-vision security camera view down the long school corridor, at the far end a small distant figure in a purple ao dai standing still facing the camera, no one else",
+     "characters": [],
+     "location": "hanh",
+     "mood": "dem",
+     "motion": [
+      "The figure at the far end slowly turns its head toward the camera",
+      "The picture shakes once and the figure is a little closer"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Hai mươi hai giờ mười lăm, camera hành lang quay được một bóng áo dài tím. [calm] Đoạn ghi hình đó tôi chưa từng thấy. Nhưng cả trường kể lại như đã xem."
+      ]
+     ]
+    },
+    {
+     "title": "Ngôi trường cũ",
+     "voiceover": "Một ngôi trường nữ sinh lâu đời giữa trung tâm thành phố, tà áo dài trắng và một tháp đồng hồ trên mái. Tên trường tôi xin giấu. Ai nhận ra, cứ tự đoán.",
+     "camera": "Wide shot",
+     "action": "The old French-colonial school courtyard at dusk with the slender clock tower rising above the yellow building, a few girls in white ao dai crossing the yard seen only from far behind",
+     "characters": [],
+     "location": "san",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The girls walk across the yard toward the covered walkway",
+      "The last light fades on the clock tower and one window lights up"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[calm] Một ngôi trường nữ sinh lâu đời giữa trung tâm thành phố, tà áo dài trắng và một tháp đồng hồ trên mái. [curious] Tên trường tôi xin giấu. Ai nhận ra, cứ tự đoán."
+      ]
+     ]
+    },
+    {
+     "title": "Áo dài tím",
+     "voiceover": "Người ta đồn trên tháp đồng hồ có bóng một cô gái mặc áo dài tím. Cửa tháp luôn khóa, học sinh không được lên.",
+     "camera": "Low angle shot",
+     "action": "The slender clock tower at dusk with a faint figure in a purple ao dai standing at the small window just under the clock face, the tower door at its foot padlocked",
+     "characters": [],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "The figure at the tower window raises one hand slowly",
+      "The mist rises around the base of the tower and hides the padlocked door"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[mysterious] Người ta đồn trên tháp đồng hồ có bóng một cô gái mặc áo dài tím. [slowly] Cửa tháp luôn khóa, học sinh không được lên."
+      ]
+     ]
+    },
+    {
+     "title": "Chú bảo vệ nói",
+     "voiceover": "Đồn từ hồi nào tới giờ. Chú trực mấy chục năm, chú có thấy gì đâu. Chú nói vậy, rồi vẫn liếc lên tháp.",
+     "camera": "Medium shot",
+     "action": "Chu Sau the guard sits in the guard booth beside the gate at dusk with a thermos in front of him, smiling and shaking his head while glancing up toward the dark clock tower beyond the gate",
+     "characters": [
+      "bv"
+     ],
+     "location": "cong",
+     "mood": "am-ap",
+     "motion": [
+      "He pours tea from the thermos and smiles at the viewer",
+      "His eyes lift toward the tower outside and he stops smiling for a moment"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "bv",
+       "[amused] Đồn từ hồi nào tới giờ. Chú trực mấy chục năm, chú có thấy gì đâu."
+      ],
+      [
+       "ke",
+       "[amused] Chú nói vậy, rồi vẫn liếc lên tháp."
+      ]
+     ]
+    },
+    {
+     "title": "Tiếng trong lớp trống",
+     "voiceover": "Người ta còn đồn có tiếng nói chuyện trong phòng học trống, và tiếng ngân nga trong nhà vệ sinh không một bóng người.",
+     "camera": "Medium shot",
+     "action": "The long dark corridor with closed classroom doors, faint blue light from the doors' glass fans, no people, a hint of mist along the floor",
+     "characters": [],
+     "location": "hanh",
+     "mood": "am-phu",
+     "motion": [
+      "The fan glass above one door brightens for a moment and then goes dark",
+      "A door at the end of the corridor opens a hand's width and closes slowly"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Người ta còn đồn có tiếng nói chuyện trong phòng học trống, và tiếng ngân nga trong nhà vệ sinh không một bóng người."
+      ]
+     ]
+    },
+    {
+     "title": "Lời dặn truyền miệng",
+     "voiceover": "Giữa hai dãy phòng có một lời dặn truyền miệng. Chị khóa trên nói: Chiều tối, nghe ai gọi sau lưng thì đừng đáp, đừng quay lại. Chạy đi.",
+     "camera": "Medium wide shot",
+     "action": "The covered passage between two blocks at dusk with a staircase on each side, a young woman in a white ao dai seen only from behind at the foot of the left staircase speaking low to a smaller girl in white ao dai also seen only from behind",
+     "characters": [],
+     "location": "loi",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The older girl raises two fingers close to the smaller girl's shoulder",
+      "The smaller girl nods and both walk quickly out of the passage"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[serious] Giữa hai dãy phòng có một lời dặn truyền miệng. Chị khóa trên nói:"
+      ],
+      [
+       "chi",
+       "[whispers] Chiều tối, nghe ai gọi sau lưng thì đừng đáp, đừng quay lại. Chạy đi."
+      ]
+     ]
+    },
+    {
+     "title": "Tiếng gọi sau lưng",
+     "voiceover": "Người ta kể có cô giáo ở lại trễ, nghe tiếng gọi tên mình sau lưng, giọng giống hệt đồng nghiệp. Mình không đáp. Mình không quay lại.",
+     "camera": "Medium shot",
+     "action": "Co Thu in her cream ao dai walks alone through the covered passage at dusk carrying a stack of exercise books, her shoulders tense, her face turned slightly as if she hears something behind her",
+     "characters": [
+      "gv"
+     ],
+     "location": "loi",
+     "mood": "am-phu",
+     "motion": [
+      "She slows down and tightens her hold on the books",
+      "She lowers her head and walks faster without looking back"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[tense] Người ta kể có cô giáo ở lại trễ, nghe tiếng gọi tên mình sau lưng, giọng giống hệt đồng nghiệp."
+      ],
+      [
+       "gv",
+       "[whispers] Mình không đáp. Mình không quay lại."
+      ]
+     ]
+    },
+    {
+     "title": "Im lặng",
+     "voiceover": "Tiếng gọi ngừng. Chỉ còn tiếng tim cô đập, và một chiếc lá khô lăn trên nền.",
+     "camera": "Medium close shot",
+     "action": "Co Thu stops completely still in the passage under the single bare bulb, a faint shadow of someone's head on the wall behind her, no sound at all in the scene",
+     "characters": [
+      "gv"
+     ],
+     "location": "loi",
+     "mood": "dem",
+     "motion": [
+      "The bare bulb flickers once and she does not move",
+      "The shadow on the wall behind her slowly shrinks away"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Tiếng gọi ngừng. [pause] Chỉ còn tiếng tim cô đập, và một chiếc lá khô lăn trên nền."
+      ]
+     ]
+    },
+    {
+     "title": "Bóng ở hai nơi",
+     "voiceover": "Một chuyện khác: có học sinh trực nhật buổi sáng được bạn gọi lên lầu. Cậu xuống rồi. Vậy mà bạn bè lại nói cậu ở trên lầu nô đùa, còn bị thầy phạt.",
+     "camera": "Medium wide shot",
+     "action": "A boy in a white school uniform seen from behind at the foot of a staircase looking up while two other students in uniform seen from behind stand at the top landing waving him up, evening light",
+     "characters": [],
+     "location": "loi",
+     "mood": "am-phu",
+     "motion": [
+      "The boy puts one foot on the first step and then turns back",
+      "Upstairs the two students freeze as a second figure that looks like the boy appears beside them"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[curious] Một chuyện khác: có học sinh trực nhật buổi sáng được bạn gọi lên lầu. [calm] Cậu xuống rồi. Vậy mà bạn bè lại nói cậu ở trên lầu nô đùa, còn bị thầy phạt."
+      ]
+     ]
+    },
+    {
+     "title": "Nhập hay nhầm",
+     "voiceover": "Có người đồn cậu bị nhập. Có người bảo chỉ là nhầm người. Chỉ biết cậu không bao giờ quay lại dãy phòng đó.",
+     "camera": "Medium shot",
+     "action": "The staircase landing seen from below with two students in uniform seen from behind at the top whispering to each other and one figure standing apart in the shadow with head bowed",
+     "characters": [],
+     "location": "loi",
+     "mood": "am-phu",
+     "motion": [
+      "The two students lean toward each other and glance at the figure in the shadow",
+      "The figure in the shadow lifts its head and the students step back"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Có người đồn cậu bị nhập. [doubtful] Có người bảo chỉ là nhầm người. Chỉ biết cậu không bao giờ quay lại dãy phòng đó."
+      ]
+     ]
+    },
+    {
+     "title": "Ba cầu thang",
+     "voiceover": "Khóa trên dặn: ba cầu thang của dãy ấy, đừng đi từ sáu giờ chiều tới bảy giờ sáng, và cả buổi trưa. Lý do họ nói: dễ nhìn thấy những thứ không có.",
+     "camera": "Wide shot",
+     "action": "The covered passage at night with three concrete staircases going up in a row, a faint blue haze on the steps, no people",
+     "characters": [],
+     "location": "loi",
+     "mood": "am-phu",
+     "motion": [
+      "The haze on the steps drifts slowly upward from the first staircase to the third",
+      "The bare bulb at the foot of the middle staircase dims and brightens again"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[serious] Khóa trên dặn: ba cầu thang của dãy ấy, đừng đi từ sáu giờ chiều tới bảy giờ sáng, và cả buổi trưa. [doubtful] Lý do họ nói: dễ nhìn thấy những thứ không có."
+      ]
+     ]
+    },
+    {
+     "title": "Chưa ai chứng minh",
+     "voiceover": "Chưa ai đưa ra được bằng chứng. Nhà trường cũng chưa từng nói gì. Chỉ biết lời đồn nào cũng có một nơi bị khóa.",
+     "camera": "Medium shot",
+     "action": "The guard Chu Sau stands at the gate of the school at night with the ring of keys in his hand looking back at the dark courtyard, the clock tower faint behind him",
+     "characters": [
+      "bv"
+     ],
+     "location": "cong",
+     "mood": "hoi-tuong",
+     "motion": [
+      "He turns the keys once in his hand and exhales",
+      "He pulls the iron gate closed and the clock tower lights a faint window behind him"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[calm] Chưa ai đưa ra được bằng chứng. Nhà trường cũng chưa từng nói gì. [thoughtful] Chỉ biết lời đồn nào cũng có một nơi bị khóa."
+      ]
+     ]
+    },
+    {
+     "title": "Còn ai dặn bạn",
+     "voiceover": "Nếu bạn từng học ở một ngôi trường có tháp đồng hồ, bạn có nhớ ai dặn đừng quay lại không? Phần sau là căn phòng khóa.",
+     "camera": "Medium close shot",
+     "action": "The padlocked door at the foot of the clock tower in blue dusk with a single purple ao dai sleeve edge barely visible at the edge of the doorway, no face",
+     "characters": [],
+     "location": "san",
+     "mood": "am-phu",
+     "motion": [
+      "The edge of the purple sleeve withdraws slowly out of sight",
+      "The padlock on the door swings a little on its own"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Nếu bạn từng học ở một ngôi trường có tháp đồng hồ, bạn có nhớ ai dặn đừng quay lại không? [curious] Phần sau là căn phòng khóa."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "arc": "Bài 2: Căn phòng khóa",
+   "youtube": {
+    "title": "Căn phòng khóa quanh năm ở trường danh tiếng: thật hay chỉ là lời đồn? | Phần cuối",
+    "text": "Bên trong có giường, chăn xếp gọn, giá sách và bụi dày, người ta kể vậy. Chú bảo vệ nói vô căn cứ, một học sinh nói chỉ là phòng làm việc cũ. Tôi kể cả hai phía và giấu tên trường.\\n\\nBạn tin điều nào?"
+   },
+   "scenes": [
+    {
+     "title": "Cửa chưa ai thấy mở",
+     "voiceover": "Có một căn phòng ở tầng trệt, cửa khóa quanh năm. Ai cũng biết, chẳng ai dám hỏi.",
+     "camera": "Close shot",
+     "action": "The padlocked wooden door of a ground-floor room at night in blue light, the big padlock in sharp focus, a pale grey glow through the small glass panel above it, no people",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "The grey glow in the glass panel flickers once",
+      "A thin line of dust falls from the top of the door frame"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Có một căn phòng ở tầng trệt, cửa khóa quanh năm. Ai cũng biết, chẳng ai dám hỏi."
+      ]
+     ]
+    },
+    {
+     "title": "Trường danh tiếng",
+     "voiceover": "Một ngôi trường danh tiếng khác ở khu trung tâm. Tên trường tôi cũng xin giấu. Học sinh kể: bên trong có giường, chăn xếp gọn, giá sách và bụi dày.",
+     "camera": "Wide shot",
+     "action": "A large old school building at night in a city center with long covered corridors and tall trees, a few lit windows on the upper floor and the ground-floor corridor dark, no people",
+     "characters": [],
+     "location": "hanh",
+     "mood": "dem",
+     "motion": [
+      "Mist moves along the ground-floor corridor",
+      "One window on the upper floor goes dark"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[calm] Một ngôi trường danh tiếng khác ở khu trung tâm. Tên trường tôi cũng xin giấu. [curious] Học sinh kể: bên trong có giường, chăn xếp gọn, giá sách và bụi dày."
+      ]
+     ]
+    },
+    {
+     "title": "Mái lưới",
+     "voiceover": "Người ta kể trần phòng là mái lưới, bụi phủ dày, không một dấu chân. Ai từng ghé mắt nhìn vào cũng nói như thế.",
+     "camera": "Close shot through the glass panel",
+     "action": "Through the small glass panel of the locked door a dim room is visible with an iron bed with neatly folded blankets, a bookshelf, thick dust over everything and wire mesh across the ceiling, no people",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "A thread of dust drifts through the grey light inside the room",
+      "The folded blanket on the bed settles very slightly as if someone had just left it"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[mysterious] Người ta kể trần phòng là mái lưới, bụi phủ dày, không một dấu chân. [slowly] Ai từng ghé mắt nhìn vào cũng nói như thế."
+      ]
+     ]
+    },
+    {
+     "title": "Chú bảo vệ cười",
+     "voiceover": "Mấy đứa nhỏ đồn thôi. Chú trực bao năm, chú có thấy gì đâu. Vậy mà người ta lại đồn ngày nào chú cũng thắp nhang.",
+     "camera": "Medium shot",
+     "action": "Chu Sau the guard in the guard booth at dusk with a small incense holder beside the thermos on the desk, shaking his head and smiling at the viewer",
+     "characters": [
+      "bv"
+     ],
+     "location": "cong",
+     "mood": "am-ap",
+     "motion": [
+      "He waves a hand dismissively and chuckles",
+      "He glances at the incense holder and quietly turns it a little on the desk"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "bv",
+       "[calm] Mấy đứa nhỏ đồn thôi. Chú trực bao năm, chú có thấy gì đâu."
+      ],
+      [
+       "ke",
+       "[whispers] Vậy mà người ta lại đồn ngày nào chú cũng thắp nhang."
+      ]
+     ]
+    },
+    {
+     "title": "Một cách giải thích khác",
+     "voiceover": "Một học sinh khác kể thẳng: đó chỉ là phòng làm việc cũ của một thầy cô đã nghỉ hưu, đồ đạc còn nguyên, chật quá nên không làm lớp học được.",
+     "camera": "Medium close shot",
+     "action": "The padlocked door in daylight now with warm light, an ordinary wooden desk and filing cabinet faintly visible through the glass panel instead of the bed, no people",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-ap",
+     "motion": [
+      "Daylight moves across the glass panel and the desk comes into focus",
+      "The dust on the desk shows a long old fingerprint"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[calm] Một học sinh khác kể thẳng: đó chỉ là phòng làm việc cũ của một thầy cô đã nghỉ hưu, đồ đạc còn nguyên, chật quá nên không làm lớp học được."
+      ]
+     ]
+    },
+    {
+     "title": "Tiếng hát dãy C",
+     "voiceover": "Người ta kể còn có tiếng hát và tiếng la ở dãy C, từ khoảng mười một giờ đêm tới ba giờ sáng. Có cô giáo trực đêm nghe mà không dám bước tiếp.",
+     "camera": "Medium wide shot",
+     "action": "Co Thu in her cream ao dai alone in the dark corridor at night with a flashlight, her face turned toward a far door, listening with a worried look",
+     "characters": [
+      "gv"
+     ],
+     "location": "hanh",
+     "mood": "am-phu",
+     "motion": [
+      "She lifts the flashlight toward the far door and the beam shakes",
+      "She presses her free hand to her chest and steps back"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Người ta kể còn có tiếng hát và tiếng la ở dãy C, từ khoảng mười một giờ đêm tới ba giờ sáng. [tense] Có cô giáo trực đêm nghe mà không dám bước tiếp."
+      ]
+     ]
+    },
+    {
+     "title": "Phòng sáng đèn",
+     "voiceover": "Ở dãy F, có phòng sáng đèn, và ai đó đứng trong đó nhìn lại. Người đồn không nói rõ là ai.",
+     "camera": "Wide shot",
+     "action": "The dark long corridor with one distant classroom brightly lit and a silhouette standing in its doorway looking back toward the viewer, no face visible",
+     "characters": [],
+     "location": "hanh",
+     "mood": "dem",
+     "motion": [
+      "The silhouette in the lit doorway tilts its head slowly",
+      "The light in the room goes out and the doorway is empty"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[tense] Ở dãy F, có phòng sáng đèn, và ai đó đứng trong đó nhìn lại. [slowly] Người đồn không nói rõ là ai."
+      ]
+     ]
+    },
+    {
+     "title": "Bóng trắng",
+     "voiceover": "Giữa đêm, một bóng trắng lững lờ ở hành lang. Người bán hàng rong trước cổng nghe đủ thứ chuyện, nhưng chưa từng thấy gì.",
+     "camera": "Medium shot",
+     "action": "A pale white figure floating a little above the floor at the end of the dark corridor at midnight, soft mist around it, seen from behind so no face is visible",
+     "characters": [],
+     "location": "hanh",
+     "mood": "am-phu",
+     "motion": [
+      "The white figure drifts slowly sideways along the wall",
+      "The mist thickens and the figure thins into the moonlight from the arched window"
+     ],
+     "may_quay": "keo-ra",
+     "doc": [
+      [
+       "ke",
+       "[whispers] Giữa đêm, một bóng trắng lững lờ ở hành lang. [calm] Người bán hàng rong trước cổng nghe đủ thứ chuyện, nhưng chưa từng thấy gì."
+      ]
+     ]
+    },
+    {
+     "title": "Mảnh đất cũ",
+     "voiceover": "Người dân quanh đó kể mảnh đất từng là nghĩa địa. Năm 1945 đến 1946, trường đóng cửa, được dùng làm nơi giam giữ và bệnh xá. Nguồn chỉ là lời kể truyền miệng.",
+     "camera": "Wide shot",
+     "action": "The old school building seen from across the street at dusk with the big trees at the gate and a small funeral-parlour-style shop across the road with lights off, no people, no writing anywhere",
+     "characters": [],
+     "location": "san",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The streetlight in front of the gate flickers on",
+      "Mist crosses the road between the school and the dark shop"
+     ],
+     "may_quay": "sang-trai",
+     "doc": [
+      [
+       "ke",
+       "[serious] Người dân quanh đó kể mảnh đất từng là nghĩa địa. Năm 1945 đến 1946, trường đóng cửa, được dùng làm nơi giam giữ và bệnh xá. [doubtful] Nguồn chỉ là lời kể truyền miệng."
+      ]
+     ]
+    },
+    {
+     "title": "Điều bịa đặt",
+     "voiceover": "Có chi tiết bài báo gọi thẳng là bịa đặt: chuyện thầy hiệu trưởng phải thắp nhang cúng bái. Và bài báo kết luận: trường không có ma, nhiều chuyện bị thổi phồng.",
+     "camera": "Medium shot",
+     "action": "A newspaper page lying under a desk lamp on a plain table with one sentence lightly underlined in red, a hand holding a pencil above it, no faces",
+     "characters": [],
+     "location": "cong",
+     "mood": "dem",
+     "motion": [
+      "The red pencil circles the underlined sentence once",
+      "The hand lays the pencil down and smooths the newspaper page"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[firm] Có chi tiết bài báo gọi thẳng là bịa đặt: chuyện thầy hiệu trưởng phải thắp nhang cúng bái. [calm] Và bài báo kết luận: trường không có ma, nhiều chuyện bị thổi phồng."
+      ]
+     ]
+    },
+    {
+     "title": "Vì sao lan nhanh",
+     "voiceover": "Vì sao chuyện nào cũng có một căn phòng khóa? Có lẽ vì ai cũng tò mò thứ mình không được bước vào.",
+     "camera": "Medium shot",
+     "action": "Several students in white uniform seen only from behind sitting close together on the steps of the school at dusk whispering, a lit phone screen glowing between two of them, no faces",
+     "characters": [],
+     "location": "san",
+     "mood": "hoi-tuong",
+     "motion": [
+      "One student leans in closer to the others in the phone light",
+      "The group huddles tighter as the light flickers"
+     ],
+     "may_quay": "dung-yen",
+     "doc": [
+      [
+       "ke",
+       "[thoughtful] Vì sao chuyện nào cũng có một căn phòng khóa? Có lẽ vì ai cũng tò mò thứ mình không được bước vào."
+      ]
+     ]
+    },
+    {
+     "title": "Thứ ám trường",
+     "voiceover": "Có thể thứ ám ngôi trường không nằm trong căn phòng khóa. Mà nằm trong câu chuyện mà chính chúng ta cứ kể lại.",
+     "camera": "Close shot",
+     "action": "The padlocked wooden door at night in blue light with the glass panel dark, a long shadow of a person standing in front of it cast on the door by an unseen light behind the viewer",
+     "characters": [],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": [
+      "The shadow on the door slowly turns its head toward the viewer",
+      "The light behind the viewer dims and the shadow fades into the dark door"
+     ],
+     "may_quay": "day-vao",
+     "doc": [
+      [
+       "ke",
+       "[softly] Có thể thứ ám ngôi trường không nằm trong căn phòng khóa. [ominous] Mà nằm trong câu chuyện mà chính chúng ta cứ kể lại."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

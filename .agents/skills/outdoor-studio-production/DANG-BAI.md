@@ -10,18 +10,24 @@ Mọi tập của cùng một truyện dùng **đúng âm thanh của tập trư
 - **YouTube:** `python -m studio short` tự khóa nhạc và báo lỗi nếu nhạc khác tập trước. Không lồng nhạc TikTok vào video YouTube.
 
 ## Giờ đăng
-Mỗi tối một tập, TikTok 20:00 và YouTube 21:30, giờ Việt Nam. Đây là giờ khởi điểm; khi kênh đủ lượt xem thì theo `python -m studio slots`. Chủ kênh duyệt nhiều tập một lần thì hẹn giờ tất cả bằng **Schedule** của chính TikTok và YouTube, không cần hỏi lại từng tập. Sau mỗi lần hẹn, mở danh sách bài để đối chiếu ngày giờ, rồi chạy `python -m studio scheduled <story> <index> tiktok|youtube <giờ ISO>`. Bài đã lên thì chạy `posted` với liên kết.
+**Làm xong là tải lên ngay và hẹn giờ bằng Schedule của chính TikTok và YouTube** (chủ kênh, 19/12/2026). Nền tảng tự đăng đúng giờ; máy không canh giờ, không cần mở máy lúc đăng.
+- TikTok: 08:00, 11:30, 15:00, 19:00, 21:30. YouTube sau đúng 90 phút: 09:30, 13:00, 16:30, 20:30, 23:00. Phim dài lấy khung 19:00 và 20:30, mỗi ngày một phim.
+- **YouTube: luôn chạy `python -m studio youtube`**, ngay khi có bài hay phim xong. Lệnh tự tải, tự hẹn, tự ghi lại. Mục 3 (thao tác trên trình duyệt) chỉ dùng khi lệnh báo chưa nối và bài là Short dưới 10 MB.
+- **TikTok: lưu bản nháp trước, hẹn giờ sau.** Tải tệp, điền chữ, bật nhãn, bấm lưu nháp. Rồi mở mục Drafts trong TikTok Studio, chọn Schedule đúng giờ trong `plan`, Public, và ghi bằng `scheduled` hoặc `phim-hen`. Trước khi tải, xem Drafts: có sẵn nháp cùng tên thì dùng nháp đó.
+- `left` trong `plan` là nơi còn thiếu. `python -m studio plan` chia sẵn giờ: `films` (phim dài), `plan` (bài ngắn), `youtube_left` (đã có giờ TikTok nhưng YouTube còn thiếu; giờ cũ đã qua thì lệnh tự xếp khung trống kế tiếp). Dùng đúng giờ này, không tự chọn.
 
 ## Quy tắc khi thao tác trên trình duyệt
 Thứ Hai đến Thứ Sáu, 08:00 đến 18:00 giờ Việt Nam: **không chụp màn hình, không phóng to ảnh, không hiển thị ảnh trình duyệt**. Thao tác và kiểm tra bằng `find`, `read_page`, `get_page_text`, `form_input`. Ngoài khung giờ này và cuối tuần thì chụp bình thường. Mục 4 "đính kèm kiem-cuoi.jpg" cũng không áp dụng trong khung giờ.
 
 ## Đăng tự động (chủ kênh cho phép từ 16/12/2026)
 Chủ kênh đã đồng ý trong chat: bài đã qua kiểm cuối được **hẹn giờ và đăng tự động, không hỏi từng bài**. Mục 4 "Xin xác nhận" không áp dụng cho các bài này; phần còn lại (caption, nhạc, đúng kênh, AI-generated) giữ nguyên.
-- Mỗi lần chạy theo lịch, sau khi có bài xong, chạy `python -m studio plan`. Lệnh in `plan` (bài nào, giờ TikTok, giờ YouTube) và `held`.
-- **5 bài mỗi ngày**, giờ cố định trong `schedule.daily_times`, xen kẽ giữa các truyện; các tập của một truyện luôn đúng thứ tự.
-- Với từng mục trong `plan`: chuẩn bị trang TikTok (mục 2) và YouTube (mục 3), nhưng bấm **Schedule** với đúng giờ trong `plan`, không bấm Post hay Publish ngay. Mở danh sách bài đã hẹn để đối chiếu, rồi chạy `python -m studio scheduled <story> <index> tiktok|youtube <giờ ISO>`.
-- Từ 16/12/2026 chủ kênh **bỏ mọi bước chờ và duyệt từ họ**: bài có cảnh báo từ lúc soát ảnh vẫn tự hẹn giờ như bài khác (`held` luôn rỗng), họ tự kiểm tra thủ công rồi xóa bài sai. Việc cảnh báo bản quyền, mất nhạc của tập trước, trang đòi đăng nhập hay tài khoản sai kênh thì dừng bài đó và báo, không tự xử lý.
-- Hẹn giờ tối đa vài ngày tới (TikTok và YouTube chỉ cho hẹn trong một khoảng ngắn). Giờ đã qua thì không hẹn, tính lại bằng `plan`.
+- Bài ngắn qua `release` thì tự vào hàng. **Phim dài** dựng và tự kiểm xong thì viết `stories/<story>/phim-bai.json` (`tiktok.text`, `youtube.title`, `youtube.text` có mốc chương từ 0:00), rồi chạy `python -m studio phim <story> <tệp>`. Lệnh từ chối nếu bài viết có "AI", "hư cấu", `#shorts` hay chỗ chưa điền. Phim hiện ra ở `films` với khung 19:00 kế tiếp.
+- Với từng mục: tải lên, điền chữ, bật nhãn nền tảng, chọn **Schedule** đúng giờ, Public. Mở danh sách bài đã hẹn để đối chiếu, rồi ghi ngay: bài ngắn `python -m studio scheduled <story> <index> tiktok|youtube <giờ ISO>`, phim `python -m studio phim-hen <story> tiktok|youtube <giờ ISO>`. Chưa ghi thì lượt sau sẽ hẹn trùng.
+- Bài đã lên thì ghi liên kết: `posted` cho bài ngắn, `phim-dang <story> "<liên kết>"` cho phim.
+- TikTok chỉ cho hẹn trong khoảng 10 ngày. Nền tảng báo hết hạn mức thì dừng nơi đó; `youtube_left` nhắc lượt sau làm tiếp.
+- Trước khi đăng, xem danh sách bài của kênh: đã có bài cùng tên thì không đăng lại, chỉ ghi liên kết.
+- Công cụ trình duyệt chỉ tải được tệp tới 10 MB. Phim dài lớn hơn: mở sẵn trang tải lên, gửi PushNotification nhờ chủ kênh chọn tệp, tệp vào thì điền chữ và hẹn giờ. Không nén phim để lách giới hạn.
+- Từ 16/12/2026 chủ kênh **bỏ mọi bước chờ và duyệt từ họ**: bài có cảnh báo từ lúc soát ảnh vẫn vào lịch đăng như bài khác (`held` luôn rỗng), họ tự kiểm tra thủ công rồi xóa bài sai. Việc cảnh báo bản quyền, mất nhạc của tập trước, trang đòi đăng nhập hay tài khoản sai kênh thì dừng bài đó và báo, không tự xử lý.
 - Gửi một mail tóm tắt tới chính chủ kênh sau mỗi lần hẹn như mục 5.4. Bài đã lên thì `posted` với liên kết như cũ.
 
 ## Thả cảm xúc cho bình luận (mỗi lượt chạy, sau khi phân tích)
@@ -46,11 +52,11 @@ Mỗi lần chạy, sau khi xong việc, chạy `python -m studio news`. Có dò
 
 ## 1. Viết caption
 - **Tiêu đề** (tối đa 90 ký tự): `TÊN TRUYỆN/P1`, bài cuối là `/P.Cuối`.
-- **Mô tả:** câu đầu là chi tiết rợn nhất của bài, viết như lời nhân vật, không lộ kết. Tiếp theo một câu hỏi mời bình luận, lời mời theo dõi để xem phần sau, dòng "Truyện hư cấu. Hình ảnh tạo bằng AI.", rồi 4-5 hashtag: 2 của ngách, 1 theo chủ đề truyện, 1-2 rộng.
+- **Mô tả:** câu đầu là chi tiết rợn nhất của bài, viết như lời nhân vật, không lộ kết. Tiếp theo một câu hỏi mời bình luận, lời mời theo dõi để xem phần sau, dòng "Truyện dựa trên lời kể, đã đổi tên nhân vật.", rồi 4-5 hashtag: 2 của ngách, 1 theo chủ đề truyện, 1-2 rộng.
 - Không hứa chuyện có thật, không chép caption kênh mẫu.
 
 ## 2. Chuẩn bị trang TikTok
-**TikTok chỉ đăng ảnh (Photo), người xem tự vuốt.** Không tải `video.mp4` hay `short.mp4` lên TikTok, không chuyển ảnh thành video, không dùng mẫu tự chạy slide. Video chỉ dành cho YouTube. Trang đăng không có chế độ ảnh thì dừng và báo.
+**Từ 19/12/2026 (chủ kênh): bài mới đăng VIDEO có lồng tiếng lên cả TikTok và YouTube**, cùng tệp `short.mp4`. Mở `https://www.tiktok.com/tiktokstudio/upload` (tab Video). Video đã có giọng và nhạc, nên không thêm âm thanh TikTok; mô tả **không có dòng ghi nhạc** (chủ kênh, 20/12/2026), vì nhạc mới đều là CC0. Các bước đăng ảnh dưới đây chỉ còn cho bài cũ chưa có giọng.
 
 1. Mở `https://www.tiktok.com/tiktokstudio/upload?tab=photo` trong thẻ mới. Nếu trang đòi đăng nhập thì dừng và báo.
 2. Tìm ô chọn tệp ẩn, tải `bai-N/01.jpg` đến `16.jpg` đúng thứ tự trong một lần (dưới 10 MB).

@@ -1,0 +1,886 @@
+{
+ "series": "bua-com-chieu",
+ "name": "Chung cư Sao Mai",
+ "niche": "Chuyện chung cư dàn dựng như phim",
+ "thu_nghiem": true,
+ "title": "Có người ăn cơm trong nhà tôi lúc không ai ở nhà",
+ "title_highlight": "lúc không ai ở nhà",
+ "summary": "Phương mua căn 904 chung cư Sao Mai và lắp camera. Mỗi trưa lúc mười hai giờ mười, hình nhòe bảy phút rồi trên bàn có một bát cơm đã vơi. Hóa ra người ăn là bà Tư, chủ cũ mất đã mười lăm năm, đang đợi tiếng gọi má của đứa con ở Sydney.",
+ "rules": [
+  "Bà Tư chỉ hiện lúc mười hai giờ mười trưa khi trong nhà không ai ngồi ăn cùng. Camera nhòe đúng bảy phút.",
+  "Ai ăn một mình trong căn hộ thì bà đói thêm: cô càng ăn, bà càng ăn nhiều, thời gian nhòe càng dài.",
+  "Chỉ khi có người ngồi ăn cùng và gọi một tiếng má thì bà mới yên lòng, ăn xong rồi rời đi."
+ ],
+ "cover": {
+  "characters": [
+   "phuong",
+   "tu"
+  ],
+  "location": "can904",
+  "mood": "am-phu",
+  "action": "Phuong sits at the old wooden dining table with a bowl of rice in front of her while the pale figure of Ba Tu sits across from her in the opposite chair, both lit by the soft light from the window"
+ },
+ "characters": [
+  {
+   "id": "phuong",
+   "name": "Phương",
+   "age": 28,
+   "role": "Nhân vật chính, kế toán, vừa mua căn 904 chung cư Sao Mai",
+   "que_quan": "Nam Định, miền Bắc",
+   "face": "soft round face, bright dark-brown eyes with a gentle upward curve, a small dimple on the right cheek, thin arched eyebrows, a small rounded nose",
+   "hair": "long straight black hair tied in a low ponytail with a few loose strands at the temples",
+   "outfit": "a cream knit cardigan over a white blouse, light grey trousers, a thin lanyard office pass tucked into the pocket",
+   "signature_prop": "a small round silver wristwatch with a brown leather strap",
+   "voice": "Nữ miền Bắc (Nam Định), 26-30 tuổi, giọng sáng, nhịp nhanh, càng sợ càng nhỏ giọng"
+  },
+  {
+   "id": "sau",
+   "name": "Bà Sáu",
+   "age": 68,
+   "role": "Hàng xóm căn 905, ở tòa nhà từ ngày đầu",
+   "que_quan": "Bến Tre, miền Nam",
+   "face": "round tanned face with soft deep wrinkles, small warm brown eyes, high cheekbones, a faint mole beside the nose",
+   "hair": "short grey permed hair pinned back with a black clip",
+   "outfit": "a faded floral short-sleeved blouse, dark brown loose trousers, rubber sandals",
+   "signature_prop": "a jade bead bracelet on the left wrist",
+   "voice": "Nữ miền Nam (Bến Tre), 65-70 tuổi, giọng chậm, ấm, hay kéo dài cuối câu"
+  },
+  {
+   "id": "hai",
+   "name": "Chú Hải",
+   "age": 52,
+   "role": "Quản lý tòa nhà Sao Mai, mười lăm năm",
+   "que_quan": "Cần Thơ, miền Nam",
+   "face": "broad weathered face, heavy eyelids, a thick short black moustache, a deep line between the eyebrows, a small scar on the chin",
+   "hair": "short black hair thinning at the crown",
+   "outfit": "a light blue short-sleeved shirt with a building management badge, dark trousers, worn leather shoes",
+   "signature_prop": "a heavy ring of brass keys clipped to the belt",
+   "voice": "Nam miền Nam (Cần Thơ), 50-55 tuổi, giọng trầm, hay thở dài, ngập ngừng khi nói điều khó nói"
+  },
+  {
+   "id": "khanh",
+   "name": "Khánh",
+   "age": 30,
+   "role": "Đồng nghiệp của Phương, kỹ thuật viên IT",
+   "que_quan": "Hà Nội, miền Bắc",
+   "face": "long narrow face, calm dark eyes behind thin-framed round glasses, a straight nose, a slight easy smile",
+   "hair": "short neat black hair with a small side parting",
+   "outfit": "a charcoal grey polo shirt, dark jeans, white canvas sneakers, a black backpack over one shoulder",
+   "signature_prop": "a small screwdriver set rolled in a canvas pouch",
+   "voice": "Nam miền Bắc (Hà Nội), 28-32 tuổi, giọng nhẹ, thanh, hay đùa cho đỡ căng"
+  },
+  {
+   "id": "tu",
+   "name": "Bà Tư",
+   "age": 72,
+   "role": "Cụ bà ở căn 904 từ ngày tòa nhà mở, đã mất, vẫn ngồi ăn trưa lúc 12 giờ 10",
+   "que_quan": "Cần Thơ, miền Nam",
+   "face": "thin gentle face with fine deep wrinkles, soft sunken dark eyes full of patience, a small straight nose, thin pale lips",
+   "hair": "silver grey hair pulled back into a small neat bun",
+   "outfit": "a white linen ao ba ba blouse with cloth buttons, loose black silk trousers, bare feet",
+   "signature_prop": "a pair of old wooden chopsticks held in the right hand",
+   "voice": "Nữ miền Nam (Cần Thơ), 70-75 tuổi, giọng rất nhỏ, chậm, như thở"
+  },
+  {
+   "id": "tuan",
+   "name": "Tuấn",
+   "age": 44,
+   "role": "Con trai bà Tư, sống ở Sydney mười lăm năm",
+   "que_quan": "Cần Thơ, miền Nam",
+   "face": "square face with tired eyes and faint stubble, a prominent jaw, dark brows drawn together with worry, a small scar through the right eyebrow",
+   "hair": "short black hair with the first grey at the temples",
+   "outfit": "a navy zip-up work jacket over a grey t-shirt, a company ID card on a lanyard",
+   "signature_prop": "a smartphone held in the right hand with a cracked corner",
+   "voice": "Nam miền Nam (Cần Thơ), 42-46 tuổi, giọng khàn nhẹ, tiếng Việt lơ lớ vì xa nhà lâu, nghẹn khi nhắc mẹ"
+  }
+ ],
+ "locations": [
+  {
+   "id": "can904",
+   "name": "Phòng khách căn 904",
+   "look": "a small Vietnamese apartment living and dining room, an old dark wooden dining table with four chairs under a window with sheer curtains, soft daylight on the table, a modest sofa, a wall clock showing ten past twelve, a bright airy but slightly lonely look"
+  },
+  {
+   "id": "bepnha",
+   "name": "Bếp căn 904",
+   "look": "a narrow modern kitchen of a small apartment, a gas stove with a clay pot on it, a window above the sink, a rice cooker on the counter, white tiles, warm yellow ceiling light"
+  },
+  {
+   "id": "hanhlang",
+   "name": "Hành lang tầng 9",
+   "look": "an outdoor-style apartment corridor on the ninth floor of an old Saigon building, doors 904 and 905 side by side, a concrete railing with the city behind, dim yellow lamps, some potted plants outside the doors"
+  },
+  {
+   "id": "sanhquanly",
+   "name": "Sảnh và bàn quản lý",
+   "look": "the ground floor lobby of an old apartment building with a small management desk, a wall of metal mailboxes, a ceiling fan, a thermos and a tea cup on the desk, tiled floor reflecting the lights"
+  },
+  {
+   "id": "can905",
+   "name": "Phòng khách căn 905",
+   "look": "a cosy cluttered apartment living room, an altar shelf with a small incense bowl and framed photos, a tea set on a low table, flowered curtains, a pot of orchids at the window"
+  },
+  {
+   "id": "phongngu",
+   "name": "Phòng ngủ căn 904",
+   "look": "a small bedroom with a single bed, a bedside lamp, the door slightly open to the dark living room, soft night light from a window"
+  },
+  {
+   "id": "sydney",
+   "name": "Căn hộ của Tuấn ở Sydney",
+   "look": "a small modern flat at night in Sydney, a laptop open on a table, a window showing city lights and a harbour bridge far away, neutral cool light with one warm lamp"
+  },
+  {
+   "id": "canhoxua",
+   "name": "Căn 904 ngày xưa",
+   "look": "the same apartment living room many years ago, the old dark wooden table, a faded calendar on the wall, simple furniture, a single bowl of rice and a plate of braised fish on the table, quiet and aged"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Bát cơm thứ hai",
+   "youtube": {
+    "title": "Có người ăn cơm trong nhà tôi lúc không ai ở nhà | Truyện ma chung cư",
+    "text": "Phương mới mua căn 904 và lắp camera. Trưa nào, bát cơm cũng tự xuất hiện trên bàn. Hàng xóm nói căn hộ này có người ăn trước cô.\n\nBạn có dám ngồi ăn cùng không?"
+   },
+   "scenes": [
+    {
+     "title": "Căn hộ đầu tiên",
+     "voiceover": "Phương mua căn 904 chung cư Sao Mai bằng tiền dành dụm sáu năm. Cô đứng giữa phòng khách trống, cười một mình, thấy mình cuối cùng cũng có nhà.",
+     "camera": "Medium shot from the doorway",
+     "action": "Phuong stands in the middle of the empty living room smiling, holding a ring of keys, the old wooden table in the background",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Chiếc bàn gỗ cũ",
+     "voiceover": "Chú Hải quản lý đưa chìa khóa, dặn qua loa: “chủ cũ để lại chiếc bàn gỗ, cô cứ dùng.” Ông tránh nhìn vào góc bếp rồi vội đi xuống.",
+     "camera": "Medium two-shot in the corridor",
+     "action": "Chu Hai hands the keys to Phuong in front of door 904 while looking away toward the kitchen window side",
+     "characters": [
+      "phuong",
+      "hai"
+     ],
+     "location": "hanhlang",
+     "mood": "dem"
+    },
+    {
+     "title": "Đĩa bánh của bà Sáu",
+     "voiceover": "Bà Sáu hàng xóm mang sang đĩa bánh. Bà nhìn quanh nhà rất lâu rồi dặn: “con ở một mình hả, trưa trưa nhớ đóng cửa sổ bếp nghe con.”",
+     "camera": "Medium shot",
+     "action": "Ba Sau holds out a plate of cakes at the doorway and looks past Phuong into the flat with a worried face",
+     "characters": [
+      "phuong",
+      "sau"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Bữa đầu tiên",
+     "voiceover": "Phương nấu bữa đầu tiên: cá kho tộ, canh chua, nồi cơm nóng. Cô ăn một mình bên chiếc bàn gỗ cũ, tự nhủ từ nay bữa nào cũng phải tử tế.",
+     "camera": "Medium shot across the table",
+     "action": "Phuong sits alone at the old wooden table with a bowl of rice, braised fish and sour soup in front of her, eating with a content smile",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Lắp camera",
+     "voiceover": "Căn hộ sát cầu thang bộ nên cô lắp một chiếc camera nhỏ ở phòng khách cho yên tâm. Sáng đi làm, cô khóa cửa hai vòng, còn quay lại nhìn một lần nữa.",
+     "camera": "Close shot on the shelf",
+     "action": "Phuong places a small white indoor camera on a bookshelf facing the dining table and checks the app on her phone",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "dem",
+     "motion": "The tiny red light on the camera blinks once as the lens turns toward the table"
+    },
+    {
+     "title": "Thông báo giữa trưa",
+     "voiceover": "Giữa trưa điện thoại rung báo có chuyển động. Phương mở ra xem: phòng khách vẫn trống, chỉ có nắng đổ lên chiếc bàn gỗ và hai chiếc ghế đã lùi ra.",
+     "camera": "Close shot over her shoulder at the phone",
+     "action": "Phuong at her office desk looks at a phone screen showing the empty living room and the table with two chairs pulled back",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Bát cơm vơi một nửa",
+     "voiceover": "Tối về, cô thấy trên bàn một bát cơm trắng vơi một nửa, đôi đũa đặt ngay ngắn. Cô nhớ rất rõ sáng nay mình không hề dọn bát nào ra bàn.",
+     "camera": "Close shot of the table",
+     "action": "Phuong stands frozen at the dining table staring at a half-eaten bowl of white rice with a pair of chopsticks laid across it",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-phu",
+     "motion": "A thin curl of steam rises from the bowl even though nobody is home"
+    },
+    {
+     "title": "Hình nhòe bảy phút",
+     "voiceover": "Cô tua lại video buổi trưa. Đúng mười hai giờ mười, hình ảnh nhòe đi suốt bảy phút. Khi rõ lại, bát cơm đã nằm ngay đó.",
+     "camera": "Over the shoulder at the laptop",
+     "action": "Phuong at the kitchen counter with a laptop showing a blurred smear in the video timeline at 12:10, her face pale",
+     "characters": [
+      "phuong"
+     ],
+     "location": "bepnha",
+     "mood": "dem"
+    },
+    {
+     "title": "Úp hết bát đĩa",
+     "voiceover": "Cô cho là mình mệt nên nhớ nhầm. Hôm sau cô úp hết bát đĩa vào kệ, khóa tủ bếp, rồi để camera ghi suốt buổi trưa.",
+     "camera": "Medium shot",
+     "action": "Phuong locks the kitchen cabinet with a small padlock after stacking all bowls and plates inside",
+     "characters": [
+      "phuong"
+     ],
+     "location": "bepnha",
+     "mood": "dem"
+    },
+    {
+     "title": "Mười hai giờ mười",
+     "voiceover": "Mười hai giờ mười, hình lại nhòe. Khi rõ lại, bát cơm đã trên bàn, hơi nóng vẫn còn bốc lên mỏng như khói hương.",
+     "camera": "Wide shot from the camera's view",
+     "action": "The empty dining table seen from the shelf camera with a fresh bowl of rice that has just appeared, thin steam above it, the chairs slightly pulled back",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-phu",
+     "motion": "The steam above the bowl drifts and one chair scrapes back a little"
+    },
+    {
+     "title": "Cuộc gọi cho Khánh",
+     "voiceover": "Phương gọi cho Khánh, đồng nghiệp làm kỹ thuật, giọng Hà Nội nhẹ tênh. Anh cười: “máy rẻ tiền thôi, cuối tuần tớ qua xem cho.”",
+     "camera": "Medium shot split between two people",
+     "action": "Phuong on the phone in the office corridor while Khanh laughs and holds his own phone at his desk in the background",
+     "characters": [
+      "phuong",
+      "khanh"
+     ],
+     "location": "sanhquanly",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bát cơm cho người lạ",
+     "voiceover": "Tối đó cô đặt một bát cơm lên bàn, kê đũa ngay ngắn, rồi vào phòng ngủ. Nửa đêm, cô nghe tiếng đũa chạm bát rất khẽ ngoài phòng khách.",
+     "camera": "Close shot toward the door gap",
+     "action": "Phuong lies awake in bed turned toward the slightly open bedroom door, listening, the dark living room beyond",
+     "characters": [
+      "phuong"
+     ],
+     "location": "phongngu",
+     "mood": "dem"
+    },
+    {
+     "title": "Chiếc ghế lùi ra",
+     "voiceover": "Cô mở hé cửa. Trong ánh đèn đường, chiếc ghế đầu bàn đang lùi ra sau như có ai vừa đứng dậy. Bát cơm trống trơn.",
+     "camera": "Medium shot through the doorway",
+     "action": "Phuong peeks through the gap of the bedroom door at the dining table where one chair is pulled back and an empty bowl sits clean",
+     "characters": [
+      "phuong"
+     ],
+     "location": "phongngu",
+     "mood": "am-phu",
+     "motion": "The pulled-back chair slides slowly back under the table with a soft scrape"
+    },
+    {
+     "title": "Gõ cửa bà Sáu",
+     "voiceover": "Sáng hôm sau Phương gõ cửa bà Sáu. Bà nhìn cô một lúc lâu, rồi nói chậm rãi: “bà Tư ở căn con, bả ăn trưa lúc mười hai giờ mười.”",
+     "camera": "Medium two-shot",
+     "action": "Ba Sau opens the door of 905 and looks at Phuong gravely while Phuong holds her phone with the blurred footage",
+     "characters": [
+      "phuong",
+      "sau"
+     ],
+     "location": "can905",
+     "mood": "dem"
+    },
+    {
+     "title": "Đừng ăn trước bả",
+     "voiceover": "Bà Sáu khẽ dặn: “con đừng ăn trước bả, đừng nói chuyện với bả, bả đói lâu lắm rồi.” Phương đứng chết lặng ngoài hành lang.",
+     "camera": "Close shot",
+     "action": "Ba Sau squeezes Phuong's wrist with her jade bracelet visible while Phuong stares at door 904 down the corridor",
+     "characters": [
+      "phuong",
+      "sau"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 2: Bà Tư đói",
+   "youtube": {
+    "title": "Bà Tư đói, mỗi ngày một nhiều hơn | Truyện ma chung cư",
+    "text": "Chú Hải kể chuyện mười lăm năm trước. Phương càng cho bà ăn thì bà càng đói. Khánh ghi được tiếng thì thầm trong căn hộ.\n\nBạn có dám ngồi ăn cùng không?"
+   },
+   "scenes": [
+    {
+     "title": "Chú Hải kể",
+     "voiceover": "Phương xuống hỏi chú Hải. Ông thở dài: “mười lăm năm trước bà Tư ở một mình căn 904, con trai đi Úc không về, bà mất chín ngày mới có người hay.”",
+     "camera": "Medium shot across the management desk",
+     "action": "Chu Hai sits behind the lobby desk with a tea cup, speaking heavily while Phuong listens standing in front of him",
+     "characters": [
+      "phuong",
+      "hai"
+     ],
+     "location": "sanhquanly",
+     "mood": "dem"
+    },
+    {
+     "title": "Chín ngày",
+     "voiceover": "Chú Hải nói thêm: “người ta tìm thấy bà ngồi bên bàn, trước mặt còn bát cơm đã nguội. Người thuê nào về sau cũng dọn đi vì bát cơm ấy.”",
+     "camera": "Close shot",
+     "action": "Chu Hai stares into his tea cup, his hand trembling slightly, the building keys on his belt",
+     "characters": [
+      "hai"
+     ],
+     "location": "sanhquanly",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Bàn ăn ngày xưa",
+     "voiceover": "Ngày ấy bà Tư nấu cá kho mỗi trưa, nhưng không ai ăn cùng. Bà ngồi đúng chỗ ấy, đợi một tiếng gọi má từ đầu dây bên kia.",
+     "camera": "Wide shot",
+     "action": "Ba Tu, a thin old woman, sits alone at the same wooden table in the old apartment with a bowl of rice and braised fish, looking at an old phone",
+     "characters": [
+      "tu"
+     ],
+     "location": "canhoxua",
+     "mood": "hoi-tuong",
+     "motion": "The old phone on the table never rings and the steam from the fish slowly thins"
+    },
+    {
+     "title": "Thử cho bà ăn",
+     "voiceover": "Phương nấu một mâm cơm đầy đủ rồi đặt lên bàn lúc mười một giờ rưỡi, cố nghĩ rằng bà chỉ cần được ăn thật no.",
+     "camera": "Medium shot",
+     "action": "Phuong sets a full tray of rice, fish, vegetables and soup on the dining table in the bright morning light",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Mười hai giờ hai mươi",
+     "voiceover": "Trưa đó hình nhòe lâu hơn hôm trước. Mười hai giờ hai mươi, mâm cơm sạch trơn, chiếc ghế vẫn lùi ra. Bà ăn mà không hề no.",
+     "camera": "Wide shot from the camera's view",
+     "action": "The shelf camera view of the table with every dish empty and one chair pulled back, a faint pale blur lingering at the chair",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Khánh đến kiểm tra",
+     "voiceover": "Cuối tuần Khánh đến, vác theo bộ đồ nghề. Anh cười: “nếu là ma thì cũng có đuôi mạng, để tớ xem nó nhòe kiểu gì.”",
+     "camera": "Medium two-shot",
+     "action": "Khanh crouches by the shelf and checks the camera with a screwdriver while Phuong holds the laptop beside him",
+     "characters": [
+      "phuong",
+      "khanh"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Tiếng thì thầm",
+     "voiceover": "Khánh lọc âm thanh đoạn nhòe và nghe thấy tiếng đũa chạm bát. Rồi một giọng nhỏ như hơi thở hỏi: “con ăn cơm chưa?”",
+     "camera": "Close shot on two faces",
+     "action": "Khanh and Phuong lean over the laptop wearing earphones, Khanh's smile slowly fading as the waveform shows a faint voice",
+     "characters": [
+      "phuong",
+      "khanh"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Gọi tên nó",
+     "voiceover": "Giọng ấy không hỏi Phương mà hỏi một người khác: “Tuấn ơi, con ăn cơm chưa?” Phương bỗng hiểu bà không đói cơm.",
+     "camera": "Over the shoulder at the screen",
+     "action": "Phuong with a hand over her mouth in front of the paused audio waveform, tears rising in her eyes",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Mỗi ngày một lâu",
+     "voiceover": "Nhưng cô còn chưa hiểu hết. Mỗi bữa cô ăn, bà Tư lại ăn thêm. Hình nhòe từ bảy phút lên mười lăm phút rồi bốn mươi phút.",
+     "camera": "Medium shot",
+     "action": "Phuong in the kitchen reading a notebook of times while a pot boils behind her, the timer on her phone showing 40 minutes",
+     "characters": [
+      "phuong"
+     ],
+     "location": "bepnha",
+     "mood": "dem"
+    },
+    {
+     "title": "Đừng ăn nữa",
+     "voiceover": "Khánh nhìn bảng ghi giờ rồi nói nghiêm túc: “có vẻ mỗi lần cậu ăn ngay trong nhà, bà lại đói thêm. Cậu đang cho bà mượn cái đói của mình.”",
+     "camera": "Close shot",
+     "action": "Khanh pushes his glasses up while explaining seriously, a notebook with times on the table between him and Phuong",
+     "characters": [
+      "khanh",
+      "phuong"
+     ],
+     "location": "bepnha",
+     "mood": "dem"
+    },
+    {
+     "title": "Cô gầy đi",
+     "voiceover": "Một tuần sau, Phương sụt hẳn ba cân. Cô ăn gì cũng thấy nhạt, nhìn bát cơm là buồn nôn, như có ai ăn thay mình từ bên trong.",
+     "camera": "Medium shot",
+     "action": "Phuong looks pale and thin at the dining table pushing away a bowl, dark circles under her eyes",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "dem",
+     "motion": "Phuong's reflection in the dark window shows the pale outline of an old woman sitting in the chair behind her"
+    },
+    {
+     "title": "Bà Sáu hiểu",
+     "voiceover": "Bà Sáu sang thăm, thấy cô tái xanh, bà chép miệng: “nó lấy đói của con rồi. Phải cho bả thấy có người ngồi ăn cùng thật sự.”",
+     "camera": "Medium two-shot",
+     "action": "Ba Sau holds Phuong's hands across the living room table while looking at the empty chair beside them",
+     "characters": [
+      "phuong",
+      "sau"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Chiếc ghế đối diện",
+     "voiceover": "Phương ngồi đối diện chiếc ghế trống và thử nói khẽ. Bát cơm trước mặt bà bỗng nóng lên, như có ai đang ngồi nghe.",
+     "camera": "Close shot",
+     "action": "Phuong sits across from the empty chair with a bowl of rice laid for the other seat, steam gently rising",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Thì thầm lúc nửa đêm",
+     "voiceover": "Đêm đó, tiếng thì thầm vang bên giường cô: “má nhớ con quá, Tuấn à.” Phương nằm im, nước mắt chảy dài xuống gối.",
+     "camera": "Close shot",
+     "action": "Phuong lies in bed with tears on her cheeks as a pale silhouette of Ba Tu sits at the edge of the bed with her head bowed",
+     "characters": [
+      "phuong",
+      "tu"
+     ],
+     "location": "phongngu",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Tên người con",
+     "voiceover": "Sáng hôm sau, Phương hỏi chú Hải về con trai bà Tư. Ông ngập ngừng rồi lấy ra một tờ giấy ố vàng, có địa chỉ ở Sydney.",
+     "camera": "Close shot",
+     "action": "Chu Hai slides a yellowed paper with a blurred address across the lobby desk to Phuong",
+     "characters": [
+      "phuong",
+      "hai"
+     ],
+     "location": "sanhquanly",
+     "mood": "dem"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 3: Người con ở xa",
+   "youtube": {
+    "title": "Người con ở xa không biết mẹ đã mất | Truyện ma chung cư",
+    "text": "Phương tìm ra Tuấn ở Sydney. Anh không hề biết mẹ đã mất, và đã nhờ chú Hải giữ căn nhà mười lăm năm.\n\nBạn có dám ngồi ăn cùng không?"
+   },
+   "scenes": [
+    {
+     "title": "Tìm Tuấn",
+     "voiceover": "Phương và Khánh tìm ra tài khoản mạng xã hội của Tuấn nhờ địa chỉ trên tờ giấy. Anh đang ở Sydney, ảnh đại diện là một người đàn ông đứng cạnh biển.",
+     "camera": "Over the shoulder at the laptop",
+     "action": "Phuong and Khanh look at a laptop showing a blurry profile photo of a man by the sea",
+     "characters": [
+      "phuong",
+      "khanh"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Tin nhắn đầu tiên",
+     "voiceover": "Phương viết: “chào anh, em đang ở căn 904 của mẹ anh. Mẹ anh nhờ em nhắn: Tuấn ơi, con ăn cơm chưa?” Tin nhắn hiện đã xem.",
+     "camera": "Close shot of the phone screen",
+     "action": "Phuong's thumb hovering over send on a message, the screen glowing against her face in the dark living room",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Đêm Sydney",
+     "voiceover": "Ở Sydney, Tuấn ngồi lặng trước màn hình. Anh run tay gõ trả lời: “mẹ tôi chưa mất, bà vẫn đang chờ tôi ở nhà, đúng không?”",
+     "camera": "Medium shot",
+     "action": "Tuan sits at his laptop in the dim Sydney flat with a hand over his mouth, the screen glowing",
+     "characters": [
+      "tuan"
+     ],
+     "location": "sydney",
+     "mood": "dem"
+    },
+    {
+     "title": "Anh không biết",
+     "voiceover": "Phương gọi video. Tuấn kể anh nhờ chú Hải giữ căn nhà và gửi tiền mỗi năm, đinh ninh mẹ vẫn ở đó. Anh chưa bao giờ về.",
+     "camera": "Medium shot of two screens",
+     "action": "Phuong holds her phone with Tuan's face on a video call, Tuan looking stunned and ashamed",
+     "characters": [
+      "phuong",
+      "tuan"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Ông Hải thú nhận",
+     "voiceover": "Phương xuống sảnh chất vấn. Chú Hải cúi gằm: “tôi sợ nói ra anh Tuấn sẽ bán nhà. Tôi cứ nhận tiền anh ấy gửi, cứ nói bà khỏe.”",
+     "camera": "Medium two-shot",
+     "action": "Chu Hai bows his head confessing in the lobby while Phuong stands with her arms crossed, hurt and angry",
+     "characters": [
+      "phuong",
+      "hai"
+     ],
+     "location": "sanhquanly",
+     "mood": "dem"
+    },
+    {
+     "title": "Mười lăm năm im lặng",
+     "voiceover": "Phương không cãi nữa. Cô chỉ nói nhỏ: “mười lăm năm bà ngồi ăn một mình, chú biết, mà chú không nói với ai một lời.”",
+     "camera": "Close shot",
+     "action": "Phuong looks at Chu Hai with wet eyes, controlling her voice, the lobby fan turning slowly behind her",
+     "characters": [
+      "phuong"
+     ],
+     "location": "sanhquanly",
+     "mood": "dem"
+    },
+    {
+     "title": "Ngày Tuấn đi",
+     "voiceover": "Tuấn kể lại ngày anh đi: mẹ gói cho anh hộp cơm cá kho ra sân bay, dặn “xong việc ở bên kia thì về ăn với má một bữa.”",
+     "camera": "Wide shot",
+     "action": "Young Tuan with a backpack hugs his mother Ba Tu in the old apartment doorway, she holds a lunchbox out to him",
+     "characters": [
+      "tuan",
+      "tu"
+     ],
+     "location": "canhoxua",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Không còn kịp",
+     "voiceover": "Anh nói tiếp, giọng nghẹn: “tôi hứa về, nhưng đời cứ cuốn đi. Tôi tưởng mình còn nhiều thời gian lắm.”",
+     "camera": "Close shot",
+     "action": "Tuan on the video call wiping his eyes, the tiny harbour lights blurred behind him",
+     "characters": [
+      "tuan"
+     ],
+     "location": "sydney",
+     "mood": "dem"
+    },
+    {
+     "title": "Anh mua vé",
+     "voiceover": "Tuấn quyết định mua vé bay về Sài Gòn ngay trong đêm. Phương mỉm cười qua nước mắt: “anh đến kịp bữa trưa mười hai giờ mười ngày mai.”",
+     "camera": "Medium shot",
+     "action": "Tuan buys a plane ticket on his laptop while Phuong on the phone screen nods through tears",
+     "characters": [
+      "tuan",
+      "phuong"
+     ],
+     "location": "sydney",
+     "mood": "dem"
+    },
+    {
+     "title": "Mâm cơm cho khách",
+     "voiceover": "Phương và bà Sáu cùng nấu mâm cơm: cá kho tộ, canh chua, dưa cải, đúng như món bà Tư nấu ngày xưa. Căn bếp thơm cả tầng.",
+     "camera": "Medium shot",
+     "action": "Phuong and Ba Sau cook together side by side in the kitchen, a clay pot of braised fish bubbling",
+     "characters": [
+      "phuong",
+      "sau"
+     ],
+     "location": "bepnha",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Khánh dọn bàn",
+     "voiceover": "Khánh lau bàn gỗ thật kỹ, kê năm chiếc ghế và một bát đũa riêng cho bà Tư ở đầu bàn, như ngày bà còn ngồi đó.",
+     "camera": "Medium shot",
+     "action": "Khanh wipes the old wooden table and places five chairs with an extra bowl and chopsticks at the head of the table",
+     "characters": [
+      "khanh"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Sáng hôm ấy",
+     "voiceover": "Nhưng sáng hôm đó, trời bỗng tối sầm. Cả tầng mất điện, thang máy dừng lại. Chú Hải nhìn lên hành lang và tái mặt.",
+     "camera": "Wide shot",
+     "action": "The ninth floor corridor goes dark with only emergency light, Chu Hai holds a flashlight and looks toward door 904",
+     "characters": [
+      "hai"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu",
+     "motion": "The corridor lamps flicker off one by one toward door 904"
+    },
+    {
+     "title": "Cửa 904 mở ra",
+     "voiceover": "Cánh cửa 904 tự mở. Bà Tư đứng ở ngưỡng, tóc bạc búi gọn, chân trần, nhìn mọi người không chớp mắt.",
+     "camera": "Wide shot",
+     "action": "Ba Tu stands in the open doorway of 904, pale and barefoot, her bun neatly tied, looking quietly at the group",
+     "characters": [
+      "tu",
+      "phuong",
+      "hai"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu",
+     "motion": "The doorway light flickers as Ba Tu raises one thin hand"
+    },
+    {
+     "title": "Bà không giận",
+     "voiceover": "Bà chỉ khẽ nghiêng đầu như hỏi. Ánh mắt bà không giận, chỉ rất đói và rất mệt, như người chờ ai đó quá lâu.",
+     "camera": "Close shot",
+     "action": "Ba Tu's gentle sunken eyes looking straight ahead with tired patience, pale blue light on one side of her face",
+     "characters": [
+      "tu"
+     ],
+     "location": "hanhlang",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Còn năm phút",
+     "voiceover": "Chiếc đồng hồ đeo tay của Phương chỉ mười hai giờ năm phút. Còn năm phút nữa, và Tuấn vẫn chưa đến.",
+     "camera": "Close shot",
+     "action": "Phuong's silver wristwatch with a brown strap showing five past twelve while she looks anxiously toward the stairs",
+     "characters": [
+      "phuong"
+     ],
+     "location": "hanhlang",
+     "mood": "dem"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 4: Bữa cơm mười hai giờ mười",
+   "youtube": {
+    "title": "Bữa cơm đoàn viên lúc mười hai giờ mười | Truyện ma chung cư",
+    "text": "Tuấn kịp về. Cả nhà cùng ngồi vào bàn. Nhưng bát cơm không dành cho một người.\n\nBạn có dám ngồi ăn cùng không?"
+   },
+   "scenes": [
+    {
+     "title": "Tuấn tới nơi",
+     "voiceover": "Tuấn chạy từ cầu thang bộ lên tầng chín, người ướt đẫm mồ hôi, tay xách vali. Mười hai giờ chín phút, anh đứng trước cửa 904.",
+     "camera": "Medium shot",
+     "action": "Tuan arrives breathless at the 904 door carrying a suitcase, his cracked-corner phone in his hand",
+     "characters": [
+      "tuan"
+     ],
+     "location": "hanhlang",
+     "mood": "dem"
+    },
+    {
+     "title": "Mẹ ở trong kia",
+     "voiceover": "Phương khẽ nói: “mẹ anh ngồi ở đầu bàn. Anh đừng sợ, cũng đừng bỏ chạy.” Tuấn gật đầu, nắm chặt quai vali bước vào.",
+     "camera": "Medium two-shot",
+     "action": "Phuong gently ushers Tuan into the apartment, he steps in with fear and hope on his face",
+     "characters": [
+      "tuan",
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "dem"
+    },
+    {
+     "title": "Ghế đầu bàn",
+     "voiceover": "Bà Tư ngồi ở đầu bàn, tay cầm đôi đũa gỗ cũ, nhìn người đàn ông trước mặt rất lâu như chưa nhận ra.",
+     "camera": "Wide shot",
+     "action": "Ba Tu sits at the head of the table with old wooden chopsticks, a pale blue light around her, Tuan standing frozen opposite",
+     "characters": [
+      "tu",
+      "tuan"
+     ],
+     "location": "can904",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Tiếng gọi",
+     "voiceover": "Tuấn quỳ xuống, lắp bắp: “má ơi, con về rồi. Con xin lỗi má, con về ăn cơm với má nè.”",
+     "camera": "Close shot",
+     "action": "Tuan kneels beside the chair, tears streaming, reaching toward Ba Tu's hand",
+     "characters": [
+      "tuan",
+      "tu"
+     ],
+     "location": "can904",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Đôi đũa dừng lại",
+     "voiceover": "Đôi đũa trong tay bà Tư run lên rồi dừng lại. Gương mặt tái nhợt của bà đã mềm đi, như người vừa nghe thấy điều chờ đợi lâu nay.",
+     "camera": "Close shot",
+     "action": "Ba Tu's pale hands trembling with the chopsticks, her face softening",
+     "characters": [
+      "tu"
+     ],
+     "location": "can904",
+     "mood": "am-phu",
+     "motion": "The chopsticks slowly lower to the bowl as the pale light warms a little"
+    },
+    {
+     "title": "Gắp thức ăn",
+     "voiceover": "Tuấn gắp miếng cá kho vào bát mẹ rồi nghẹn giọng: “má ăn đi, con gắp cho má.” Cả nhà đứng sau, không ai dám thở mạnh.",
+     "camera": "Medium shot",
+     "action": "Tuan places a piece of braised fish into his mother's bowl while Phuong, Ba Sau stand behind him",
+     "characters": [
+      "tuan",
+      "tu",
+      "phuong",
+      "sau"
+     ],
+     "location": "can904",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Bà ăn",
+     "voiceover": "Bà Tư cúi xuống ăn từng muỗng nhỏ, chậm rãi, như đang giữ lại mùi vị của bữa cơm mình mơ suốt mười lăm năm.",
+     "camera": "Close shot",
+     "action": "Ba Tu eats slowly with her eyes closed, a gentle smile starting to form",
+     "characters": [
+      "tu"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Không ai nói gì",
+     "voiceover": "Không ai nói một lời nào. Chỉ có tiếng đũa chạm bát, tiếng quạt trần quay, và tiếng ai đó khóc rất khẽ trong góc phòng.",
+     "camera": "Wide shot",
+     "action": "The whole group seated at the table in silent meal, light from the window warm on their faces, Chu Hai wiping his eyes",
+     "characters": [
+      "tuan",
+      "tu",
+      "phuong",
+      "khanh"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Lời cảm ơn",
+     "voiceover": "Bà Tư ngẩng lên, nhìn Phương. Môi bà mấp máy thành một câu rất nhỏ, và Phương nghe rõ: “cảm ơn con đã cho má ăn.”",
+     "camera": "Close shot",
+     "action": "Ba Tu looks at Phuong with grateful eyes, her pale lips forming a word, a soft glow around her",
+     "characters": [
+      "tu",
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Bóng nhạt dần",
+     "voiceover": "Ánh sáng nhạt dần rơi khỏi vai bà như bụi mịn. Bà đặt đũa xuống, nắm tay con trai, và mỉm cười rất hiền.",
+     "camera": "Medium shot",
+     "action": "Ba Tu holds Tuan's hand while light drifts off her shoulders like fine dust, she smiles gently",
+     "characters": [
+      "tu",
+      "tuan"
+     ],
+     "location": "can904",
+     "mood": "am-ap",
+     "motion": "Pale light dust drifts from Ba Tu toward the window as her outline fades"
+    },
+    {
+     "title": "Chiếc ghế trống",
+     "voiceover": "Mười hai giờ mười bảy phút, chiếc ghế đầu bàn lặng lẽ trống không. Bát cơm sạch trơn, đôi đũa gỗ đặt ngay ngắn bên cạnh.",
+     "camera": "Close shot",
+     "action": "The empty chair at the head of the table with a clean bowl and wooden chopsticks laid neatly, warm sunlight on them",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Tuấn ở lại",
+     "voiceover": "Tuấn ngồi lại bên bàn rất lâu. Anh quyết định không bán căn nhà. Mỗi trưa anh sẽ nấu một mâm cơm, dù chỉ cho một người.",
+     "camera": "Medium shot",
+     "action": "Tuan sits alone at the head of the table with two bowls, looking at the empty chair with a quiet smile",
+     "characters": [
+      "tuan"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Camera không nhòe nữa",
+     "voiceover": "Từ hôm ấy camera của Phương ghi hình rõ ràng cả ngày. Không còn vệt nhòe, không còn bát cơm tự hiện ra.",
+     "camera": "Medium shot",
+     "action": "Phuong checks the camera app on her phone showing a clear picture of the empty sunlit table, smiling in relief",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Mâm cơm tầng chín",
+     "voiceover": "Mỗi trưa, bà Sáu, chú Hải và Phương lại góp một món. Cả tầng chín có một bữa cơm chung, và không ai còn ăn một mình.",
+     "camera": "Wide shot",
+     "action": "The residents of the ninth floor share dishes at the old table in the bright afternoon, Ba Sau, Chu Hai, Phuong and Khanh laughing",
+     "characters": [
+      "phuong",
+      "sau",
+      "hai",
+      "khanh"
+     ],
+     "location": "can904",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Một tuần sau",
+     "voiceover": "Một tuần sau, camera lại báo chuyển động lúc mười hai giờ mười. Hình ảnh nhòe, và lần này, hai chiếc ghế cùng lùi ra.",
+     "camera": "Wide shot from the camera's view",
+     "action": "The shelf camera view of the table at 12:10 with two chairs pulled back by unseen hands and two faint bowls of steam",
+     "characters": [
+      "phuong"
+     ],
+     "location": "can904",
+     "mood": "am-phu",
+     "motion": "Two chairs slide back at once and two thin plumes of steam rise from empty bowls"
+    }
+   ],
+   "khung_dong": 8
+  }
+ ]
+}

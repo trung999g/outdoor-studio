@@ -9,8 +9,8 @@
   },
   "music": {
     "layers": true,
-    "file": "data/nhac/SCP-x5x.mp3",
-    "credit": "Nhạc: \"SCP-x5x (Outer Thoughts)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+    "file": "data/nhac/cc0/Asking Questions.mp3",
+    "credit": ""
   },
   "research": {
     "niches": [
@@ -45,10 +45,39 @@
           "điều cấm kỵ ban đêm",
           "truyện ma quy tắc"
         ]
+      },
+      {
+        "id": "giai-ma",
+        "label": "Giải mã bí ẩn có thật",
+        "factual": true,
+        "hashtags": [
+          "#giaimabian",
+          "#bianvietnam",
+          "#khampha",
+          "#kechuyen"
+        ],
+        "seeds": [
+          "bí ẩn việt nam",
+          "bí ẩn có thật",
+          "bí ẩn tâm linh miền nam",
+          "tổng kho long bình",
+          "bà chúa xứ núi sam"
+        ]
+      },
+      {
+        "id": "truong-hoc",
+        "label": "Tâm linh trường học Sài Gòn",
+        "seeds": [
+          "truyện ma trường học",
+          "ma trường học sài gòn",
+          "tháp đồng hồ trường cũ",
+          "phòng học khóa cửa"
+        ]
       }
     ]
   },
   "story": {
+    "voice": true,
     "posts_min": 2,
     "posts_max": 4,
     "scenes_min": 12,
@@ -65,8 +94,15 @@
   },
   "plan": {
     "start": "2026-12-16",
-    "decisions": [{"topic": "Độ dài Short YouTube", "decide_on": "2026-12-23", "frozen": "Giữ nguyên độ dài Short như hiện nay (khoảng 2 phút) cho tới ngày quyết định", "collect": "Mỗi bài ghi lượt xem và tỷ lệ xem hết (watch=) của YouTube; so theo độ dài video"}],
-  "phases": [
+    "decisions": [
+      {
+        "topic": "Độ dài Short YouTube",
+        "decide_on": "2026-12-23",
+        "frozen": "Giữ nguyên độ dài Short như hiện nay (khoảng 2 phút) cho tới ngày quyết định",
+        "collect": "Mỗi bài ghi lượt xem và tỷ lệ xem hết (watch=) của YouTube; so theo độ dài video"
+      }
+    ],
+    "phases": [
       {
         "name": "Khám phá",
         "from_day": 1,
@@ -117,9 +153,18 @@
       }
     ]
   },
-  "engage": {"per_run": 40, "per_day": 150},
+  "engage": {
+    "per_run": 40,
+    "per_day": 150
+  },
   "schedule": {
-    "daily_times": ["08:00", "11:30", "15:00", "19:00", "21:30"],
+    "daily_times": [
+      "08:00",
+      "11:30",
+      "15:00",
+      "19:00",
+      "21:30"
+    ],
     "youtube_after_minutes": 90
   },
   "limits": {
@@ -129,11 +174,30 @@
     "posts_scheduled": 15
   },
   "review_port": 8790,
+  "quay": {
+    "stop_percent": 88,
+    "minutes": 25,
+    "per_episode": 3
+  },
   "codex": {
+    "other_homes": [
+      "~/.codex-2",
+      "~/.codex-3"
+    ],
     "parallel": 3,
-    "effort": "low",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "video_model": "gpt-6.3-astra",
+    "video_effort": "xhigh",
     "timeout_minutes": 12,
-    "weekly_stop_percent": 80,
-    "style_slides": [4, 5, 7, 8, 9, 16]
+    "weekly_stop_percent": 100,
+    "style_slides": [
+      4,
+      5,
+      7,
+      8,
+      9,
+      16
+    ]
   }
 }

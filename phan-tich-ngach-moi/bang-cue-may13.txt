@@ -1,0 +1,86 @@
+C1 canh  1     3.06s  quat_may    neo 'mang' @4.06s  lan 1/1  muc tieu rms -34 dB
+C1 canh  1     5.22s  may_bat     neo 'bat' @5.22s  lan 1/1  muc tieu peak -14 dB
+C1 canh  1     6.50s  go_phim     neo 'go' @6.50s  lan 1/1  muc tieu rms -27 dB
+C1 canh  2    13.34s  den_ong     neo 'tiem' @13.34s  lan 1/1  muc tieu rms -31 dB
+C1 canh  3    22.66s  ngay        neo 'ngu' @22.26s  lan 1/1  muc tieu peak -15 dB
+C1 canh  7    55.00s  buoc        neo 'vong' @55.00s  lan 1/4  muc tieu peak -13 dB
+C1 canh  7    55.45s  buoc        neo 'vong' @55.00s  lan 2/4  muc tieu peak -13 dB
+C1 canh  7    55.90s  buoc        neo 'vong' @55.00s  lan 3/4  muc tieu peak -13 dB
+C1 canh  7    56.35s  buoc        neo 'vong' @55.00s  lan 4/4  muc tieu peak -13 dB
+C1 canh  8    60.64s  buoc        neo 'xem' @60.64s  lan 1/3  muc tieu peak -13 dB
+C1 canh  8    61.09s  buoc        neo 'xem' @60.64s  lan 2/3  muc tieu peak -13 dB
+C1 canh  8    61.54s  buoc        neo 'xem' @60.64s  lan 3/3  muc tieu peak -13 dB
+C1 canh  8    65.76s  dat_do      neo 'day' @65.76s  lan 1/1  muc tieu peak -12 dB
+C1 canh  9    68.80s  giay        neo 'dem' @68.80s  lan 1/1  muc tieu rms -29 dB
+C1 canh 10    77.34s  may_bat     neo 'quay' @77.54s  lan 1/1  muc tieu peak -14 dB
+C1 canh 10    79.20s  tim         neo 'xanh' @79.20s  lan 1/1  muc tieu rms -29 dB
+C1 canh 11    83.86s  go_phim     neo 'chu' @83.86s  lan 1/1  muc tieu rms -27 dB
+C1 canh 11    86.78s  ting        neo 'phat' @87.08s  lan 1/1  muc tieu peak -14 dB
+C1 canh 12    90.80s  tim         neo 'lanh' @90.80s  lan 1/1  muc tieu rms -29 dB
+C1 canh 13   104.54s  ngay        neo 'ngay' @104.34s  lan 1/1  muc tieu peak -15 dB
+C1 canh 14   105.62s  go_phim     neo 'mo' @105.62s  lan 1/1  muc tieu rms -27 dB
+C1 canh 15   113.64s  may_tat     neo 'tat' @113.64s  lan 1/1  muc tieu peak -14 dB
+C1 canh 15   115.32s  dat_do      neo 'day' @115.12s  lan 1/1  muc tieu peak -12 dB
+C1 tieng co ma 87.08-89.54s
+C2 canh  1     2.30s  quat_may    neo 'cung' @2.50s  lan 1/1  muc tieu rms -34 dB
+C2 canh  1     2.50s  lat_trang   neo 'cung' @2.50s  lan 1/2  muc tieu peak -13 dB
+C2 canh  1     3.40s  lat_trang   neo 'cung' @2.50s  lan 2/2  muc tieu peak -13 dB
+C2 canh  3    18.46s  lat_trang   neo 'dong' @18.46s  lan 1/1  muc tieu peak -13 dB
+C2 canh  6    44.52s  tho_dai     neo 'na' @44.52s  lan 1/1  muc tieu peak -13 dB
+C2 canh  7    50.56s  may_bat     neo 'bat' @50.56s  lan 1/1  muc tieu peak -14 dB
+C2 canh  7    52.96s  ting        neo 'sao' @53.26s  lan 1/1  muc tieu peak -14 dB
+C2 canh  9    64.02s  xe_may      neo 'chay' @64.22s  lan 1/1  muc tieu rms -31 dB
+C2 canh  9    68.42s  dong_co     neo 'container' @68.42s  lan 1/1  muc tieu rms -30 dB
+C2 canh  9    69.88s  gio         neo 'gio' @69.88s  lan 1/1  muc tieu rms -30 dB
+C2 canh 11    82.60s  go_phim     neo 'go' @82.60s  lan 1/1  muc tieu rms -27 dB
+C2 canh 12    87.38s  rung        neo 'rung' @87.38s  lan 1/1  muc tieu rms -28 dB
+C2 canh 12    88.56s  ting        neo 'tin' @88.56s  lan 1/1  muc tieu peak -14 dB
+C2 canh 13    93.56s  tim         neo 'ngon' @93.56s  lan 1/1  muc tieu rms -29 dB
+C2 canh 14    99.74s  xe_may      neo 've' @100.14s  lan 1/1  muc tieu rms -31 dB
+C2 canh 14   100.14s  quat_may    neo 've' @100.14s  lan 1/1  muc tieu rms -34 dB
+C2 canh 14   104.64s  go_phim     neo 'go' @104.64s  lan 1/1  muc tieu rms -27 dB
+C2 canh 15   107.60s  lat_trang   neo 'nghien' @107.60s  lan 1/1  muc tieu peak -13 dB
+C2 canh 15   112.68s  tim         neo 'phat' @112.68s  lan 1/1  muc tieu rms -29 dB
+C2 tieng co ma 53.26-55.62s
+C2 tieng co ma 90.40-93.00s
+C3 canh  1     2.30s  quat_may    neo 'anh' @2.50s  lan 1/1  muc tieu rms -34 dB
+C3 canh  1     6.24s  go_phim     neo 'go' @6.24s  lan 1/1  muc tieu rms -27 dB
+C3 canh  5    32.98s  may_bat     neo 'bat' @32.98s  lan 1/1  muc tieu peak -14 dB
+C3 canh  5    35.34s  go_phim     neo 'go' @35.34s  lan 1/1  muc tieu rms -27 dB
+C3 canh  6    37.34s  ting        neo 'minh' @37.64s  lan 1/1  muc tieu peak -14 dB
+C3 canh  6    41.38s  go_phim     neo 'chu' @41.38s  lan 1/1  muc tieu rms -27 dB
+C3 canh  7    45.68s  ting        neo 'vi' @45.98s  lan 1/1  muc tieu peak -14 dB
+C3 canh  8    52.04s  keu_cua     neo 'ghe' @52.04s  lan 1/1  muc tieu rms -28 dB
+C3 canh  8    52.72s  tim         neo 'lung' @52.72s  lan 1/1  muc tieu rms -29 dB
+C3 canh  9    63.90s  giay        neo 'tai' @63.90s  lan 1/1  muc tieu rms -29 dB
+C3 canh 10    66.68s  xe_may      neo 'tro' @66.88s  lan 1/1  muc tieu rms -31 dB
+C3 canh 11    78.08s  gio         neo 'cua' @78.08s  lan 1/1  muc tieu rms -30 dB
+C3 canh 12    86.98s  cong_tac    neo 'an' @86.98s  lan 1/1  muc tieu peak -13 dB
+C3 canh 12    88.18s  thang_may   neo 'rung' @88.28s  lan 1/1  muc tieu rms -31 dB
+C3 canh 13    92.66s  quat_may    neo 'quat' @92.66s  lan 1/1  muc tieu rms -34 dB
+C3 canh 13    95.30s  buoc        neo 'truoc' @95.30s  lan 1/4  muc tieu peak -13 dB
+C3 canh 13    95.75s  buoc        neo 'truoc' @95.30s  lan 2/4  muc tieu peak -13 dB
+C3 canh 13    96.20s  buoc        neo 'truoc' @95.30s  lan 3/4  muc tieu peak -13 dB
+C3 canh 13    96.65s  buoc        neo 'truoc' @95.30s  lan 4/4  muc tieu peak -13 dB
+C3 canh 14   104.50s  tim         neo 'chao' @104.50s  lan 1/1  muc tieu rms -29 dB
+C3 canh 15   110.04s  sam         neo 'sam' @110.04s  lan 1/1  muc tieu peak -8 dB
+C3 canh 15   113.68s  cong_tac    neo 'tat' @113.68s  lan 1/1  muc tieu peak -13 dB
+C3 tieng co ma 37.64-40.50s
+C3 tieng co ma 45.98-48.98s
+C4 canh  1     2.30s  quat_may    neo 'man' @2.50s  lan 1/1  muc tieu rms -34 dB
+C4 canh  1     3.72s  may_bat     neo 'sang' @3.72s  lan 1/1  muc tieu peak -14 dB
+C4 canh  4    28.56s  go_phim     neo 'go' @28.56s  lan 1/1  muc tieu rms -27 dB
+C4 canh  6    41.72s  lat_trang   neo 'mo' @41.72s  lan 1/1  muc tieu peak -13 dB
+C4 canh  7    48.32s  keu_cua     neo 'ge' @48.32s  lan 1/1  muc tieu rms -28 dB
+C4 canh 10    73.64s  but_may     neo 'net' @73.64s  lan 1/1  muc tieu rms -29 dB
+C4 canh 11    81.52s  may_tat     neo 'cham' @81.52s  lan 1/1  muc tieu peak -14 dB
+C4 canh 12    88.48s  xe_may      neo 'ghe' @88.78s  lan 1/1  muc tieu rms -31 dB
+C4 canh 12    89.00s  gio         neo 'cau' @89.00s  lan 1/1  muc tieu rms -30 dB
+C4 canh 13    97.70s  lat_trang   neo 'mo' @97.70s  lan 1/1  muc tieu peak -13 dB
+C4 canh 14   107.86s  tim         neo 'muc' @107.86s  lan 1/1  muc tieu rms -29 dB
+C4 canh 15   115.32s  may_bat     neo 'bat' @115.32s  lan 1/1  muc tieu peak -14 dB
+C4 canh 15   116.88s  go_phim     neo 'go' @116.88s  lan 1/1  muc tieu rms -27 dB
+C4 canh 15   117.62s  ting        neo 'phat' @117.92s  lan 1/1  muc tieu peak -14 dB
+C4 tieng co ma 18.72-23.94s
+C4 tieng co ma 30.58-34.90s
+C4 tieng co ma 117.92-119.54s

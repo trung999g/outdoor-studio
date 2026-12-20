@@ -12,7 +12,7 @@ import shutil
 import threading
 import time
 
-from . import cards, codex, ops, research, schedule, story
+from . import cards, codex, ops, phim, research, schedule, story, voice
 from .common import CONFIG, STORIES, StudioError, edit_json, log, now, parse_time, read_json, write_json
 
 LIMITS, CODEX = CONFIG["limits"], CONFIG["codex"]
@@ -37,9 +37,15 @@ def entry(data, file):
 
 
 def names():
-    """Stories in the order they were written."""
+    """Stories in the order they were written, but viewers waiting for the next episode of a story come first."""
     found = [path.stem for path in STORIES.glob("*.json") if path not in (STATUS, DRAWER)]
-    return sorted(found, key=lambda name: (state(name).get("started", "9"), name))
+
+    def order(name):
+        data = state(name)
+        shown = [post.get("status") for post in data["posts"].values()]
+        waited_for = any(status in ("da-hen", "da-dang") for status in shown) and len(shown) < len((read_json(STORIES / f"{name}.json") or {}).get("posts", []))
+        return not waited_for, data.get("started", "9"), name
+    return sorted(found, key=order)
 
 
 def report(text, stuck=False):
@@ -55,10 +61,9 @@ def drawn_today():
 # --- What a picture needs ---------------------------------------------------
 
 def shots(made):
-    """Every picture of a story by file name. dong-NN is the second moment of canh-NN."""
+    """Every picture of a story by file name. dong-NN, dong-NN-2... are the next moments of canh-NN."""
     scenes = [scene for post in made["posts"] for scene in post["scenes"]]
-    later = [{"file": f"dong-{scene['n']:02d}", "n": scene["n"], "attach": [scene["file"]], "prompt": story.second_prompt(scene)}
-             for post in made["posts"] for scene in story.moving(post)]
+    later = [item for post in made["posts"] for scene in story.moving(post) for item in story.later(scene)]
     return {item["file"]: item for item in (*made["characters"], *made["locations"], made["cover"], *scenes, *later)}
 
 
@@ -68,11 +73,18 @@ def designs(made):
 
 def post_files(made, index):
     post = made["posts"][index - 1]
-    return ["bia"] + [scene["file"] for scene in post["scenes"]] + [f"dong-{scene['n']:02d}" for scene in story.moving(post)]
+    return ["bia"] + [scene["file"] for scene in post["scenes"]] + [item["file"] for scene in story.moving(post) for item in story.later(scene)]
 
 
 def passed(data, file):
     return bool(data["files"].get(file, {}).get("ok"))
+
+
+def given_up(data, file):
+    """A moment Codex could not draw, or one that would be drawn from such a moment."""
+    stem, _, step = file[5:].partition("-")
+    return file.startswith("dong-") and any(data["files"].get(f"dong-{stem}" + (f"-{number}" if number > 1 else ""), {}).get("failed")
+                                            for number in range(1, int(step or 1) + 1))
 
 
 def to_draw(made, data):
@@ -119,7 +131,7 @@ def make(name, made, file):
     old = data["files"].get(file, {}).get("thread")
     if not (old and codex.collect(old, target)):  # an interrupted run may already have finished this picture
         try:
-            used = codex.draw(brief, references, target, started)
+            used = codex.draw(brief, references, target, started, video=file.startswith("dong-"))
         except codex.Busy:
             raise
         except (StudioError, OSError) as error:
@@ -225,6 +237,21 @@ def inspection(name, made, data):
 def story_job(name):
     """The next job for one story, or None when every post is with the owner."""
     made, data, folder = story.load(name), state(name), STORIES / name
+    # A finished episode comes first: pictures of the next one, still being drawn, must not hold it up.
+    for index in range(1, len(made["posts"]) + 1):
+        progress = data["posts"].get(str(index), {})
+        if progress.get("status") == "kiem-cuoi":
+            return {"do": "kiem-cuoi", "story": name, "index": index, "picture": str(folder / f"bai-{index}" / "kiem-cuoi.jpg"),
+                    "video": str(folder / f"bai-{index}" / "video.mp4"), "checks": [
+                        "chữ đúng chính tả, không che mặt, không tràn", "thứ tự cảnh kể được truyện", "lời khớp hình",
+                        "nhân vật giống nhau xuyên suốt", "khung video không lỗi"]}
+        # A second moment that failed is not worth stopping for: the scene keeps its camera move and fog.
+        if not progress.get("status") and all(passed(data, file) or given_up(data, file)
+                                              for file in post_files(made, index)):
+            if voice.wanted() and not voice.path(name, index).is_file():
+                text, cast = voice.script(made, made["posts"][index - 1])
+                return {"do": "giong", "story": name, "index": index, "voices": cast, "save_as": str(voice.path(name, index)), "text": text}
+            return {"do": "ghep", "story": name, "index": index, "made": made}
     job = inspection(name, made, data)
     if job:
         return job
@@ -234,18 +261,7 @@ def story_job(name):
             data["locked"] = now().isoformat()
         log(f"Đã khóa {len(designs(made))} ảnh nhân vật và bối cảnh của {name}")
         return story_job(name)
-    for index in range(1, len(made["posts"]) + 1):
-        progress = data["posts"].get(str(index), {})
-        if progress.get("status") == "kiem-cuoi":
-            return {"do": "kiem-cuoi", "story": name, "index": index, "picture": str(folder / f"bai-{index}" / "kiem-cuoi.jpg"),
-                    "video": str(folder / f"bai-{index}" / "video.mp4"), "checks": [
-                        "chữ đúng chính tả, không che mặt, không tràn", "thứ tự cảnh kể được truyện", "lời khớp hình",
-                        "nhân vật giống nhau xuyên suốt", "khung video không lỗi"]}
-        # A second moment that failed is not worth stopping for: the scene keeps its camera move and fog.
-        if not progress.get("status") and all(passed(data, file) or (file.startswith("dong-") and data["files"].get(file, {}).get("failed"))
-                                              for file in post_files(made, index)):
-            return {"do": "ghep", "story": name, "index": index, "made": made}
-    refused = [file for file, item in data["files"].items() if item.get("failed") and not file.startswith("dong-")]
+    refused = [file for file, item in data["files"].items() if item.get("failed") and (made["film"] or not file.startswith("dong-"))]
     if refused:
         return {"do": "dung", "story": name, "stuck": True,
                 "reason": f"Codex không vẽ được {', '.join(refused)}: {data['files'][refused[0]]['failed']}"}
@@ -258,8 +274,17 @@ def story_job(name):
     return None
 
 
+def experimental(name):
+    """A story the owner marked `thu_nghiem`: drawn and checked like any other, but never planned for posting or counted as waiting."""
+    try:  # story.load() returns the picture plan, which has no such flag: read the story file itself
+        return bool(story.read_json(story.STORIES / f"{name}.json").get("thu_nghiem"))
+    except (OSError, ValueError, KeyError, AttributeError):
+        return False
+
+
 def waiting_posts():
-    return sum(post.get("status") in ("cho-duyet", "da-duyet") for name in names() for post in state(name)["posts"].values())
+    return sum(post.get("status") in ("cho-duyet", "da-duyet") for name in names() if not experimental(name)
+               for post in state(name)["posts"].values())
 
 
 def scheduled_posts():
@@ -279,13 +304,16 @@ def plan():
              for moment in [post.get("scheduled", {}).get("tiktok")] if moment}
     queues, held = {}, []
     for name, posts in every.items():
+        if experimental(name):
+            continue
         files = state(name)["files"]
         made, blocked = story.load(name), False
         for index in range(1, len(made["posts"]) + 1):
             post = posts.get(str(index), {})
-            if post.get("status") in ("da-dang", "da-hen"):
+            # A post that only has its YouTube hour still needs one on TikTok.
+            if post.get("status") == "da-dang" or post.get("scheduled", {}).get("tiktok"):
                 continue
-            if blocked or post.get("status") not in ("cho-duyet", "da-duyet"):
+            if blocked or post.get("status") not in ("cho-duyet", "da-duyet", "da-hen"):
                 blocked = True
                 continue
             queues.setdefault(name, []).append(index)
@@ -296,11 +324,40 @@ def plan():
         for name in sorted((name for name in queues if queues[name]), key=lambda name: (last[name], name)):
             order.append((name, queues[name].pop(0)))
             last[name] = "~"  # whoever just went to the back of the line
+    # One film a day at the film hour; the short posts share the other hours.
+    known = phim.every()
+    taken |= {film["tiktok_at"] for film in known.values() if film.get("tiktok_at")}
+    # The two platforms are filled separately: YouTube goes by itself, TikTok may wait for the owner to pick the file.
+    films = [{"story": name, "film": True, "file": film["file"], "tiktok": film.get("tiktok_at"), "youtube": film.get("youtube_at"),
+              "left": [platform for platform in ("tiktok", "youtube") if not film.get(f"{platform}_at")]}
+             for name, film in known.items() if not (film.get("tiktok_at") and film.get("youtube_at"))]
+    evening = schedule.youtube_time(f"2026-01-01T{schedule.FILM_HOUR}:00+07:00")[11:16]
+    for platform, hour, used in (("tiktok", schedule.FILM_HOUR, taken),
+                                 ("youtube", evening, {film["youtube_at"] for film in known.values() if film.get("youtube_at")})):
+        missing = [film for film in films if platform in film["left"]]
+        for film, moment in zip(missing, schedule.next_slots([hour], len(missing), used)):
+            film[platform] = moment
+    taken |= {film["tiktok"] for film in films}
     plan_ = []
     for (name, index), moment in zip(order, schedule.next_slots(schedule.RULES["daily_times"], len(order), taken)):
-        youtube = parse_time(moment) + dt.timedelta(minutes=schedule.RULES["youtube_after_minutes"])
-        plan_.append({"story": name, "index": index, "tiktok": moment, "youtube": youtube.isoformat()})
-    return {"plan": plan_, "held": held}
+        hour = every[name][str(index)].get("scheduled", {}).get("youtube")
+        plan_.append({"story": name, "index": index, "tiktok": moment, "youtube": hour or schedule.youtube_time(moment),
+                      "left": ["tiktok"] if hour else ["tiktok", "youtube"]})
+    # TikTok is set but YouTube is not: an upload limit or an error stopped it, so the next run finishes the job.
+    half = [{"story": name, "index": int(index), "youtube": schedule.youtube_time(post["scheduled"]["tiktok"])}
+             for name, posts in every.items() for index, post in posts.items()
+             if post.get("scheduled", {}).get("tiktok") and not post["scheduled"].get("youtube") and not post.get("youtube_url")
+             and not experimental(name)]
+    # Its own YouTube hour may have passed: take the next one nobody else has.
+    busy = {item["youtube"] for item in (*films, *plan_, *half)} | {film["youtube_at"] for film in known.values() if film.get("youtube_at")} | {
+        post["scheduled"]["youtube"] for posts in every.values() for post in posts.values() if post.get("scheduled", {}).get("youtube")}
+    given = {post["scheduled"]["youtube"] for posts in every.values() for post in posts.values() if post.get("scheduled", {}).get("youtube")}
+    late = [item for item in half if parse_time(item["youtube"]) <= now() + dt.timedelta(minutes=schedule.LEAD_MINUTES)]
+    late += [item for item in plan_ if "youtube" in item["left"] and item["youtube"] in given]
+    hours = [schedule.youtube_time(f"2026-01-01T{clock}:00+07:00")[11:16] for clock in schedule.RULES["daily_times"]]
+    for item, moment in zip(late, schedule.next_slots(hours, len(late), busy)):
+        item["youtube"] = moment
+    return {"films": films, "plan": plan_, "youtube_left": half, "held": held}
 
 
 def day_full(running=0):
@@ -309,11 +366,14 @@ def day_full(running=0):
     return bool(cap) and drawn_today() + running >= cap
 
 
-def next_job():
-    """Return the next job. Joining slides and video needs no judgement, so it happens here at once."""
+def next_job(first=None):
+    """Return the next job. Joining slides and video needs no judgement, so it happens here at once.
+
+    `first` names one story to work on before the others.
+    """
     while True:
         job = None
-        for name in names():
+        for name in sorted(names(), key=lambda name: name != first):
             if "started" not in state(name):
                 with edit_json(state_path(name)) as data:
                     data["started"] = now().isoformat()
@@ -337,7 +397,10 @@ def next_job():
         if job["do"] == "ghep":
             index, folder = job["index"], STORIES / name
             story.slides(job["made"], folder, index)
-            story.video(job["made"], folder, index)
+            if voice.wanted():
+                story.video(job["made"], folder, index, voice=voice.path(name, index), outro=voice.outro(), spoken=voice.timing(name, index, job["made"]["posts"][index - 1]))
+            else:
+                story.video(job["made"], folder, index)
             post = folder / f"bai-{index}"
             story.sheet({path.stem: path for path in sorted(post.glob("[0-9]*.jpg"))}, post / "kiem-cuoi.jpg", 4, 480)
             with edit_json(state_path(name)) as data:
@@ -378,6 +441,46 @@ def flag(name, file, note):
     ops.note("flag", f"{name}/{file}")
 
 
+SKIPPED = "Codex hết lượt ở mọi không gian; cảnh giữ chuyển động máy và video thật"
+
+
+def skip_moments(name, undo=False):
+    """Codex has no allowance left anywhere: the next moments not drawn yet are given up so the episode can be built from what exists.
+
+    A scene without its next moment keeps its camera move and fog, or its real video. `undo` lets Codex draw them again.
+    """
+    from . import quay
+    made = story.load(name)
+    if not undo and quay.window()[0] < CONFIG["quay"]["stop_percent"] and len(codex.homes()) < 2:
+        raise StudioError("Codex còn lượt; vẽ bằng Codex, không bỏ khung")
+    changed = []
+    with MAKING, edit_json(state_path(name)) as data:
+        data.setdefault("files", {})
+        for file in shots(made):
+            item = data["files"].get(file, {})
+            if not file.startswith("dong-"):
+                continue
+            if undo and item.get("failed") == SKIPPED:
+                item.pop("failed"), item.pop("bad", None)
+                changed.append(file)
+            elif not undo and not item.get("done") and not item.get("failed"):
+                entry(data, file)["failed"] = SKIPPED
+                changed.append(file)
+    ops.note("bo-khung" if not undo else "ve-lai-khung", f"{name} {len(changed)}")
+    return changed
+
+
+def rebuild(name, index):
+    """Build an episode again (new video clips arrived). Only while it has not been released to the owner."""
+    index = str(index)
+    with edit_json(state_path(name)) as data:
+        status = data.get("posts", {}).get(index, {}).get("status")
+        if status not in ("kiem-cuoi", "cho-duyet") or data["posts"][index].get("scheduled"):
+            raise StudioError(f"Bài {index} đang ở trạng thái {status}; chỉ dựng lại được bài chưa hẹn giờ")
+        data["posts"].pop(index)
+    ops.note("dung-lai", f"{name} {index}")
+
+
 def release(name, index):
     """Claude checked the finished slides and video of one post; hand it to the owner."""
     with edit_json(state_path(name)) as data:
@@ -407,8 +510,10 @@ def redo(name, file, note, by_owner=False):
             raise StudioError("Bài đã đăng, không vẽ lại được")
         old = STORIES / name / "images" / "cu"
         old.mkdir(parents=True, exist_ok=True)
-        # The second moment made from the old picture is stale too.
-        for target in {file, file.replace("canh-", "dong-")}:
+        # Every later moment made from the old picture is stale too.
+        every = list(shots(made))
+        chain = [other for other in every if file.startswith(("canh-", "dong-")) and other.startswith("dong-" + file[5:7])]
+        for target in {file, *(chain if file.startswith("canh-") else chain[chain.index(file):] if file in chain else [])}:
             for path in (STORIES / name / "images").glob(target + ".*"):
                 shutil.move(path, old / f"{target}-{now():%d%H%M%S}{path.suffix}")
             for key in ("done", "ok", "flag", "failed", "bad", "thread"):
@@ -460,12 +565,14 @@ def scheduled(name, index, platform, when):
         raise StudioError("Giờ hẹn đã qua")
     with edit_json(state_path(name)) as data:
         post = data.get("posts", {}).get(str(index), {})
-        if post.get("status") not in ("cho-duyet", "da-duyet", "da-hen"):
+        # YouTube may follow a post that is already live on TikTok.
+        late = platform == "youtube" and post.get("status") == "da-dang"
+        if post.get("status") not in ("cho-duyet", "da-duyet", "da-hen") and not late:
             raise StudioError("Bài chưa qua kiểm cuối hoặc đã đăng rồi")
         if platform in post.get("scheduled", {}):
             raise StudioError(f"Bài đã hẹn giờ trên {names_[platform]} rồi")
         post.setdefault("scheduled", {})[platform] = moment.isoformat()
-        post["status"] = "da-hen"
+        post["status"] = "da-dang" if late else "da-hen"
     report(f"Đã hẹn bài {index} của {story.load(name)['name']} lên {names_[platform]} lúc {moment:%H:%M %d/%m}")
 
 

@@ -1,0 +1,480 @@
+{
+ "series": "ham-xe-o-17",
+ "name": "Ô Số Mười Bảy",
+ "niche": "Bí ẩn đô thị",
+ "title": "Camera quay được chiếc Cub mà không ai chạy vào",
+ "title_highlight": "không ai chạy vào",
+ "summary": "Lộc làm bảo vệ ca đêm ở hầm xe chung cư cũ, nơi mười bốn năm trước anh suýt chết đuối trong trận ngập. Camera quay được một chiếc Cub đỏ tự đậu vào ô mười bảy, và anh phá luật ghi biển số của nó. Bảy đêm để tìm người chủ chưa từng quay lại lấy xe.",
+ "rules": [
+  "Ô mười bảy không cho ai gửi.",
+  "Hai giờ bốn mươi không xuống hầm B2.",
+  "Xe không có vé thì đừng ghi biển số vào sổ."
+ ],
+ "cover": {
+  "characters": [
+   "loc",
+   "tham"
+  ],
+  "location": "ham",
+  "mood": "am-phu",
+  "action": "Loc stands in the foreground of the dark basement holding up his flashlight, its beam falling on an old red step-through Cub motorbike with a chrome front basket and rust spots on the fender parked alone in the far bay, while Tham in her dark green raincoat stands beside it in a pool of black water"
+ },
+ "characters": [
+  {
+   "id": "loc",
+   "name": "Lộc",
+   "age": 33,
+   "role": "Bảo vệ ca đêm hầm xe chung cư cũ, người kể chuyện, mười bốn năm trước suýt chết đuối ở chính cái hầm này",
+   "que_quan": "Sài Gòn (TP.HCM), miền Nam",
+   "face": "square calm face, thick straight eyebrows, deep brown eyes with heavy lids, a thin scar across the bridge of the nose, a short trimmed beard shadow",
+   "hair": "short black hair cut close at the sides",
+   "outfit": "a navy blue security guard uniform shirt with shoulder epaulettes, dark grey trousers, black shoes",
+   "signature_prop": "a long black flashlight in one hand and a blank silver guard badge pinned on the chest",
+   "voice": "Nam Sài Gòn, 30-35 tuổi, giọng trầm, chậm, ít cảm xúc"
+  },
+  {
+   "id": "loc-xua",
+   "name": "Lộc năm mười chín tuổi",
+   "age": 19,
+   "role": "Lộc trong hồi tưởng trận ngập, xuống hầm dắt xe cho mẹ thì kẹt chân",
+   "que_quan": "Sài Gòn (TP.HCM), miền Nam",
+   "face": "younger square face with soft cheeks, thick straight eyebrows, deep brown frightened eyes, no scar yet, clean shaven",
+   "hair": "messy wet black hair falling over the ears",
+   "outfit": "a soaked plain white t-shirt, black shorts, barefoot",
+   "signature_prop": "a black string around the neck with a single brass house key",
+   "voice": "Nam Sài Gòn, 18-20 tuổi, giọng hoảng, thở gấp"
+  },
+  {
+   "id": "tham",
+   "name": "Cô Thắm",
+   "age": 28,
+   "role": "Người giữ xe ca đêm năm ngập, quay xuống hầm rồi không lên nữa; mười bốn năm vẫn giữ chiếc xe chờ chủ đem vé tới lấy",
+   "que_quan": "Bến Tre, miền Nam (Tây Nam Bộ)",
+   "face": "pale oval face, calm sad eyes, thin arched eyebrows, a small mole above the upper lip, lips slightly blue",
+   "hair": "short wet black hair stuck to the forehead and cheeks",
+   "outfit": "a long dark green translucent raincoat over a grey parking attendant shirt, black rubber boots",
+   "signature_prop": "an old yellow flashlight with a cracked lens hanging from a cord on the neck and a wet roll of pink paper tickets clipped to the chest pocket",
+   "voice": "Nữ miền Tây (Bến Tre), 25-30 tuổi, giọng nhỏ, ướt, như vọng dưới nước"
+  },
+  {
+   "id": "sau",
+   "name": "Ông Sáu",
+   "age": 66,
+   "role": "Bảo vệ già giữ hầm hai mươi năm, hiền, sắp nghỉ, giữ ba luật cũ và cuộn băng camera đêm ngập",
+   "que_quan": "Bình Định, miền Trung",
+   "face": "thin wrinkled kind face, white stubble on the chin, warm narrow eyes behind round wire glasses",
+   "hair": "short thin white hair",
+   "outfit": "a faded light blue security shirt, olive trousers, plastic sandals",
+   "signature_prop": "a silver whistle on a red cord around the neck and a thick green-covered parking logbook under one arm",
+   "voice": "Nam Bình Định, 60-70 tuổi, giọng hiền, khàn, nói chậm"
+  },
+  {
+   "id": "hanh",
+   "name": "Mẹ Hạnh",
+   "age": 59,
+   "role": "Mẹ của Lộc, chủ chiếc Cub đỏ, mười bốn năm chưa từng quay lại lấy xe và chưa từng cảm ơn cô giữ xe",
+   "que_quan": "Sài Gòn (TP.HCM), miền Nam",
+   "face": "soft oval face with tired gentle eyes, fine wrinkles at the eyes, thin lips, a small round chin",
+   "hair": "shoulder-length black hair with grey streaks tied in a low bun",
+   "outfit": "a plain lavender button blouse, black trousers, cloth slippers",
+   "signature_prop": "a pair of reading glasses hanging on a beaded chain around the neck",
+   "voice": "Nữ Sài Gòn, 55-60 tuổi, giọng nhẹ, run khi xúc động"
+  }
+ ],
+ "locations": [
+  {
+   "id": "phong",
+   "name": "Chốt bảo vệ đầu hầm xe",
+   "look": "a small concrete guard booth at the entrance of an old apartment block basement at night, a wall of eight small grainy CCTV monitors on a metal shelf to the left, a desk lamp with a green shade on the right, a thick green-covered parking logbook on the desk, a teapot and two small cups, a window facing the dark concrete ramp going down"
+  },
+  {
+   "id": "ham",
+   "name": "Hầm B2 chung cư cũ bên kênh",
+   "look": "basement level B2 of an old apartment block at night, a low concrete ceiling with rusty pipes, rows of motorbikes parked in painted bays on the left and right, one empty bay against the far wall with a faded painted number, damp stains on the grey walls, flickering fluorescent tubes, a narrow concrete ramp going up at the back"
+  },
+  {
+   "id": "ham-lu",
+   "name": "Hầm xe đêm ngập mười bốn năm trước",
+   "look": "the same old apartment basement fourteen years ago during a night flood, brown floodwater waist high, rows of half sunken motorbikes, broken dark lights, rain pouring down the concrete ramp at the back, a single yellow flashlight beam cutting through the dark"
+  },
+  {
+   "id": "nha-me",
+   "name": "Căn hộ nhỏ của mẹ",
+   "look": "a small old apartment living room at night, a low wooden table with a teapot and cups in the middle, a family altar with a red lamp on the back wall, a window with an iron grille on the left, a ceiling fan, warm dim yellow light"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Ô số mười bảy",
+   "youtube": {
+    "title": "Camera hầm xe quay được chiếc Cub mà không ai chạy vào | Truyện ma chung cư",
+    "text": "Hai giờ bốn mươi sáng, camera hầm B2 quay được một chiếc Cub đỏ đậu vào ô mười bảy, nhưng camera cổng không có chiếc xe nào chạy vào. Lộc phá luật, chép biển số vào sổ, và chỉ còn bảy đêm.\n\nNếu là bạn, bạn có xuống hầm lúc hai giờ bốn mươi không?"
+   },
+   "scenes": [
+    {
+     "title": "Hai giờ bốn mươi",
+     "voiceover": "Hai giờ bốn mươi sáng. Camera hầm B2 quay được một chiếc Cub đỏ chạy vào ô mười bảy. Camera cổng thì không có chiếc xe nào.",
+     "camera": "Close shot on the CCTV monitors",
+     "action": "Loc leans toward the wall of grainy CCTV monitors, one screen showing an old red step-through Cub motorbike with a chrome front basket and rust spots on the fender parked alone in an empty basement bay",
+     "characters": [
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "am-phu",
+     "motion": "The motorbike headlight on the grainy screen flickers on once"
+    },
+    {
+     "title": "Mười bốn năm trước",
+     "voiceover": "Mười bốn năm trước, trận ngập năm đó, tôi mười chín tuổi. Tôi xuống hầm dắt xe cho mẹ thì nước tràn qua dốc.",
+     "camera": "Wide shot in the flooded basement",
+     "action": "Young Loc wades waist deep in brown floodwater between half sunken motorbikes, reaching for a handlebar while rain pours down the ramp behind him",
+     "characters": [
+      "loc-xua"
+     ],
+     "location": "ham-lu",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Kẹt chân",
+     "voiceover": "Chân tôi kẹt dưới hàng xe. Nước lên tới cằm. Tôi nghe tiếng ai lội tới, đèn pin rọi vàng vọt.",
+     "camera": "Medium shot",
+     "action": "Young Loc tilts his head back with the water at his chin, one hand gripping a sunken handlebar, while Tham in her dark green raincoat wades toward him holding up her yellow flashlight",
+     "characters": [
+      "loc-xua",
+      "tham"
+     ],
+     "location": "ham-lu",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Cô áo mưa xanh",
+     "voiceover": "Một cô mặc áo mưa xanh kéo tôi lên dốc. Cô nhét vào tay tôi tấm vé xe màu hồng, số mười bảy.",
+     "camera": "Close two-shot on the ramp",
+     "action": "On the flooded ramp Tham presses a faded pink paper parking ticket in cracked clear plastic into young Loc's open palm, both soaked, rain falling around them",
+     "characters": [
+      "tham",
+      "loc-xua"
+     ],
+     "location": "ham-lu",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Lời dặn",
+     "voiceover": "“Còn giữ vé thì còn xe. Đừng bao giờ ghi biển số chiếc xe không có vé.” Nói xong, cô lội ngược xuống hầm.",
+     "camera": "Wide shot from the top of the ramp",
+     "action": "Tham turns and wades back down into the dark flooded basement with her flashlight beam ahead, while young Loc kneels on the ramp clutching the pink ticket and watching her go",
+     "characters": [
+      "tham",
+      "loc-xua"
+     ],
+     "location": "ham-lu",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Hôm nay",
+     "voiceover": "Giờ tôi ba mươi ba tuổi, làm bảo vệ ca đêm đúng cái hầm đó. Tấm vé hồng vẫn nằm trong ví tôi.",
+     "camera": "Medium shot in the booth",
+     "action": "Loc sits at the desk under the lamp holding an open wallet with a faded pink paper parking ticket in cracked clear plastic, the CCTV monitors glowing beside him",
+     "characters": [
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "dem"
+    },
+    {
+     "title": "Ông Sáu",
+     "voiceover": "Ông Sáu giữ xe ở đây hai mươi năm, tháng sau nghỉ. Ông rót trà cho tôi, giọng hiền khô. “Hầm này có ba luật, con nhớ giùm chú.”",
+     "camera": "Medium two-shot",
+     "action": "Sau pours tea into a small cup for Loc at the booth desk, the green logbook under his arm, both lit by the desk lamp",
+     "characters": [
+      "sau",
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "dem"
+    },
+    {
+     "title": "Ba luật",
+     "voiceover": "“Ô mười bảy không cho ai gửi. Hai giờ bốn mươi không xuống B2. Xe không vé thì đừng ghi biển số vô sổ.”",
+     "camera": "Close shot",
+     "action": "Sau raises three fingers with a serious look while his other hand rests flat on the open green logbook, Loc listening beside him",
+     "characters": [
+      "sau",
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "dem"
+    },
+    {
+     "title": "Xuống B2",
+     "voiceover": "Đêm đó, chiếc Cub đỏ lại hiện trên màn hình. Tôi cầm đèn pin đi xuống B2. Đồng hồ chỉ hai giờ bốn mươi mốt.",
+     "camera": "Wide shot from behind",
+     "action": "Loc walks down the narrow concrete ramp into the basement with his flashlight beam ahead, flickering tubes overhead, rows of parked motorbikes below",
+     "characters": [
+      "loc"
+     ],
+     "location": "ham",
+     "mood": "dem"
+    },
+    {
+     "title": "Chiếc xe ướt",
+     "voiceover": "Chiếc Cub đậu ngay ô mười bảy, ướt sũng, yên còn đọng nước. Sàn hầm khô cong. Biển số bám đầy rêu.",
+     "camera": "Medium shot",
+     "action": "Loc's flashlight lights an old red step-through Cub motorbike with a chrome front basket and rust spots on the fender standing dripping wet in the far bay, water pooled on its seat, the concrete floor around it completely dry",
+     "characters": [
+      "loc"
+     ],
+     "location": "ham",
+     "mood": "am-phu",
+     "motion": "A drop of water falls from the seat onto the dry floor"
+    },
+    {
+     "title": "Ghi sổ",
+     "voiceover": "Tôi biết luật. Nhưng tôi vẫn mở sổ, chép biển số. Ngòi bút vừa chạm giấy thì đèn hầm tắt phụt.",
+     "camera": "Close shot",
+     "action": "Loc writes in the open green logbook held against his arm beside the wet red Cub motorbike, his flashlight tucked under his arm, the tubes above going dark",
+     "characters": [
+      "loc"
+     ],
+     "location": "ham",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Nước tới mắt cá",
+     "voiceover": "Có tiếng lội nước cuối hầm. Đèn pin tôi rọi trúng một tà áo mưa xanh. Nước ngập tới mắt cá chân cô, còn chân tôi vẫn khô.",
+     "camera": "Wide shot down the basement",
+     "action": "In Loc's flashlight beam Tham stands at the far end of the dark basement in a round pool of black water up to her ankles while the floor between them is dry",
+     "characters": [
+      "loc",
+      "tham"
+     ],
+     "location": "ham",
+     "mood": "am-phu",
+     "motion": "The black water around her boots ripples outward a little"
+    },
+    {
+     "title": "Xe này anh giữ",
+     "voiceover": "Cô không lại gần. Cô chỉ nói, giọng ướt như vọng từ dưới nước. “Ghi biển số rồi, xe này anh giữ.”",
+     "camera": "Close shot",
+     "action": "Tham looks straight at Loc with calm sad eyes, water dripping from her short hair and raincoat, her cracked yellow flashlight glowing faintly on her chest",
+     "characters": [
+      "tham"
+     ],
+     "location": "ham",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Bảy đêm",
+     "voiceover": "“Bảy đêm. Hết bảy đêm không ai đem vé tới lấy, anh dắt nó xuống nước với tôi.” Đèn bật lại. Cô biến mất.",
+     "camera": "Wide shot",
+     "action": "The tubes flicker back on and Loc stands alone beside the wet red Cub motorbike, a trail of wet bootprints leading from the far wall to his feet and stopping",
+     "characters": [
+      "loc"
+     ],
+     "location": "ham",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Người đứng tên",
+     "voiceover": "Sáng ra, tôi tra sổ giữ xe năm ngập. Biển số đó gửi ô mười bảy đêm ấy. Người đứng tên là mẹ tôi. Mẹ chưa từng kể có chiếc Cub đỏ.",
+     "camera": "Close shot at the desk",
+     "action": "In grey morning light Loc stares at an old yellowed page of a thick green-covered parking logbook on the booth desk, his finger stopped on one handwritten line, the faded pink ticket lying beside it",
+     "characters": [
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "am-phu"
+    }
+   ],
+   "khung_dong": 8
+  },
+  {
+   "arc": "Bài 2: Người giữ xe",
+   "youtube": {
+    "title": "Ô số 17 dưới hầm xe: người giữ xe chờ mười bốn năm | Truyện ma chung cư",
+    "text": "Cuộn băng camera đêm ngập cho thấy ai đã dắt chiếc Cub đỏ xuống hầm. Còn hai đêm, nước trong hầm dâng tới thắt lưng, và chỉ chủ xe mới lấy được xe bằng tấm vé hồng.\n\nBạn nghĩ ai đã ghi dòng chữ cuối cùng trong sổ?"
+   },
+   "scenes": [
+    {
+     "title": "Cuộn băng đêm ngập",
+     "voiceover": "Ông Sáu lục trong kho ra cuộn băng camera đêm ngập. Hình nhiễu, mốc giờ chạy. Một người phụ nữ dắt chiếc Cub đỏ xuống hầm.",
+     "camera": "Medium shot",
+     "action": "Sau and Loc lean toward an old boxy television on the booth desk playing grainy black and white security footage of a small figure pushing a motorbike down a ramp",
+     "characters": [
+      "sau",
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "dem",
+     "motion": "The grainy footage jumps and the small figure moves one step further down the ramp"
+    },
+    {
+     "title": "Cô Thắm",
+     "voiceover": "“Người áo mưa xanh là cô Thắm, giữ xe ca đêm hồi đó. Đêm ngập cổ quay xuống hầm, rồi không lên nữa.” Ông Sáu mắt đỏ hoe.",
+     "camera": "Close shot",
+     "action": "Sau takes off his round glasses and rubs his red eyes, the green logbook held to his chest, the dark ramp visible through the window behind him",
+     "characters": [
+      "sau"
+     ],
+     "location": "phong",
+     "mood": "dem"
+    },
+    {
+     "title": "Tấm vé trên bàn",
+     "voiceover": "Tôi về nhà, đặt tấm vé hồng lên bàn. Mẹ tôi nhìn nó rất lâu. Tay mẹ run, ly trà đổ nghiêng.",
+     "camera": "Medium two-shot across the table",
+     "action": "Hanh sits at the low table staring at a faded pink paper parking ticket in cracked clear plastic that Loc has placed in front of her, her teacup tipping over in her trembling hand",
+     "characters": [
+      "hanh",
+      "loc"
+     ],
+     "location": "nha-me",
+     "mood": "dem"
+    },
+    {
+     "title": "Mẹ kể",
+     "voiceover": "“Đêm đó mẹ gửi xe rồi lên trước. Nước tràn, mẹ đứng trên dốc la tên con. Cô giữ xe nghe thấy, lội xuống.”",
+     "camera": "Close shot",
+     "action": "Hanh speaks with her eyes lowered, both hands wrapped around the cup, the red altar lamp glowing behind her",
+     "characters": [
+      "hanh"
+     ],
+     "location": "nha-me",
+     "mood": "dem"
+    },
+    {
+     "title": "Cô quay xuống",
+     "voiceover": "“Cổ kéo con lên, đưa con tấm vé. Mẹ ôm con chạy. Mẹ biết cổ quay xuống tìm chiếc xe của mẹ.”",
+     "camera": "Wide shot of the flooded ramp",
+     "action": "Tham wades back down into the brown floodwater toward a half sunken old red step-through Cub motorbike with a chrome front basket and rust spots on the fender, while young Loc stumbles up the ramp behind her",
+     "characters": [
+      "tham",
+      "loc-xua"
+     ],
+     "location": "ham-lu",
+     "mood": "hoi-tuong"
+    },
+    {
+     "title": "Chưa từng cảm ơn",
+     "voiceover": "“Mẹ chưa từng quay lại lấy xe. Chưa từng cảm ơn cổ. Mẹ sợ thấy cái hầm đó.” Mẹ úp mặt vào hai bàn tay.",
+     "camera": "Medium shot",
+     "action": "Hanh covers her face with both hands at the low table while Loc sits beside her with a hand on her shoulder, the pink ticket on the table between them",
+     "characters": [
+      "hanh",
+      "loc"
+     ],
+     "location": "nha-me",
+     "mood": "dem"
+    },
+    {
+     "title": "Nước dâng",
+     "voiceover": "Đêm thứ năm, nước trong hầm dâng tới đầu gối, dù cống vẫn khô. Đêm thứ sáu, nó lên tới thắt lưng tôi.",
+     "camera": "Wide shot",
+     "action": "Loc stands waist deep in still black water in the basement under flickering tubes, holding his flashlight up, the old red Cub motorbike half submerged in the far bay behind him",
+     "characters": [
+      "loc"
+     ],
+     "location": "ham",
+     "mood": "am-phu",
+     "motion": "The black water rises a little higher on Loc's shirt"
+    },
+    {
+     "title": "Luật của tấm vé",
+     "voiceover": "Tôi nhớ lời cô dặn: còn giữ vé thì còn xe. Xe chỉ được lấy bằng vé, và chỉ chủ xe mới lấy được.",
+     "camera": "Close shot under the lamp",
+     "action": "Loc sits in the booth holding the faded pink paper parking ticket in cracked clear plastic up to the desk lamp, his face half in shadow, the CCTV monitors behind him",
+     "characters": [
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "dem"
+    },
+    {
+     "title": "Đêm thứ bảy",
+     "voiceover": "Đêm thứ bảy, hai giờ bốn mươi, mẹ tôi tự cầm tấm vé đi xuống B2. Tôi đi sau, ông Sáu soi đèn.",
+     "camera": "Wide shot from the bottom of the ramp",
+     "action": "Hanh walks down the concrete ramp holding the pink ticket with both hands at her chest, Loc right behind her and Sau at the back holding up a flashlight",
+     "characters": [
+      "hanh",
+      "loc",
+      "sau"
+     ],
+     "location": "ham",
+     "mood": "dem"
+    },
+    {
+     "title": "Chị tới lấy xe",
+     "voiceover": "Cô Thắm đứng cạnh chiếc Cub, nước ngang gối. Mẹ lội tới, đưa tấm vé bằng hai tay. “Chị tới lấy xe. Cảm ơn em.”",
+     "camera": "Medium two-shot",
+     "action": "Hanh stands knee deep in black water holding out the faded pink paper parking ticket with both hands to Tham, who stands beside the old red Cub motorbike in her dripping raincoat",
+     "characters": [
+      "hanh",
+      "tham"
+     ],
+     "location": "ham",
+     "mood": "am-phu",
+     "motion": "Tham's pale hand reaches out and touches the pink ticket"
+    },
+    {
+     "title": "Nước rút",
+     "voiceover": "Cô nhận vé, gật đầu, cười. Nước trong hầm rút xuống như ai vừa rút nút. Chiếc chìa khóa xe rơi leng keng vào tay mẹ.",
+     "camera": "Medium shot",
+     "action": "Tham smiles gently holding the pink ticket as the black water drains away around their legs, Hanh looking down at an old small motorbike key in her open palm",
+     "characters": [
+      "tham",
+      "hanh"
+     ],
+     "location": "ham",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Về nghỉ đi em",
+     "voiceover": "Cô quay lưng, đi về phía cuối hầm, áo mưa nhỏ nước từng giọt. Ông Sáu khẽ gọi: “Thắm ơi, về nghỉ đi em.”",
+     "camera": "Wide shot down the basement",
+     "action": "Tham walks away toward the dark far wall with water dripping from her raincoat, while Sau stands with his flashlight lowered and one hand raised as if calling her",
+     "characters": [
+      "tham",
+      "sau"
+     ],
+     "location": "ham",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Buổi sáng",
+     "voiceover": "Sáng ra, ô mười bảy có một chiếc Cub đỏ rỉ sét thật. Mẹ tôi lau yên xe, lần đầu tiên cười sau mười bốn năm.",
+     "camera": "Medium shot in morning light",
+     "action": "Hanh wipes the seat of the old red step-through Cub motorbike with a chrome front basket and rust spots on the fender with a cloth in soft morning light, smiling, Loc standing beside her",
+     "characters": [
+      "hanh",
+      "loc"
+     ],
+     "location": "ham",
+     "mood": "am-ap"
+    },
+    {
+     "title": "Chữ ký nhận xe",
+     "voiceover": "Tôi lật sổ, định gạch biển số đã ghi. Nhưng dòng đó đã có chữ ký nhận xe, nét chữ nghiêng, tên Thắm.",
+     "camera": "Extreme close shot",
+     "action": "Loc's finger rests beside a line in the open green logbook where a slanted handwritten signature in faded blue ink is still damp",
+     "characters": [
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "am-phu"
+    },
+    {
+     "title": "Tầng B3",
+     "voiceover": "Trang sau có một dòng mới, mực còn ướt: ô số một, tầng B3. Chung cư này chỉ có hai tầng hầm. Ai đã ghi dòng đó?",
+     "camera": "Medium shot",
+     "action": "Loc stares at one CCTV monitor that has switched on by itself, showing a dark unknown basement level with a single motorbike under one dim light, the logbook open in his hands",
+     "characters": [
+      "loc"
+     ],
+     "location": "phong",
+     "mood": "am-phu"
+    }
+   ],
+   "khung_dong": 8
+  }
+ ]
+}

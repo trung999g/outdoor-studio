@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import threading
 import time
 import zoneinfo
 
@@ -40,9 +41,15 @@ def read_json(path, default=None):
 def write_json(path, value):
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary = path.with_suffix(f"{path.suffix}.{os.getpid()}-{threading.get_ident()}.tmp")  # its own: drawing and building may write the same file at once
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    for attempt in range(40):  # Windows refuses to replace a file while another program is reading it
+        try:
+            return temporary.replace(path)
+        except PermissionError:
+            if attempt == 39:
+                raise
+            time.sleep(0.05)
 
 
 @contextlib.contextmanager

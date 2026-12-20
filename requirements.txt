@@ -2,3 +2,6 @@ requests>=2.32,<3
 pillow>=11
 imageio-ffmpeg>=0.6
 tzdata
+numpy>=2
+opencv-python-headless>=4.10
+faster-whisper>=1.1

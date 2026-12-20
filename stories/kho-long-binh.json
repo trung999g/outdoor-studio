@@ -1,0 +1,475 @@
+{
+ "series": "kho-long-binh",
+ "name": "Hồ Sơ Long Bình",
+ "niche": "Giải mã bí ẩn có thật",
+ "chuyen_dong": "phim",
+ "title": "Dưới kho Long Bình có gì sau cánh cửa khóa?",
+ "title_highlight": "sau cánh cửa khóa",
+ "summary": "Hồ sơ tổng kho Long Bình (Biên Hòa, Đồng Nai): lời đồn hầm ngầm ba trăm cây số vuông, cánh cửa tự hủy và mũi tên gãy, đặt cạnh những gì nguồn tư liệu thật sự ghi lại.",
+ "rules": [
+  "Sự việc có nguồn ghi nhận thì kể thẳng.",
+  "Lời đồn luôn nói rõ là lời đồn.",
+  "Không chỉ đường, không tả cách vào khu quân sự hiện nay.",
+  "Không nêu tên, không vẽ mặt người có thật.",
+  "Không có nhân chứng thì nói là không có."
+ ],
+ "sources": [
+  {
+   "name": "Báo Dân Sinh",
+   "url": "https://dansinh.dantri.com.vn/dien-dan-dan-sinh/tong-kho-long-binh-he-thong-kho-ngam-da-duoc-mo-khoa-hay-chua-20160514205657000.htm"
+  },
+  {
+   "name": "Thư viện Đồng Nai",
+   "url": "https://www.thuviendongnai.gov.vn/baiviet2015/lichsu/Lists/Posts/Post.aspx?ID=263"
+  },
+  {
+   "name": "Văn hóa và Phát triển",
+   "url": "https://vanhoavaphattrien.vn/ky-tich-tran-tap-kich-tong-kho-long-binh-49-nam-truoc-1381972-1382021-a5380.html"
+  },
+  {
+   "name": "Thanh Niên",
+   "url": "https://thanhnien.vn/chan-tran-chi-thep-dot-kich-trong-bong-dem-185296724.htm"
+  },
+  {
+   "name": "Redsvn",
+   "url": "https://redsvn.net/tong-kho-long-binh-nhung-bi-an-chua-duoc-giai-dap2/"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Long_Binh_Post"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_States_military_nuclear_incident_terminology"
+  }
+ ],
+ "cover": {
+  "characters": [
+   "khai"
+  ],
+  "location": "cua",
+  "mood": "am-phu",
+  "action": "Khai in the foreground turns back toward the viewer with a small lamp raised beside his face, behind him a wide grey steel door set in a concrete wall stands open by a hand's width and pale blue light and mist pour out of the gap"
+ },
+ "characters": [
+  {
+   "id": "khai",
+   "name": "Khải",
+   "age": 34,
+   "role": "Người dẫn chuyện, lật hồ sơ và kiểm chứng (nhân vật dẫn, không phải người thật)",
+   "que_quan": "Sài Gòn (TP.HCM), miền Nam",
+   "face": "long calm face, high cheekbones, sharp dark brown eyes, straight eyebrows, a small mole on the chin, clean shaven",
+   "hair": "medium length black hair swept back with a few loose strands over the forehead",
+   "outfit": "a dark olive field jacket over a plain charcoal t-shirt, dark grey trousers, brown boots",
+   "signature_prop": "a round brass compass hanging on a brown leather cord around the neck",
+   "voice": "Người kể cố định: Bin - Playful, Friendly & Expressive"
+  }
+ ],
+ "locations": [
+  {
+   "id": "ban",
+   "name": "Bàn hồ sơ",
+   "look": "a small dark study at night, a heavy wooden desk in the centre covered with blurred old newspaper cuttings and folders, a desk lamp with a green glass shade on the left as the only light, a wall of plain cork board with pinned blank papers behind, a closed window on the right"
+  },
+  {
+   "id": "cua",
+   "name": "Cánh cửa trong lời đồn",
+   "look": "an imagined underground corridor with bare concrete walls and a low arched ceiling, a wide grey steel door set in a concrete wall at the far end with a round metal wheel in its middle, a wet concrete floor, one weak bulb in a wire cage on the left wall"
+  },
+  {
+   "id": "kho",
+   "name": "Dãy kho thời chiến",
+   "look": "a wartime supply depot at night in the late 1960s, long rows of low earth-covered storage buildings with thick grass on their roofs on both sides of a straight red dirt road, tall barbed wire fences behind them, one dim lamp on a wooden pole on the right"
+  },
+  {
+   "id": "lang",
+   "name": "Xóm nhỏ nhìn về kho",
+   "look": "a quiet Vietnamese village lane at night, low houses with tin roofs on the left, banana trees on the right, a wide dark open field behind and a far flat horizon"
+  },
+  {
+   "id": "may",
+   "name": "Phòng máy tính năm 1975",
+   "look": "a large windowless computer room of the 1970s, tall grey metal cabinets with big tape reels along the back wall, a long metal desk in the middle with stacks of blank folded paper, cold fluorescent light from the ceiling, grey floor tiles"
+  }
+ ],
+ "posts": [
+  {
+   "arc": "Bài 1: Cánh cửa không ai mở",
+   "youtube": {
+    "title": "Kho Long Bình có gì sau cánh cửa khóa? Lời đồn và sự thật | Phần 1",
+    "text": "Hầm ngầm ba trăm cây số vuông, cánh cửa tự hủy, mũi tên gãy. Những lời đồn về tổng kho Long Bình ở Biên Hòa bắt đầu từ đâu, và tư liệu ghi lại điều gì?\n\nBạn từng nghe lời đồn nào về nơi này?"
+   },
+   "scenes": [
+    {
+     "title": "Cánh cửa",
+     "voiceover": "Người ta đồn dưới lòng đất Biên Hòa có một cánh cửa thép. Mở sai mã, nửa Sài Gòn sẽ biến mất.",
+     "camera": "Low angle close shot",
+     "action": "Khai stands before a wide grey steel door set in a concrete wall, one hand reaching toward the round metal wheel",
+     "characters": [
+      "khai"
+     ],
+     "location": "cua",
+     "mood": "am-phu",
+     "motion": [
+      "His right hand closes around the metal wheel and his shoulders lean forward",
+      "He snatches the hand back to his chest and turns his head sharply to the left, eyes wide"
+     ],
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Nơi đó có thật",
+     "voiceover": "Cánh cửa thì chưa ai chụp được. Nhưng nơi đó có thật: tổng kho Long Bình, căn cứ hậu cần lớn của Mỹ, xây từ năm 1965.",
+     "camera": "Wide shot down the road",
+     "action": "An old wartime cargo truck with no marks, its headlights on, drives toward the viewer between the earth-covered storage buildings, dust rising behind it",
+     "characters": [],
+     "location": "kho",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The truck comes much closer, its headlights twice as large, dust spreading to both sides of the road",
+      "The truck passes the viewer on the right, only its rear and a big cloud of dust remain in the picture"
+     ],
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Hai mươi bốn cây số vuông",
+     "voiceover": "Trên mặt đất, kho rộng chừng hai mươi bốn cây số vuông. Nhiều lớp kẽm gai bao quanh những nhà kho phủ đất.",
+     "camera": "Wide shot from behind the fence",
+     "action": "A soldier seen only from behind, in a plain old uniform and helmet, walks along the tall barbed wire with a lantern in his left hand, the earth-covered storage buildings beyond",
+     "characters": [],
+     "location": "kho",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The soldier takes two steps further along the fence and the lantern swings forward",
+      "He stops, raises the lantern to head height and its light falls on the grass roofs"
+     ],
+     "may_quay": "sang-phai"
+    },
+    {
+     "title": "Lời đồn thứ nhất",
+     "voiceover": "Lời đồn thứ nhất: bên dưới là hầm ngầm ba trăm cây số vuông. Nơi nhắc tới con số ấy ghi kèm: chưa được kiểm chứng.",
+     "camera": "Over the desk, medium shot",
+     "action": "Khai sits at the desk, spreads an old blank city plan under the lamp and leans over it",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "His right hand sweeps a pencil in a large circle over the plan, far wider than the paper",
+      "He lifts his head from the plan and looks at the viewer with one eyebrow raised, the pencil stopped in the air"
+     ],
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Lời đồn thứ hai",
+     "voiceover": "Lời đồn thứ hai: cửa thép khóa nhiều lớp mã. Chuyên gia tới mở, có người không trở về. Không nguồn nào nêu được một cái tên.",
+     "camera": "Medium shot along the corridor",
+     "action": "Two men in plain overalls, seen only from behind, kneel in front of the steel door with a tool bag between them",
+     "characters": [],
+     "location": "cua",
+     "mood": "am-phu",
+     "motion": [
+      "One man stands up and presses his ear against the steel door",
+      "Both men stumble backwards away from the door while thin white mist pours from under it across the floor"
+     ],
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Lời đồn thứ ba",
+     "voiceover": "Lời đồn thứ ba nghe lạnh gáy nhất: sau cửa có hai thứ vũ khí bí mật, tên là mũi tên gãy.",
+     "camera": "High angle close shot",
+     "action": "Two long dark shapes covered by a heavy grey cloth lie on plain unmarked wooden crates in the underground corridor, a lamp swinging above them",
+     "characters": [],
+     "location": "cua",
+     "mood": "am-phu",
+     "motion": [
+      "The edge of the cloth lifts in a draught and slides halfway off the nearest shape, showing only smooth black metal",
+      "The lamp above goes almost dark and the cloth falls to the floor, leaving one long black outline"
+     ],
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Vụ nổ có thật",
+     "voiceover": "Còn đây là chuyện có ghi chép. Đầu tháng 2 năm 1967, kho đạn Long Bình nổ giữa đêm.",
+     "camera": "Wide shot from the village",
+     "action": "Villagers seen only from behind stand in the lane and look toward the dark horizon, where a small orange glow begins",
+     "characters": [],
+     "location": "lang",
+     "mood": "dem",
+     "motion": [
+      "A huge orange ball of light rises over the horizon and lights up the tin roofs, the villagers raise their arms before their faces",
+      "The fire turns into a tall column of dark smoke, the villagers crouch down low and the banana leaves bend hard to the right"
+     ],
+     "may_quay": "rung"
+    },
+    {
+     "title": "Con số biết lớn",
+     "voiceover": "Nguồn tiếng Việt ghi tám trăm nghìn quả đạn bị phá. Nguồn tiếng Anh ghi ít nhất mười lăm nghìn. Cùng một vụ, lệch nhau hơn năm mươi lần.",
+     "camera": "Close shot over the desk",
+     "action": "Khai holds two blank sheets of paper side by side under the lamp, comparing them",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He lowers the left sheet to the desk and raises the right one close to his eyes",
+      "He drops both sheets, which slide across the desk, and rubs his forehead with his right hand"
+     ],
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Đêm tháng tám",
+     "voiceover": "Tháng 8 năm 1972, đặc công vào kho trong đêm. Hồi ký một người chỉ huy kể có ba mũi, mỗi mũi mười hai người.",
+     "camera": "Low angle shot near the ground",
+     "action": "Three men seen only from behind, barefoot and dark with mud, crawl through tall grass toward the storage buildings",
+     "characters": [],
+     "location": "kho",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The nearest man moves forward by half a body length and parts the grass with his left arm",
+      "All three press themselves flat to the ground while a beam of light sweeps over the grass above them"
+     ],
+     "may_quay": "len"
+    },
+    {
+     "title": "Bốn giờ sáng",
+     "voiceover": "Khoảng bốn giờ sáng, kho nổ. Theo hồi ký ấy, hơn hai trăm nhà kho bốc cháy, tiếng nổ kéo dài cả tuần.",
+     "camera": "Wide shot down the road",
+     "action": "The rows of earth-covered storage buildings lie silent, a thin line of fire runs along the furthest roof",
+     "characters": [],
+     "location": "kho",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The furthest building bursts open in a tall orange fireball and the wooden lamp pole leans to the right",
+      "Three more fireballs rise along both sides of the road and burning sparks rain over the whole picture"
+     ],
+     "may_quay": "rung"
+    },
+    {
+     "title": "Vì sao lời đồn sống",
+     "voiceover": "Một nơi từng nổ lớn đến vậy, rồi đóng kín suốt nhiều năm. Người ngoài không thấy bên trong, nên họ tự kể.",
+     "camera": "Medium shot in the lane",
+     "action": "Khai walks along the village lane toward the viewer at night, the far horizon faintly glowing behind him",
+     "characters": [
+      "khai"
+     ],
+     "location": "lang",
+     "mood": "am-phu",
+     "motion": [
+      "He takes two steps closer, larger in the picture, his jacket moving with the wind",
+      "He stops and turns his head back over his shoulder toward the dark horizon"
+     ],
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Người đã bước vào",
+     "voiceover": "Nhưng năm 1975 đã có người bước vào. Và thứ họ phải gỡ mìn để chạm tới không phải vũ khí. Nó là một cỗ máy.",
+     "camera": "Low angle shot from inside the room",
+     "action": "A heavy door at the side of the computer room opens and a group of men seen only as dark outlines stand in the doorway with torches",
+     "characters": [],
+     "location": "may",
+     "mood": "am-phu",
+     "motion": [
+      "The first man steps into the room and his torch beam falls across the tall grey cabinets",
+      "The big tape reels on the cabinet behind him begin to turn and a row of small red lights comes on"
+     ],
+     "may_quay": "day-vao"
+    }
+   ]
+  },
+  {
+   "arc": "Bài 2: Mũi tên gãy",
+   "youtube": {
+    "title": "Mũi tên gãy ở kho Long Bình là gì? Phép tính làm sập lời đồn | Phần cuối",
+    "text": "Mũi tên gãy vốn không phải tên một loại vũ khí. Và hầm ngầm ba trăm cây số vuông thì cần bao nhiêu chuyến xe chở đất?\n\nĐọc hết các nguồn, đây là điều đã biết và điều chưa biết về kho Long Bình. Bạn tin phần nào?"
+   },
+   "scenes": [
+    {
+     "title": "Cỗ máy đếm hàng",
+     "voiceover": "Một cán bộ tiếp quản kể: trong kho có máy tính lớn của Mỹ, chuyên quản lý hàng. Việc đầu tiên là gọi công binh gỡ mìn trên máy.",
+     "camera": "Medium shot",
+     "action": "A man in a plain old uniform, seen only from behind, kneels beside the long metal desk and slides one arm under it, a torch in his other hand",
+     "characters": [],
+     "location": "may",
+     "mood": "hoi-tuong",
+     "motion": [
+      "He pulls his arm out slowly, holding a small dark box with a short wire",
+      "He lays the box on the floor, leans back on his heels and wipes his neck with his sleeve"
+     ],
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Bản kê hàng tồn",
+     "voiceover": "Theo lời kể ấy, khoảng một tháng sau, họ bàn giao danh mục hàng tồn kho. Một nơi bí ẩn, mà lại có bản kê.",
+     "camera": "Close shot",
+     "action": "A wide strip of blank folded paper pours out of a grey machine and piles up on the floor beside the desk",
+     "characters": [],
+     "location": "may",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The pile of paper grows twice as high and the strip swings to the left",
+      "Two hands reach in from the right and lift the long strip up toward the light"
+     ],
+     "may_quay": "xuong"
+    },
+    {
+     "title": "Tên thật của mũi tên gãy",
+     "voiceover": "Còn mũi tên gãy? Trong quân đội Mỹ, đó là mật ngữ chỉ một tai nạn liên quan vũ khí hạt nhân.",
+     "camera": "Close shot over the desk",
+     "action": "Khai holds a thin wooden arrow in both hands above the open folder under the lamp",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "His hands bend the arrow until it curves like a bow",
+      "The arrow snaps in two, splinters fly over the desk and his hands move apart"
+     ],
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Không phải tên món đồ",
+     "voiceover": "Nghĩa là nó gọi tên một sự cố, không gọi tên một loại vũ khí. Không ai cất một sự cố vào thùng được.",
+     "camera": "High angle close shot",
+     "action": "Khai puts his hand on the lid of one small empty wooden box on the desk",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He lifts the lid and tilts the box toward the viewer, showing that it is empty",
+      "He turns the box upside down and only a little dust falls out onto the papers"
+     ],
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Mười hai người lính",
+     "voiceover": "Lời đồn còn kể mười hai lính Mỹ bỏ mạng khi quay lại lấy nó năm 2001. Nguồn là một tờ báo Mỹ, mà không ai nêu được tên báo.",
+     "camera": "Wide shot down the corridor",
+     "action": "A row of dark human outlines with small lamps walks away down the concrete corridor toward the steel door",
+     "characters": [],
+     "location": "cua",
+     "mood": "am-phu",
+     "motion": [
+      "The outlines move further away and their lamps become small points",
+      "The outlines dissolve into pale mist and only one lamp is left lying on the wet floor"
+     ],
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Phép tính thứ nhất",
+     "voiceover": "Giờ tới hầm ngầm. Ba trăm cây số vuông là gấp hơn mười hai lần phần đất phía trên nó.",
+     "camera": "High angle shot over the desk",
+     "action": "Khai lays one small square of white paper in the middle of the dark desk",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He spreads a large dark cloth out from under the small square, covering half of the desk",
+      "The cloth reaches over the edges of the desk on all sides while his finger points at the tiny white square in the middle"
+     ],
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Phép tính thứ hai",
+     "voiceover": "Đào cao ba mét thôi đã là chín trăm triệu khối đất. Suốt mười năm, mỗi phút phải có mười bảy xe tải chở đất đi.",
+     "camera": "Wide shot down the road",
+     "action": "A long line of old trucks loaded with red earth drives away along the dirt road between the storage buildings, dust in the air",
+     "characters": [],
+     "location": "kho",
+     "mood": "hoi-tuong",
+     "motion": [
+      "The line of trucks moves forward, the nearest truck now half a length further away, earth falling from its back",
+      "The road behind is now filled to the horizon with headlights and a wall of red dust"
+     ],
+     "may_quay": "sang-trai"
+    },
+    {
+     "title": "Núi đất ở đâu",
+     "voiceover": "Chừng đó đất đổ ra sẽ thành núi, cả vùng phải nhìn thấy. Các nguồn chúng tôi đọc không hề nhắc tới.",
+     "camera": "Wide shot in the lane",
+     "action": "Khai stands in the village lane seen from the side and shades his eyes, looking over the wide flat field to the horizon",
+     "characters": [
+      "khai"
+     ],
+     "location": "lang",
+     "mood": "am-phu",
+     "motion": [
+      "He turns his whole body from the left to the right, following the flat horizon",
+      "He lets both arms fall to his sides and slowly shakes his head, hair moving in the wind"
+     ],
+     "may_quay": "sang-phai"
+    },
+    {
+     "title": "Vậy có hầm không",
+     "voiceover": "Kho chìm, mái vòm phủ đất thì có tài liệu tả. Còn mạng hầm khổng lồ: chưa thấy bản vẽ, ảnh chụp hay nhân chứng nêu tên.",
+     "camera": "Medium shot",
+     "action": "Khai pins a blank sheet of paper on the cork board behind the desk and steps back from it",
+     "characters": [
+      "khai"
+     ],
+     "location": "ban",
+     "mood": "dem",
+     "motion": [
+      "He draws one short low arch on the sheet with a red pencil",
+      "He pulls the other blank sheets off the board one after another and they float down around him"
+     ],
+     "may_quay": "dung-yen"
+    },
+    {
+     "title": "Còn chuyện tâm linh",
+     "voiceover": "Nơi này có ma không? Trong các nguồn đã đọc, không một nhân chứng nào kể từng gặp. Chỉ có những người đã nằm lại.",
+     "camera": "Medium shot by the road",
+     "action": "Khai kneels at the side of the dirt road, seen from the side, and holds three thin incense sticks with small red glowing tips",
+     "characters": [
+      "khai"
+     ],
+     "location": "kho",
+     "mood": "am-phu",
+     "motion": [
+      "He raises the incense sticks to his forehead and bows his head, thin smoke rising",
+      "He sets the incense upright in the earth and the smoke drifts to the right across the empty road"
+     ],
+     "may_quay": "day-vao"
+    },
+    {
+     "title": "Nơi đó bây giờ",
+     "voiceover": "Theo báo chí, một phần nay là khu công nghiệp, phần còn lại vẫn là đất quân sự. Tò mò thì đọc, đừng tìm cách vào.",
+     "camera": "Medium shot at the fence",
+     "action": "Khai stands outside the tall barbed wire fence at night and looks toward the dark storage buildings far away",
+     "characters": [
+      "khai"
+     ],
+     "location": "kho",
+     "mood": "dem",
+     "motion": [
+      "He lowers his small lamp and its light leaves the fence",
+      "He turns away from the fence and walks toward the viewer, the buildings sinking into the dark behind him"
+     ],
+     "may_quay": "keo-ra"
+    },
+    {
+     "title": "Cánh cửa cuối cùng",
+     "voiceover": "Đã biết: có kho, có nổ, có người nằm xuống. Chưa thấy: hầm khổng lồ và mũi tên gãy. Nếu cửa mở, bạn nghĩ thấy gì?",
+     "camera": "Medium shot facing the viewer",
+     "action": "Khai stands with his back to a wide grey steel door set in a concrete wall and looks straight at the viewer, the small lamp in his left hand",
+     "characters": [
+      "khai"
+     ],
+     "location": "cua",
+     "mood": "am-phu",
+     "motion": [
+      "Behind him the steel door opens by a hand's width and a pale line of light falls on his shoulder",
+      "The door stands wide open on an empty bright room and he slowly turns his head toward it"
+     ],
+     "may_quay": "day-vao"
+    }
+   ]
+  }
+ ]
+}
